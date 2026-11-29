@@ -152,6 +152,10 @@ Design an automated, observable and secure workflow for a sample web service (**
 ![](screenshots/04-sec-4-gitleaks-trivy-config.png)
 ![](screenshots/04-sec-5-trivy-image.png)
 
+**GitHub Actions run** (push to main): all 6 jobs passed. Secret scan, SAST + tests, SCA and IaC scan → gate → image build, trivy image scan and SBOM. Run: https://github.com/diksha12345612/lab3/actions/runs/46277263394
+
+![](screenshots/04-sec-6-github-actions-run.png)
+
 ---
 
 ## 7. Experiment 5 – Monitoring with Prometheus and Grafana
