@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+tfplan
+crash.log
+
+# generated
+submissions/
+06-testing/results/app.log
+04-devsecops/reports/sbom.cdx.json
+*.sarif
+.env

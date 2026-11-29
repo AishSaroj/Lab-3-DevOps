@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskApp</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    body.dark { background: #1e1e1e; color: #eee; }
+    .banner { background: #ffd54f; color: #222; padding: .75rem 1rem; border-radius: 6px; margin-bottom: 1rem; }
+    li { padding: .25rem 0; }
+    footer { margin-top: 2rem; font-size: .8rem; color: #888; }
+    input { padding: .4rem; width: 60%; }
+    button { padding: .4rem .8rem; }
+  </style>
+</head>
+<body class="{{ 'dark' if flags.dark_mode else '' }}">
+  {% if flags.new_ui_banner %}
+  <div id="new-banner" class="banner">New feature: the redesigned task board is live!</div>
+  {% endif %}
+  <h1 id="title">TaskApp</h1>
+  <form id="item-form">
+    <input id="item-input" name="name" placeholder="New task" maxlength="100" required>
+    <button id="add-btn" type="submit">Add</button>
+  </form>
+  <p id="message" role="status"></p>
+  <ul id="item-list">
+    {% for item in items %}<li data-id="{{ item.id }}">{{ item.name }}</li>{% endfor %}
+  </ul>
+  <footer>version {{ version }} &middot; instance <span id="instance">{{ instance }}</span></footer>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
