@@ -1,0 +1,10 @@
+Method,Name,Error,Occurrences
+GET,GET /health,"ConnectionResetError(104, 'Connection reset by peer')",5
+GET,GET /api/items,"ConnectionResetError(104, 'Connection reset by peer')",16
+POST,POST /api/items,"ConnectionResetError(104, 'Connection reset by peer')",8
+GET,GET /api/items,HTTPError('500 Server Error: INTERNAL SERVER ERROR for url: GET /api/items'),113
+POST,POST /api/items (invalid),"CatchResponseError('expected 400, got 500')",23
+GET,GET /,"ConnectionResetError(104, 'Connection reset by peer')",12
+GET,GET /health,RemoteDisconnected('Remote end closed connection without response'),1
+POST,POST /api/items,HTTPError('500 Server Error: INTERNAL SERVER ERROR for url: POST /api/items'),30
+POST,POST /api/items (invalid),"CatchResponseError('expected 400, got 0')",3

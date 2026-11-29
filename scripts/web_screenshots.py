@@ -7,8 +7,8 @@ import os
 import sys
 import time
 
+import requests
 from selenium import webdriver
-from selenium.webdriver.common.by import By
 
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)
@@ -27,17 +27,14 @@ try:
             url, w = url.rsplit("@", 1)
             wait = int(w)
         if url.startswith("http://localhost:3000") and not logged_in:
-            drv.get("http://localhost:3000/login")
-            time.sleep(3)
-            drv.find_element(By.NAME, "user").send_keys("admin")
-            drv.find_element(By.NAME, "password").send_keys(os.getenv("GRAFANA_PASSWORD", "admin"))
-            drv.find_element(By.CSS_SELECTOR, "button[type=submit]").click()
-            time.sleep(3)
-            if "change-password" in drv.current_url or "Skip" in drv.page_source:
-                try:
-                    drv.find_element(By.XPATH, "//*[text()='Skip']").click()
-                except Exception:
-                    pass
+            # log in via the API and hand the session cookie to the browser
+            s = requests.Session()
+            r = s.post("http://localhost:3000/login", timeout=10,
+                       json={"user": "admin", "password": os.getenv("GRAFANA_PASSWORD", "admin")})
+            r.raise_for_status()
+            drv.get("http://localhost:3000/robots.txt")
+            for c in s.cookies:
+                drv.add_cookie({"name": c.name, "value": c.value, "path": "/"})
             logged_in = True
         drv.get(url)
         time.sleep(wait)

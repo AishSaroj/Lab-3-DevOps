@@ -1,0 +1,8 @@
+Method,Name,Error,Occurrences
+GET,GET /api/items,RemoteDisconnected('Remote end closed connection without response'),3
+GET,GET /health,"ConnectionResetError(104, 'Connection reset by peer')",2
+GET,GET /api/items,"ConnectionResetError(104, 'Connection reset by peer')",15
+POST,POST /api/items,"ConnectionResetError(104, 'Connection reset by peer')",9
+GET,GET /,"ConnectionResetError(104, 'Connection reset by peer')",12
+GET,GET /,RemoteDisconnected('Remote end closed connection without response'),2
+POST,POST /api/items (invalid),"CatchResponseError('expected 400, got 0')",9

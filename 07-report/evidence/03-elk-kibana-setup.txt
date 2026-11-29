@@ -1,0 +1,9 @@
+﻿Waiting for Kibana...
+Created data view TaskApp application logs
+Created data view TaskApp nginx access logs
+Indices:
+health status index                           uuid                   pri rep docs.count docs.deleted store.size pri.store.size dataset.size
+yellow open   taskapp-app-2026.11.29          aGYOUlSgSYOu8knM8kgWLg   1   1        569            0    983.6kb        983.6kb      983.6kb
+yellow open   taskapp-nginx_access-2026.11.29 8wzE0XAIQsmkOPuBBiY31Q   1   1        400            0    371.6kb        371.6kb      371.6kb
+
+Open http://localhost:5601/app/discover

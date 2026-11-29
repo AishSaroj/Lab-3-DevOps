@@ -1,0 +1,155 @@
+﻿docker : 2026-11-29T14:52:51Z	INFO	[misconfig] Misconfiguration scanning is enabled
+At C:\Users\Lenovo\OneDrive\Desktop\lab3\04-devsecops\run-local-scans.ps1:34 char:5
++     docker run --rm -v "${repo}:/src" $trivy config /src --severity M ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-11-29T14:5...ning is enabled:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-11-29T14:52:51Z	INFO	[misconfig] Need to update the built-in checks
+2026-11-29T14:52:51Z	INFO	[misconfig] Downloading the built-in checks...
+31.26 KiB / 165.46 KiB [----------->________________________________________________] 18.89% ? p/s ?63.25 KiB / 165.46 
+KiB [---------------------->_____________________________________] 38.22% ? p/s ?111.25 KiB / 165.46 KiB 
+[--------------------------------------->___________________] 67.23% ? p/s ?127.25 KiB / 165.46 KiB 
+[---------------------------------->__________] 76.90% 159.90 KiB p/s ETA 0s127.25 KiB / 165.46 KiB 
+[---------------------------------->__________] 76.90% 159.90 KiB p/s ETA 0s127.25 KiB / 165.46 KiB 
+[---------------------------------->__________] 76.90% 159.90 KiB p/s ETA 0s165.46 KiB / 165.46 KiB 
+[------------------------------------------->] 100.00% 153.70 KiB p/s ETA 0s165.46 KiB / 165.46 KiB 
+[------------------------------------------->] 100.00% 153.70 KiB p/s ETA 0s165.46 KiB / 165.46 KiB 
+[----------------------------------------------] 100.00% 115.34 KiB p/s 1.6s2026-11-29T14:56:21Z	ERROR	[rego] Error 
+occurred while parsing. Trying to fallback to embedded check	
+file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego" 
+err="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego:30: rego_type_error: 
+undefined ref: input.aws.ec2.requestedamis[__local622__]\n\tinput.aws.ec2.requestedamis[__local622__]\n\t              
+^\n\t              have: \"requestedamis\"\n\t              want (one of): [\"instances\" \"launchconfigurations\" 
+\"launchtemplates\" \"networkacls\" \"securitygroups\" \"subnets\" \"volumes\" \"vpcs\"]"
+2026-11-29T14:56:21Z	ERROR	[rego] Failed to find embedded check, skipping	
+file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego"
+2026-11-29T14:56:21Z	ERROR	[rego] Error occurred while parsing	
+file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego" 
+err="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego:30: rego_type_error: 
+undefined ref: input.aws.ec2.requestedamis[__local622__]\n\tinput.aws.ec2.requestedamis[__local622__]\n\t              
+^\n\t              have: \"requestedamis\"\n\t              want (one of): [\"instances\" \"launchconfigurations\" 
+\"launchtemplates\" \"networkacls\" \"securitygroups\" \"subnets\" \"volumes\" \"vpcs\"]"
+2026-11-29T14:56:33Z	ERROR	[rego] Error occurred while parsing. Trying to fallback to embedded check	
+file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego" 
+err="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego:30: rego_type_error: 
+undefined ref: input.aws.ec2.requestedamis[__local622__]\n\tinput.aws.ec2.requestedamis[__local622__]\n\t              
+^\n\t              have: \"requestedamis\"\n\t              want (one of): [\"instances\" \"launchconfigurations\" 
+\"launchtemplates\" \"networkacls\" \"securitygroups\" \"subnets\" \"volumes\" \"vpcs\"]"
+2026-11-29T14:56:33Z	ERROR	[rego] Failed to find embedded check, skipping	
+file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego"
+2026-11-29T14:56:33Z	ERROR	[rego] Error occurred while parsing	
+file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego" 
+err="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego:30: rego_type_error: 
+undefined ref: input.aws.ec2.requestedamis[__local622__]\n\tinput.aws.ec2.requestedamis[__local622__]\n\t              
+^\n\t              have: \"requestedamis\"\n\t              want (one of): [\"instances\" \"launchconfigurations\" 
+\"launchtemplates\" \"networkacls\" \"securitygroups\" \"subnets\" \"volumes\" \"vpcs\"]"
+2026-11-29T14:56:48Z	ERROR	[rego] Error occurred while parsing. Trying to fallback to embedded check	
+file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego" 
+err="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego:30: rego_type_error: 
+undefined ref: input.aws.ec2.requestedamis[__local622__]\n\tinput.aws.ec2.requestedamis[__local622__]\n\t              
+^\n\t              have: \"requestedamis\"\n\t              want (one of): [\"instances\" \"launchconfigurations\" 
+\"launchtemplates\" \"networkacls\" \"securitygroups\" \"subnets\" \"volumes\" \"vpcs\"]"
+2026-11-29T14:56:48Z	ERROR	[rego] Failed to find embedded check, skipping	
+file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego"
+2026-11-29T14:56:48Z	ERROR	[rego] Error occurred while parsing	
+file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego" 
+err="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego:30: rego_type_error: 
+undefined ref: input.aws.ec2.requestedamis[__local622__]\n\tinput.aws.ec2.requestedamis[__local622__]\n\t              
+^\n\t              have: \"requestedamis\"\n\t              want (one of): [\"instances\" \"launchconfigurations\" 
+\"launchtemplates\" \"networkacls\" \"securitygroups\" \"subnets\" \"volumes\" \"vpcs\"]"
+2026-11-29T14:56:51Z	INFO	[terraform scanner] Scanning root module	file_path="02-terraform"
+2026-11-29T14:56:56Z	ERROR	[rego] Error occurred while parsing. Trying to fallback to embedded check	
+file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego" 
+err="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego:30: rego_type_error: 
+undefined ref: input.aws.ec2.requestedamis[__local622__]\n\tinput.aws.ec2.requestedamis[__local622__]\n\t              
+^\n\t              have: \"requestedamis\"\n\t              want (one of): [\"instances\" \"launchconfigurations\" 
+\"launchtemplates\" \"networkacls\" \"securitygroups\" \"subnets\" \"volumes\" \"vpcs\"]"
+2026-11-29T14:56:56Z	ERROR	[rego] Failed to find embedded check, skipping	
+file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego"
+2026-11-29T14:56:56Z	ERROR	[rego] Error occurred while parsing	
+file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego" 
+err="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego:30: rego_type_error: 
+undefined ref: input.aws.ec2.requestedamis[__local622__]\n\tinput.aws.ec2.requestedamis[__local622__]\n\t              
+^\n\t              have: \"requestedamis\"\n\t              want (one of): [\"instances\" \"launchconfigurations\" 
+\"launchtemplates\" \"networkacls\" \"securitygroups\" \"subnets\" \"volumes\" \"vpcs\"]"
+2026-11-29T14:56:58Z	INFO	[terraform scanner] Scanning root module	file_path="."
+2026-11-29T14:56:59Z	INFO	Detected config files	num=6
+
+01-ansible/control/Dockerfile (dockerfile)
+==========================================
+Tests: 25 (SUCCESSES: 24, FAILURES: 1)
+Failures: 1 (MEDIUM: 0, HIGH: 1, CRITICAL: 0)
+
+AVD-DS-0002 (HIGH): Specify at least 1 USER command in Dockerfile with non-root user as argument
+════════════════════════════════════════
+Running containers with 'root' user can lead to a container escape situation. It is a best practice to run containers as non-root users, which can be done by adding a 'USER' statement to the Dockerfile.
+
+See https://avd.aquasec.com/misconfig/ds002
+────────────────────────────────────────
+
+
+
+01-ansible/node/Dockerfile (dockerfile)
+=======================================
+Tests: 25 (SUCCESSES: 23, FAILURES: 2)
+Failures: 2 (MEDIUM: 1, HIGH: 1, CRITICAL: 0)
+
+AVD-DS-0002 (HIGH): Specify at least 1 USER command in Dockerfile with non-root user as argument
+════════════════════════════════════════
+Running containers with 'root' user can lead to a container escape situation. It is a best practice to run containers as non-root users, which can be done by adding a 'USER' statement to the Dockerfile.
+
+See https://avd.aquasec.com/misconfig/ds002
+────────────────────────────────────────
+
+
+AVD-DS-0004 (MEDIUM): Port 22 should not be exposed in Dockerfile
+════════════════════════════════════════
+Exposing port 22 might allow users to SSH into the container.
+
+See https://avd.aquasec.com/misconfig/ds004
+────────────────────────────────────────
+ 01-ansible/node/Dockerfile:13
+────────────────────────────────────────
+  13 [ EXPOSE 22 80
+────────────────────────────────────────
+
+
+
+04-devsecops/demo-vulnerable/Dockerfile (dockerfile)
+====================================================
+Tests: 25 (SUCCESSES: 22, FAILURES: 3)
+Failures: 3 (MEDIUM: 2, HIGH: 1, CRITICAL: 0)
+
+AVD-DS-0001 (MEDIUM): Specify a tag in the 'FROM' statement for image 'python'
+════════════════════════════════════════
+When using a 'FROM' statement you should use a specific tag to avoid uncontrolled behavior when the image is updated.
+
+See https://avd.aquasec.com/misconfig/ds001
+────────────────────────────────────────
+ 04-devsecops/demo-vulnerable/Dockerfile:2
+────────────────────────────────────────
+   2 [ FROM python:latest
+────────────────────────────────────────
+
+
+AVD-DS-0002 (HIGH): Specify at least 1 USER command in Dockerfile with non-root user as argument
+════════════════════════════════════════
+Running containers with 'root' user can lead to a container escape situation. It is a best practice to run containers as non-root users, which can be done by adding a 'USER' statement to the Dockerfile.
+
+See https://avd.aquasec.com/misconfig/ds002
+────────────────────────────────────────
+
+
+AVD-DS-0004 (MEDIUM): Port 22 should not be exposed in Dockerfile
+════════════════════════════════════════
+Exposing port 22 might allow users to SSH into the container.
+
+See https://avd.aquasec.com/misconfig/ds004
+────────────────────────────────────────
+ 04-devsecops/demo-vulnerable/Dockerfile:5
+────────────────────────────────────────
+   5 [ EXPOSE 22
+────────────────────────────────────────
+
+

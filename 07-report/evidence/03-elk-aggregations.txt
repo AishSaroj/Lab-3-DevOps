@@ -1,0 +1,7 @@
+﻿levels: INFO=333 WARNING=232 ERROR=28
+app status: 200=195 201=69 401=49 400=47 404=40 500=14
+avg ms by endpoint: /api/items=235.6 /api/flags/<name>=0.5 unmatched=0.4 /=1.6 /health=0.3
+alert-tagged app: 28
+nginx response: 200=181 201=69 401=49 400=47 404=40 500=14
+verbs: GET=224 POST=127 PUT=49
+ua: WindowsPowerShell=400

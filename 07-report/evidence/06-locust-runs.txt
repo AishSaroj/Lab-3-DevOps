@@ -1,0 +1,206 @@
+﻿
+
+PS lab3> .\06-testing\run-load.ps1 -Users 10 -Duration 60s -Name u10
+[2026-11-29 14:35:24,119] c9a813d813e3/INFO/locust.main: Starting Locust 2.32.4
+[2026-11-29 14:35:24,149] c9a813d813e3/INFO/locust.main: Run time limit set to 60 seconds
+[2026-11-29 14:35:24,236] c9a813d813e3/INFO/locust.runners: Ramping to 10 users at a rate of 2.00 per second
+[2026-11-29 14:35:28,301] c9a813d813e3/INFO/locust.runners: All users spawned: {"TaskAppUser": 10} (10 total users)
+[2026-11-29 14:36:22,950] c9a813d813e3/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-29 14:36:23,221] c9a813d813e3/INFO/locust.main: writing html report to file: /mnt/results/u10-report.html
+[2026-11-29 14:36:23,255] c9a813d813e3/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /                                                                            110     0(0.00%) |     16       2     509      6 |    1.88        0.00
+GET      GET /api/items                                                                   174     0(0.00%) |     12       2     173      5 |    2.97        0.00
+GET      GET /health                                                                       32     0(0.00%) |      6       2      51      5 |    0.55        0.00
+POST     POST /api/items                                                                   81     0(0.00%) |     14       3     209      5 |    1.38        0.00
+POST     POST /api/items (invalid)                                                         39     0(0.00%) |     10       2      77      5 |    0.66        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       436     0(0.00%) |     13       2     509      5 |    7.43        0.00
+System.Management.Automation.RemoteException
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /                                                                                   6      7      8     11     20     59    110    110    510    510    510    110
+GET      GET /api/items                                                                          5      8     10     11     18     59    110    130    170    170    170    174
+GET      GET /health                                                                             5      6      7      7      8     11     51     51     51     51     51     32
+POST     POST /api/items                                                                         5      6      7      9     12     49    170    210    210    210    210     81
+POST     POST /api/items (invalid)                                                               5      5      7     10     22     77     77     77     77     77     77     39
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              5      7      9     10     18     58    110    130    510    510    510    436
+System.Management.Automation.RemoteException
+
+PS lab3> .\06-testing\run-load.ps1 -Users 50 -Duration 60s -Name u50
+[2026-11-29 14:36:28,906] 67b928a23a8e/INFO/locust.main: Starting Locust 2.32.4
+[2026-11-29 14:36:28,924] 67b928a23a8e/INFO/locust.main: Run time limit set to 60 seconds
+[2026-11-29 14:36:28,940] 67b928a23a8e/INFO/locust.runners: Ramping to 50 users at a rate of 10.00 per second
+[2026-11-29 14:36:33,050] 67b928a23a8e/INFO/locust.runners: All users spawned: {"TaskAppUser": 50} (50 total users)
+[2026-11-29 14:37:28,275] 67b928a23a8e/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-29 14:37:28,579] 67b928a23a8e/INFO/locust.main: writing html report to file: /mnt/results/u50-report.html
+[2026-11-29 14:37:28,609] 67b928a23a8e/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /                                                                            566    14(2.47%) |     64       3    2632     12 |    9.53        0.24
+GET      GET /api/items                                                                   880    18(2.05%) |     49       2    2650      9 |   14.81        0.30
+GET      GET /health                                                                      197     2(1.02%) |     27       2    1556      7 |    3.32        0.03
+POST     POST /api/items                                                                  381     9(2.36%) |     64       2    2646      7 |    6.41        0.15
+POST     POST /api/items (invalid)                                                        192     9(4.69%) |    109       3    2466      9 |    3.23        0.15
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      2216    52(2.35%) |     59       2    2650      9 |   37.31        0.88
+System.Management.Automation.RemoteException
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /                                                                                  12     19     25     30     47     68   1600   2100   2600   2600   2600    566
+GET      GET /api/items                                                                          9     15     20     26     44     65    230   1700   2700   2700   2700    880
+GET      GET /health                                                                             7     10     14     19     36     61     85   1200   1600   1600   1600    197
+POST     POST /api/items                                                                         7     12     18     24     41     72   1600   2100   2600   2600   2600    381
+POST     POST /api/items (invalid)                                                               9     15     22     26     53    150   2100   2400   2500   2500   2500    192
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              9     15     21     26     44     69   1400   2000   2600   2700   2700   2216
+System.Management.Automation.RemoteException
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+2                  GET GET /: RemoteDisconnected('Remote end closed connection without response')                      
+3                  GET GET /api/items: RemoteDisconnected('Remote end closed connection without response')             
+12                 GET GET /: ConnectionResetError(104, 'Connection reset by peer')                                    
+15                 GET GET /api/items: ConnectionResetError(104, 'Connection reset by peer')                           
+2                  GET GET /health: ConnectionResetError(104, 'Connection reset by peer')                              
+9                  POST POST /api/items (invalid): expected 400, got 0                                                 
+9                  POST POST /api/items: ConnectionResetError(104, 'Connection reset by peer')                         
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+System.Management.Automation.RemoteException
+
+PS lab3> .\06-testing\run-load.ps1 -Users 100 -Duration 60s -Name u100
+[2026-11-29 14:37:35,674] 70159a0a7bf3/INFO/locust.main: Starting Locust 2.32.4
+[2026-11-29 14:37:35,990] 70159a0a7bf3/INFO/locust.main: Run time limit set to 60 seconds
+[2026-11-29 14:37:36,036] 70159a0a7bf3/INFO/locust.runners: Ramping to 100 users at a rate of 20.00 per second
+[2026-11-29 14:37:40,202] 70159a0a7bf3/INFO/locust.runners: All users spawned: {"TaskAppUser": 100} (100 total users)
+[2026-11-29 14:38:33,813] 70159a0a7bf3/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-29 14:38:35,076] 70159a0a7bf3/INFO/locust.main: writing html report to file: /mnt/results/u100-report.html
+[2026-11-29 14:38:35,232] 70159a0a7bf3/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /                                                                           1101     4(0.36%) |     86       4     844     47 |   19.00        0.07
+GET      GET /api/items                                                                  1677     7(0.42%) |     73       3     872     38 |   28.94        0.12
+GET      GET /health                                                                      369     3(0.81%) |     62       3     816     30 |    6.37        0.05
+POST     POST /api/items                                                                  703     4(0.57%) |     83       2     881     42 |   12.13        0.07
+POST     POST /api/items (invalid)                                                        342     2(0.58%) |     76       3     724     39 |    5.90        0.03
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      4192    20(0.48%) |     77       2     881     40 |   72.33        0.35
+System.Management.Automation.RemoteException
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /                                                                                  47     77    110    130    190    270    530    670    790    840    840   1101
+GET      GET /api/items                                                                         38     67     96    110    180    250    360    550    860    870    870   1677
+GET      GET /health                                                                            30     61     76     98    140    220    290    460    820    820    820    369
+POST     POST /api/items                                                                        42     77    110    140    200    280    430    580    880    880    880    703
+POST     POST /api/items (invalid)                                                              39     69    100    120    190    270    350    590    720    720    720    342
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             40     71    100    120    180    260    410    610    840    880    880   4192
+System.Management.Automation.RemoteException
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+2                  POST POST /api/items (invalid): expected 400, got 0                                                 
+2                  GET GET /health: ConnectionResetError(104, 'Connection reset by peer')                              
+1                  POST POST /api/items: RemoteDisconnected('Remote end closed connection without response')           
+4                  GET GET /: ConnectionResetError(104, 'Connection reset by peer')                                    
+5                  GET GET /api/items: ConnectionResetError(104, 'Connection reset by peer')                           
+3                  POST POST /api/items: ConnectionResetError(104, 'Connection reset by peer')                         
+2                  GET GET /api/items: RemoteDisconnected('Remote end closed connection without response')             
+1                  GET GET /health: RemoteDisconnected('Remote end closed connection without response')                
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+System.Management.Automation.RemoteException
+
+PS lab3> # flags simulate_latency=true simulate_errors=true
+PS lab3> .\06-testing\run-load.ps1 -Users 50 -Duration 240s -Name u50-chaos
+[2026-11-29 14:42:50,319] af7efe7a8712/INFO/locust.main: Starting Locust 2.32.4
+[2026-11-29 14:42:50,465] af7efe7a8712/INFO/locust.main: Run time limit set to 240 seconds
+[2026-11-29 14:42:50,575] af7efe7a8712/INFO/locust.runners: Ramping to 50 users at a rate of 10.00 per second
+[2026-11-29 14:42:54,626] af7efe7a8712/INFO/locust.runners: All users spawned: {"TaskAppUser": 50} (50 total users)
+[2026-11-29 14:46:48,372] af7efe7a8712/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-29 14:46:49,333] af7efe7a8712/INFO/locust.main: writing html report to file: /mnt/results/u50-chaos-report.html
+[2026-11-29 14:46:49,673] af7efe7a8712/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /                                                                           2040     3(0.15%) |     36       2     424     21 |    8.57        0.01
+GET      GET /api/items                                                                  3527   194(5.50%) |    259       6     743    260 |   14.82        0.81
+GET      GET /health                                                                      669     0(0.00%) |     30       3     279     14 |    2.81        0.00
+POST     POST /api/items                                                                 1361    80(5.88%) |    257       2     648    250 |    5.72        0.34
+POST     POST /api/items (invalid)                                                        644    32(4.97%) |    257      11     606    250 |    2.71        0.13
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      8241   309(3.75%) |    185       2     743    170 |   34.62        1.30
+System.Management.Automation.RemoteException
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /                                                                                  21     33     43     51     85    120    180    210    390    420    420   2040
+GET      GET /api/items                                                                        260    310    340    360    400    430    480    530    660    740    740   3527
+GET      GET /health                                                                            14     22     34     47     75    120    180    210    280    280    280    669
+POST     POST /api/items                                                                       250    320    350    360    400    430    480    510    580    650    650   1361
+POST     POST /api/items (invalid)                                                             250    310    340    360    400    440    490    540    610    610    610    644
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            170    250    300    330    380    410    460    500    610    740    740   8241
+System.Management.Automation.RemoteException
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+79                 POST POST /api/items: HTTPError('500 Server Error: INTERNAL SERVER ERROR for url: POST /api/items') 
+31                 POST POST /api/items (invalid): expected 400, got 500                                               
+188                GET GET /api/items: HTTPError('500 Server Error: INTERNAL SERVER ERROR for url: GET /api/items')    
+4                  GET GET /api/items: ConnectionResetError(104, 'Connection reset by peer')                           
+2                  GET GET /: RemoteDisconnected('Remote end closed connection without response')                      
+2                  GET GET /api/items: RemoteDisconnected('Remote end closed connection without response')             
+1                  POST POST /api/items (invalid): expected 400, got 0                                                 
+1                  GET GET /: ConnectionResetError(104, 'Connection reset by peer')                                    
+1                  POST POST /api/items: RemoteDisconnected('Remote end closed connection without response')           
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+System.Management.Automation.RemoteException
+
+PS lab3> # flags simulate_latency=true simulate_errors=true
+PS lab3> .\06-testing\run-load.ps1 -Users 50 -Duration 180s -Name u50-chaos
+[2026-11-29 14:48:51,669] 105e5be2b596/INFO/locust.main: Starting Locust 2.32.4
+[2026-11-29 14:48:51,710] 105e5be2b596/INFO/locust.main: Run time limit set to 180 seconds
+[2026-11-29 14:48:51,755] 105e5be2b596/INFO/locust.runners: Ramping to 50 users at a rate of 10.00 per second
+[2026-11-29 14:48:55,887] 105e5be2b596/INFO/locust.runners: All users spawned: {"TaskAppUser": 50} (50 total users)
+[2026-11-29 14:51:49,764] 105e5be2b596/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-29 14:51:50,717] 105e5be2b596/INFO/locust.main: writing html report to file: /mnt/results/u50-chaos-report.html
+[2026-11-29 14:51:50,862] 105e5be2b596/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /                                                                           1511     6(0.40%) |     52       6     772     29 |    8.47        0.03
+GET      GET /api/items                                                                  2582   118(4.57%) |    273       9    1329    270 |   14.48        0.66
+GET      GET /health                                                                      513     0(0.00%) |     37       3     371     19 |    2.88        0.00
+POST     POST /api/items                                                                  956    40(4.18%) |    274      19    1033    280 |    5.36        0.22
+POST     POST /api/items (invalid)                                                        529    28(5.29%) |    270       2    1379    270 |    2.97        0.16
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      6091   192(3.15%) |    198       2    1379    180 |   34.16        1.08
+System.Management.Automation.RemoteException
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /                                                                                  29     48     65     76    120    160    230    350    770    770    770   1511
+GET      GET /api/items                                                                        270    330    360    380    410    440    500    570   1200   1300   1300   2582
+GET      GET /health                                                                            19     31     48     57     97    130    170    230    370    370    370    513
+POST     POST /api/items                                                                       280    330    360    380    420    450    500    570   1000   1000   1000    956
+POST     POST /api/items (invalid)                                                             270    330    360    380    410    470    510    550   1400   1400   1400    529
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            180    270    320    340    400    430    480    530   1000   1400   1400   6091
+System.Management.Automation.RemoteException
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+37                 POST POST /api/items: HTTPError('500 Server Error: INTERNAL SERVER ERROR for url: POST /api/items') 
+112                GET GET /api/items: HTTPError('500 Server Error: INTERNAL SERVER ERROR for url: GET /api/items')    
+24                 POST POST /api/items (invalid): expected 400, got 500                                               
+3                  GET GET /api/items: RemoteDisconnected('Remote end closed connection without response')             
+4                  POST POST /api/items (invalid): expected 400, got 0                                                 
+3                  GET GET /: ConnectionResetError(104, 'Connection reset by peer')                                    
+3                  GET GET /api/items: ConnectionResetError(104, 'Connection reset by peer')                           
+3                  GET GET /: RemoteDisconnected('Remote end closed connection without response')                      
+3                  POST POST /api/items: RemoteDisconnected('Remote end closed connection without response')           
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+System.Management.Automation.RemoteException

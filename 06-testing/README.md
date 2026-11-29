@@ -25,6 +25,8 @@ Invoke-RestMethod -Method Put http://localhost:5000/api/flags/new_ui_banner -Hea
 Changing a flag without the token returns **401**, and the attempt is logged (visible in Kibana). The state of every flag is exported as the Prometheus metric `feature_flag_enabled{flag=...}` and shown on the Grafana dashboard.
 
 ## B. Load testing (Locust)
+> Used in this lab: `.\06-testing\run-load.ps1 -Users 50 -Duration 60s -Name u50` runs a headless Locust container on the monitoring network. The image `lab3-locust:2.32.4` is built with `pip install locust==2.32.4` on `python:3.12-slim`; `-Image locustio/locust:2.32.4` works too. Results are in `results/*.csv` and `*-report.html`.
+
 `locust/locustfile.py` simulates a realistic mix: 5× list items, 3× home page, 2× create item, 1× invalid create (expects 400), 1× health.
 
 ```powershell

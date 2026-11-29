@@ -1,0 +1,7 @@
+﻿python.exe : No known vulnerabilities found
+At C:\Users\Lenovo\OneDrive\Desktop\lab3\04-devsecops\run-local-scans.ps1:24 char:1
++ & $py -m pip_audit -r "$repo\app\requirements.txt" --desc 2>&1 | Tee- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No known vulnerabilities found:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

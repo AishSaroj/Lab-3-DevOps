@@ -1,0 +1,10 @@
+Method,Name,Error,Occurrences
+GET,GET /api/items,RemoteDisconnected('Remote end closed connection without response'),3
+GET,GET /api/items,"ConnectionResetError(104, 'Connection reset by peer')",3
+POST,POST /api/items,RemoteDisconnected('Remote end closed connection without response'),3
+GET,GET /api/items,HTTPError('500 Server Error: INTERNAL SERVER ERROR for url: GET /api/items'),112
+POST,POST /api/items (invalid),"CatchResponseError('expected 400, got 500')",24
+GET,GET /,"ConnectionResetError(104, 'Connection reset by peer')",3
+POST,POST /api/items,HTTPError('500 Server Error: INTERNAL SERVER ERROR for url: POST /api/items'),37
+GET,GET /,RemoteDisconnected('Remote end closed connection without response'),3
+POST,POST /api/items (invalid),"CatchResponseError('expected 400, got 0')",4

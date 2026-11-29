@@ -5,8 +5,8 @@
 | **Student** | _Name / Roll No._ |
 | **Course / Section** | _…_ |
 | **Date** | 29-Nov-2026 |
-| **Repository** | _https://github.com/&lt;user&gt;/lab3-devsecops_ |
-| **Environment** | Windows 11, Docker Desktop (WSL2 backend), Python 3.12/3.13 |
+| **Repository** | https://github.com/diksha12345612/lab3 |
+| **Environment** | Windows 11, Docker Desktop 29.7 (WSL2, 8 vCPU / 8 GB), Python 3.13, Chrome |
 
 ---
 
@@ -14,7 +14,7 @@
 Design an automated, observable and secure workflow for a sample web service (**TaskApp**):
 1. Automate configuration with **Ansible** and provisioning with **Terraform**
 2. Make the system observable: **Prometheus + Grafana** for metrics and the **ELK stack** for centralized logs
-3. Build security and quality into delivery: **CI/CD security scanning**, **feature flags**, **load testing** and **Selenium** browser automation
+3. Build security and quality into delivery: **CI/CD security scanning**, **feature flags**, **load testing (Locust)** and **Selenium** browser automation
 
 ## 2. Architecture
 ```
@@ -31,174 +31,200 @@ Design an automated, observable and secure workflow for a sample web service (**
                                  │
                               Grafana        Locust (load)   Selenium (UI tests)
 ```
-**Target application** (`app/`): Flask + gunicorn, JSON API, an HTML UI, Prometheus instrumentation, structured JSON logging, 4 feature flags, security headers, and a non-root Docker image. Unit tests: **8/8 pass**.
+**Target application** (`app/`): Flask + gunicorn, a JSON API and HTML UI, Prometheus instrumentation, structured JSON logs, 4 feature flags, security headers, and a non-root Docker image. Unit tests: **8/8 passed**.
 
 ---
 
 ## 3. Experiment 1 – Configuration management with Ansible
-**Setup.** A control node and two Ubuntu 22.04 managed nodes (containers) with SSH key authentication. The control node generates an ed25519 key, the nodes trust only that key, and password and root login are disabled.
+**Setup.** One control node (Ansible 10.7) and two Ubuntu 22.04 managed nodes, all in containers, connected over SSH with an ed25519 key. Password and root logins are disabled.
 
-**Playbooks and roles**
 | Item | Responsibility |
 |---|---|
 | `inventory.ini`, `group_vars/webservers.yml` | Hosts, groups and variables |
-| `roles/common` | apt cache, packages, service user, directories, SSH hardening, motd |
-| `roles/webapp` | Copy the code, create the virtualenv, render the env file and supervisor config from Jinja2 templates, restart through a handler |
+| `roles/common` | apt cache and packages (with retries), service user, directories, SSH hardening, motd |
+| `roles/webapp` | Copy code, create the virtualenv, render the env file and supervisor config (Jinja2), restart through a handler |
 | `roles/nginx` | Reverse-proxy vhost template, `nginx -t` validation, reload through a handler |
 | `playbooks/site.yml` | Runs the roles, then checks `/health` over HTTP with retries |
-| `playbooks/toggle-flag.yml` | Changes a feature flag across the fleet |
+| `playbooks/toggle-flag.yml` | Changes a feature flag on every node |
 
-**Commands:** `ansible all -m ping` → `ansible-playbook site.yml --syntax-check` → `--check` → apply → apply again.
+**Results** (`evidence/01-ansible-run.txt`)
+
+| Run | node1 | node2 |
+|---|---|---|
+| `ansible all -m ping` | SUCCESS / pong | SUCCESS / pong |
+| site.yml run 1 | failed=1 (apt mirror DNS error) | **ok=25 changed=17** |
+| site.yml run 2 | **ok=25 changed=17** | ok=23 **changed=0** |
+| site.yml run 3 | ok=23 **changed=0** | ok=23 **changed=0** |
+| toggle-flag.yml | changed=1 | changed=1 |
 
 **Observations**
-- First run: `ok=__ changed=__ failed=0` on each node. Second run: `changed=0`, which confirms the playbooks are **idempotent**.
-- Handlers fire only when a template actually changes, so services are not restarted needlessly.
-- Every node serves the app on its own port (8081/8082) and sends an `X-Served-By` header, which shows the same configuration applied consistently to every node.
+- The playbooks are **idempotent**: once a node is configured, running them again changes nothing (`changed=0`).
+- One run failed because the package mirror's DNS failed, and only on one node. A partial failure leaves the other hosts converged, and re-running safely finishes the job. To handle such glitches, `retries/until` were added to the apt tasks.
+- Both nodes serve the app through nginx (`:8081`, `:8082`), and the `X-Served-By` header and page footer show each node's hostname. After `toggle-flag.yml`, the new banner appears on both nodes.
 
-📷 _Screenshots: ping, first run recap, second run recap, browser on both nodes._
+![](screenshots/01-ansible-1-inventory-ping.png)
+![](screenshots/01-ansible-2-first-run.png)
+![](screenshots/01-ansible-3-second-run.png)
+![](screenshots/01-ansible-4-third-run-idempotent.png)
+![](screenshots/01-ansible-5-adhoc-toggle.png)
+![](screenshots/01-ansible-6-node1-browser.png)
 
 ---
 
 ## 4. Experiment 2 – Provisioning scalable infrastructure with Terraform
-**Resources** (kreuzwerker/docker provider): `docker_network`, `docker_image` (built from `app/`, rebuilt when the source hash changes), `docker_container.app` with `count = var.replicas`, and an nginx `docker_container.lb` whose upstream list comes from `templatefile()`.
+**Resources** (kreuzwerker/docker provider): `docker_network`, `docker_image` (built from `app/`, rebuilt when the source hash changes), `docker_container.app` with `count = var.replicas`, and an nginx `docker_container.lb` whose upstream list is generated by `templatefile()`.
 
-**IaC practices:** typed variables with **validation** (`replicas` 1–10, `environment` ∈ dev/staging/prod), locals for common labels, `dynamic` blocks, outputs, a saved plan (`plan -out`), and pinned provider and Terraform versions.
+**Results** (`evidence/02-terraform-run.txt`)
 
-**Lifecycle performed**
-| Step | Command | Result |
-|---|---|---|
-| Init | `terraform init` | Provider kreuzwerker/docker 3.x installed |
-| Validate | `terraform validate` | _Success_ |
-| Plan | `terraform plan -out tfplan` | _Plan: 7 to add_ |
-| Apply | `terraform apply tfplan` | LB at http://localhost:8090 |
-| Scale out | `apply -var replicas=5` | _2 to add, 1 to change/replace (LB config)_ |
-| Validation demo | `plan -var replicas=20` | Error: replicas must be between 1 and 10 |
-| Destroy | `terraform destroy` | _N destroyed_ |
+| Step | Result |
+|---|---|
+| `terraform init` | Provider kreuzwerker/docker 3.x installed, lock file created |
+| `terraform fmt -check` / `validate` | Success, the configuration is valid |
+| `terraform plan -out tfplan` | **Plan: 7 to add** (network, 2 images, 3 apps, LB) |
+| `terraform apply tfplan` | **Apply complete: 7 added**. LB at http://localhost:8090 |
+| Load balancing (6 requests) | app-1 → app-2 → app-3 → app-1 → app-2 → app-3 (`X-Upstream` header) |
+| `apply -var replicas=5` | **3 added, 3 changed, 1 destroyed** (2 new apps; LB replaced with the new upstream list) |
+| `plan -var replicas=20` | **Error: Invalid value for variable** – "replicas must be between 1 and 10." |
+| `terraform state list` | 9 resources tracked |
+| `terraform destroy` | **Destroy complete: 9 destroyed** |
 
-**Observations:** The `X-Upstream` header changes between requests, which shows nginx spreading load across replicas (`least_conn`). Scaling only needs one variable change, and Terraform computes the difference itself. State tracks every resource, so `destroy` cleans up completely.
+**Observations:** Scaling needs only one variable change, and Terraform works out the difference itself. The LB config is derived from the replica list, so it can't drift. Validation rules stop invalid input before any API call is made. `fileset()` does not support `{a,b}` brace patterns, so the file list for the rebuild trigger was written out explicitly.
 
-📷 _Screenshots: init, plan, apply + outputs, docker ps, scaling plan, validation error, destroy._
+![](screenshots/02-tf-1-init-validate.png)
+![](screenshots/02-tf-2-plan.png)
+![](screenshots/02-tf-3-apply-output-ps.png)
+![](screenshots/02-tf-4-scale-out.png)
+![](screenshots/02-tf-5-validation-state.png)
+![](screenshots/02-tf-6-destroy.png)
 
 ---
 
-## 5. Experiment 3 – Centralized logging with ELK
-**Pipeline.** TaskApp writes structured JSON logs, and nginx writes classic *combined* access logs. **Filebeat** tails both and tags them with `log_type`, then sends them to **Logstash**, which parses them:
-- App logs: `json` filter → fields `app.endpoint`, `app.status`, `app.duration_ms`, `log_level`; `date` filter sets `@timestamp`
-- nginx logs: `grok %{COMBINEDAPACHELOG}` → `clientip`, `verb`, `request`, `response`, `bytes`; plus the `useragent` filter
-- Events with `ERROR` level or a 5xx response get the tag `alert`
+## 5. Experiment 3 – Centralized logging with ELK (8.15.3)
+**Pipeline.** TaskApp writes JSON logs and nginx writes *combined* access logs. **Filebeat** tags each line with `log_type` and sends it to **Logstash**, which parses it and writes it to **Elasticsearch**. **Kibana** is used to search and visualize the logs.
+- App logs: the `json` filter produces `app.endpoint`, `app.status`, `app.duration_ms` and `log_level`, and the `date` filter sets `@timestamp`
+- nginx logs: `grok %{COMBINEDAPACHELOG}` extracts `clientip`, `verb`, `request`, `response` and `bytes`, plus the `useragent` filter
+- `ERROR` and 5xx events get the tag `alert`
+- The app ran with `simulate_errors` and `simulate_latency` turned on, and `generate-traffic.ps1` sent 400 mixed requests (250 succeeded, 150 returned 4xx/5xx)
 
-The output goes to the daily indices `taskapp-app-*` and `taskapp-nginx_access-*`. Kibana data views are created through the REST API (`setup-kibana.ps1`).
+**Results** (Elasticsearch aggregations, `evidence/03-elk-aggregations.txt`)
 
-**Kibana analysis** (KQL): `log_level : "ERROR"`, `app.duration_ms > 300`, `tags : "alert"`. Lens visualizations: log volume by level, a status-code donut, average latency over time, top endpoints, all saved on the dashboard **TaskApp Logs**.
-
-**Observations**
 | Metric | Value |
 |---|---|
-| Documents indexed (app / nginx) | _…_ / _…_ |
-| ERROR events (from `simulate_errors`) | _… (≈5% of API calls)_ |
-| 4xx events (400 validation, 401 flag change, 404) | _…_ |
-| Slowest endpoint (avg `duration_ms`) | _…_ |
+| Indices | `taskapp-app-2026.11.29` (569 docs at index time), `taskapp-nginx_access-2026.11.29` (400 docs) |
+| App log levels | INFO 333, WARNING 232, **ERROR 28** |
+| HTTP status (app = nginx, which cross-checks the two sources) | 200: 195/181, 201: 69, 401: 49, 400: 47, 404: 40, **500: 14** |
+| Avg latency by endpoint | `/api/items` **235.6 ms** (latency flag on), `/` 1.6 ms, `/health` 0.3 ms |
+| Events tagged `alert` | 28 |
+| nginx verbs | GET 224, POST 127, PUT 49 |
 
-The unstructured nginx lines become searchable fields only after grok. Structured JSON logging avoids that work entirely. The `request_id` field lets one request be traced across log lines.
+**Observations:** Grok turned unstructured nginx lines into typed, searchable fields. The JSON app logs needed no grok rules at all. The 401 count (49) matches the unauthenticated flag-change attempts in the traffic script, so security events are visible centrally. The `/api/items` latency of about 235 ms comes from the latency flag and can be found with KQL `app.duration_ms > 300`. One issue: Filebeat's `agent` object clashed with grok's `agent` string, so it is dropped before grok runs.
 
-📷 _Screenshots: compose ps, `_cat/indices`, Discover (JSON doc), Discover (grok fields), ERROR filter, dashboard._
+![](screenshots/03-kibana-1-discover-app-by-level.png)
+![](screenshots/03-kibana-2-errors-kql.png)
+![](screenshots/03-kibana-3-nginx-grok-fields.png)
+![](screenshots/03-kibana-4-slow-requests-kql.png)
 
 ---
 
 ## 6. Experiment 4 – DevSecOps: security in the CI/CD pipeline
-**Pipeline** (`.github/workflows/devsecops.yml`):
+**Pipeline** (`.github/workflows/devsecops.yml`): gitleaks → bandit + pytest → pip-audit → trivy config (SARIF) → **gate** → build → trivy image (fails on fixable CRITICAL) → SBOM (CycloneDX). A non-blocking job also scans `demo-vulnerable/` to show what findings look like.
 
-| Stage | Tool | Gate |
-|---|---|---|
-| Secret scanning | gitleaks (full history) | Fail on any secret |
-| SAST + unit tests | bandit, pytest | Fail on MEDIUM+ |
-| SCA | pip-audit | Fail on any known vulnerability |
-| IaC / Dockerfile | trivy config → SARIF in Code Scanning | Report |
-| Image | trivy image | Fail on fixable CRITICAL |
-| SBOM | trivy CycloneDX | Uploaded as an artifact |
+**Secure pipeline practices:** a read-only default token, `security-events: write` only where it is needed, `persist-credentials: false`, pinned tool versions, timeouts, concurrency control, Dependabot, no secrets in code, and a non-root image with a healthcheck.
 
-The image build `needs:` all four scan jobs, so **nothing is built unless every security gate passes**.
+**Findings** (local runs on 29-Nov-2026, `04-devsecops/reports/`, `evidence/04-devsecops-local-scans.txt`)
 
-**Secure pipeline practices:** a read-only default `GITHUB_TOKEN` (`permissions: contents: read`), write access to security-events only in the job that needs it, `persist-credentials: false`, pinned tool versions, timeouts, concurrency control, Dependabot for pip/Docker/Actions/Terraform, no secrets in code (the admin token comes from the environment), and a non-root container with a healthcheck.
-
-**Security findings (real results, 29-Nov-2026)**
 | # | Scan | Finding | Severity | Action |
 |---|---|---|---|---|
-| 1 | pip-audit (app) | **flask 3.1.2 – PYSEC-2026-2151**: `Vary: Cookie` was not set on some session-access paths, so caching proxies could cache user-specific responses | Medium | **Upgraded to flask 3.1.3**. Re-scan: *No known vulnerabilities found*. Tests 8/8 pass |
-| 2 | bandit (app, 207 LOC) | No issues | – | 2 reviewed `# nosec B311` (non-crypto `random` used only for chaos flags) |
-| 3 | bandit (demo) | B602 `shell=True`, B324 MD5 | HIGH ×2 | Demo: shows the gate would block |
-| 4 | bandit (demo) | B506 `yaml.load`, B301 pickle, B608 SQL string, B307 `eval` | MEDIUM ×4 | Demo |
-| 5 | bandit (demo) | B403, B404 imports, B105 hard-coded password | LOW ×3 | Demo |
-| 6 | pip-audit (demo) | 30 known vulnerabilities in 5 packages (flask 0.12.2, requests 2.19.1, pyyaml 5.3, jinja2 2.10, urllib3 1.24.1) | – | Demo |
-| 7 | trivy config | _record findings_ (expected: the Ansible node image runs as root, needed for sshd in the lab) | _…_ | Accepted risk (lab-only) |
-| 8 | trivy image | _HIGH: __ CRITICAL: __ (OS packages in python:3.12-slim)_ | _…_ | _Rebuild on a patched base_ |
-| 9 | gitleaks | _no leaks found_ | – | – |
+| 1 | pip-audit (app) | **flask 3.1.2 – PYSEC-2026-2151**: `Vary: Cookie` missing on some session-access paths, so responses could be cached by a proxy | Medium | **Upgraded to 3.1.3**. Re-scan: no known vulnerabilities. Tests 8/8 |
+| 2 | bandit (app, 207 LOC) | No issues | – | 2 reviewed `# nosec B311` (non-crypto random for chaos flags) |
+| 3 | bandit (demo) | 9 issues: B602 shell=True, B324 MD5 (**HIGH**); B506 yaml.load, B301 pickle, B608 SQLi, B307 eval (**MEDIUM**); B403, B404, B105 (LOW) | 2H/4M/3L | Shows the gate would block |
+| 4 | pip-audit (demo) | 30 known vulnerabilities in 5 packages | – | Demo |
+| 5 | gitleaks | **No leaks found** | – | – |
+| 6 | trivy config | Ansible control/node Dockerfiles: DS002 no non-root USER (HIGH), DS004 port 22 exposed (MEDIUM). The app Dockerfile and Terraform pass | HIGH/MED | Accepted risk: lab-only SSH targets need root sshd |
+| 7 | trivy image `taskapp` (debian 13.8 base) | **54 HIGH, 0 CRITICAL** (OS packages) | HIGH | CRITICAL gate passes. Rebuild regularly on a patched base / consider distroless |
+| 8 | SBOM | CycloneDX `sbom.cdx.json` generated | – | Artifact |
 
-**Observation:** the dependency scanner caught a real advisory in a version that had been pinned that same day. This shows why SCA must run on every build, not just once, and why Dependabot is enabled.
+**Observation:** the dependency scanner caught a real advisory in a version pinned the same day. That is why SCA has to run on every build, together with Dependabot. The image scan shows that most of the risk comes from the base OS, not the application code.
 
-📷 _Screenshots: Actions run graph, failing run (flask 3.1.2), passing run (3.1.3), local scan output, SBOM artifact._
+![](screenshots/04-sec-1-pip-audit-before-after.png)
+![](screenshots/04-sec-2-bandit-demo.png)
+![](screenshots/04-sec-3-bandit-app.png)
+![](screenshots/04-sec-4-gitleaks-trivy-config.png)
+![](screenshots/04-sec-5-trivy-image.png)
 
 ---
 
 ## 7. Experiment 5 – Monitoring with Prometheus and Grafana
-**Instrumentation:** `http_requests_total` (counter), `http_request_duration_seconds` (histogram), `http_requests_in_flight`, `taskapp_items_total`, `feature_flag_enabled{flag}`, plus node-exporter host metrics.
+**Instrumentation:** `http_requests_total`, `http_request_duration_seconds` (histogram), `http_requests_in_flight`, `taskapp_items_total`, `feature_flag_enabled{flag}`, and node-exporter host metrics. Prometheus scrapes every 5 s. There are recording rules plus 4 alerts: `TaskAppDown`, `HighErrorRate` (>2%, for 1m), `HighLatencyP95` (>300 ms, for 1m) and `HostHighCPU`. Grafana's datasource and the 13-panel dashboard are provisioned as code.
 
-**Prometheus:** a 5 s scrape interval, 3 jobs (prometheus, taskapp, node), recording rules for request rate, error ratio and p95, and alerts `TaskAppDown`, `HighErrorRate` (>2%), `HighLatencyP95` (>300 ms) and `HostHighCPU`.
+**Results**
+- Targets `prometheus`, `taskapp` and `node`: all **UP**
+- During the load tests the dashboard showed RPS rising to about 72 req/s and p99 latency spikes when the app saturated
+- With `simulate_latency` and `simulate_errors` on under 50 users, **HighErrorRate and HighLatencyP95 went Pending → Firing about 100 s** after the load started
 
-**Grafana:** the datasource and the dashboard **"TaskApp – Service Overview"** (13 panels) are provisioned as code. It shows the four golden signals: traffic (RPS by endpoint), errors (5xx ratio, status codes), latency (p50/p95/p99), and saturation (in-flight requests, CPU, memory).
-
-**Experiment and observations**
-| Scenario | RPS | p95 latency | 5xx % | Alerts |
+| Scenario | RPS | p95 | 5xx | Alerts |
 |---|---|---|---|---|
-| Idle | _…_ | _…_ | 0 | none |
-| Locust 30 users | _…_ | _…_ | 0 | none |
-| + `simulate_latency` | _…_ | _… (> 300 ms)_ | 0 | HighLatencyP95 → Firing |
-| + `simulate_errors` | _…_ | _…_ | _≈ 5%_ | HighErrorRate → Firing |
-| `docker stop taskapp-mon` | 0 | – | – | TaskAppDown → Firing after 30 s |
+| Normal load (50 users) | 37.3 | 69 ms | 0 | none |
+| Chaos flags on (50 users) | 34.2 | **430 ms** | ≈3% of requests | **HighLatencyP95, HighErrorRate firing** |
 
-The `for:` clause stops brief spikes from firing alerts (Pending → Firing). The feature flags made it possible to rehearse incidents safely and confirm the alerts work.
+**Observation:** the `for: 1m` clause stops short spikes from paging anyone (Pending → Firing). Turning on fault injection with feature flags let us confirm the alerts work without breaking anything for real.
 
-📷 _Screenshots: Targets, Graph, Alerts (firing), Grafana normal vs. degraded._
+![](screenshots/05-prom-1-targets.png)
+![](screenshots/05-prom-2-graph-rps.png)
+![](screenshots/05-prom-3-rules.png)
+![](screenshots/05-prom-4-alerts-firing.png)
+![](screenshots/05-grafana-1-dashboard-load-tests.png)
+![](screenshots/05-grafana-2-dashboard-chaos.png)
 
 ---
 
 ## 8. Experiment 6 – Feature flags, load testing and Selenium
-**Feature flags.** Four flags resolved from defaults → `flags.json` → `FLAG_*` env vars → an authenticated runtime API. They can be driven from every layer of the toolchain: Terraform variables, the Ansible playbook, and the HTTP API. A change through the API without `X-Admin-Token` is rejected with **401** and logged. Flag state is exported to Prometheus.
+**Feature flags.** 4 flags, resolved in this order: defaults → `flags.json` → `FLAG_*` env → authenticated runtime API. They are controlled from Terraform (`feature_flags` var), Ansible (`toggle-flag.yml`) and the API. An API change without `X-Admin-Token` returned **HTTP 401**. Flag state is exported to Prometheus and shown on the dashboard.
 
-**Load testing (Locust).** Weighted user behaviour (list 5 : home 3 : create 2 : invalid 1 : health 1). The expected 400 for invalid input is counted as a success.
-| Users | Duration | Requests | RPS | Median (ms) | p95 (ms) | Failures |
-|---|---|---|---|---|---|---|
-| 10 | 2 m | _…_ | _…_ | _…_ | _…_ | _…_ |
-| 50 | 2 m | _…_ | _…_ | _…_ | _…_ | _…_ |
-| 100 | 2 m | _…_ | _…_ | _…_ | _…_ | _…_ |
-| 50 + latency flag | 2 m | _…_ | _…_ | _…_ | _…_ | _…_ |
+**Load testing (Locust 2.32.4, headless, 60 s per level)**
 
-_Observation:_ _(e.g. RPS grows linearly until ~N users; after that p95 climbs while RPS flattens, which marks the saturation point of one gunicorn worker.)_
+| Users | Requests | Failures | RPS | Median | p95 | p99 | Max |
+|---|---|---|---|---|---|---|---|
+| 10 | 436 | 0 (0%) | 7.4 | 5 ms | 58 ms | 130 ms | 509 ms |
+| 50 | 2,216 | 52 (2.35%) | 37.3 | 9 ms | 69 ms | 2,000 ms | 2,650 ms |
+| 100 | 4,192 | 20 (0.48%) | 72.3 | 40 ms | 260 ms | 610 ms | 881 ms |
+| 50 + chaos flags (180 s) | 6,091 | 192 (3.15%) | 34.2 | 180 ms | 430 ms | 530 ms | 1,379 ms |
 
-**Selenium (real result).** 7 end-to-end tests in headless Chrome, **7 passed in 146.84 s**:
-page load · add item through the form · HTML5 required-field validation · **XSS payload `<img src=x onerror=alert(1)>` rendered as plain text** · banner hidden by default · banner shown when the flag is on · dark mode when the flag is on. A screenshot is saved after each test (`06-testing/screenshots/`), and a JUnit XML report is produced.
+**Observations**
+- Throughput grew almost linearly (7 → 37 → 72 RPS), and the median latency grew 8× between 10 and 100 users. The single gunicorn worker (8 threads) is close to saturation at about 70 RPS.
+- The failures at 50 and 100 users are **connection resets**, not HTTP errors. Bursts went beyond what the one worker could accept, while no worker restarted and nothing ran out of memory. The fix is more gunicorn workers or more replicas, which is exactly what the Terraform `replicas` variable provides.
+- In the chaos run, 173 of the 192 failures were the injected HTTP 500s, and p95 rose from 69 ms to 430 ms, which matches the configured 50–400 ms delay.
+- Locust can't run natively on this Windows host because Application Control blocks gevent's DLL, so it runs in a container instead (`06-testing/run-load.ps1`).
 
-📷 _Screenshots: flag API, banner on/off, Locust charts, Locust stats, pytest output._
+**Selenium.** 7 end-to-end tests in headless Chrome, **7 passed in 146.84 s**: page load, add an item through the form, HTML5 required-field validation, an **XSS payload rendered as plain text**, banner off by default, banner on through the flag, and dark mode through the flag. A screenshot is saved after each test, and a JUnit XML report is produced.
+
+![](screenshots/06-locust-1-runs.png)
+![](screenshots/06-locust-2-report-100-users.png)
+![](screenshots/06-locust-3-report-chaos.png)
+![](screenshots/test_feature_flag_banner_on.png)
+![](screenshots/test_feature_flag_dark_mode.png)
+![](screenshots/test_xss_payload_is_rendered_as_text.png)
 
 ---
 
 ## 9. Conclusions
-- **Automation:** Terraform owns *what infrastructure exists* (and how many replicas), and Ansible owns *how each server is configured*. Both are declarative, version-controlled and idempotent.
-- **Observability:** metrics answer "*is something wrong and how bad is it?*" (Prometheus/Grafana plus alerts), and logs answer "*what exactly happened?*" (ELK with parsed, searchable fields). Each request has a `request_id`, which links the two.
-- **Security:** automated gates in CI found a real vulnerable dependency, and it was fixed and verified in the same day. SAST, SCA, IaC, image scanning and SBOMs together cover code, dependencies, infrastructure and artefacts.
-- **Quality:** feature flags separate deployment from release and allow safe chaos testing. Locust finds capacity limits, and Selenium checks the user-facing behaviour, including a security property (XSS).
+- **Automation:** Terraform owns *what infrastructure exists* (scaled 3 → 5 replicas by changing one variable), and Ansible owns *how each server is configured* (shown to be idempotent with `changed=0`).
+- **Observability:** metrics showed the incident within about 100 s, through two alerts firing. Logs explained it: 28 ERROR events, 14 HTTP 500s and slow `/api/items` calls, all searchable in Kibana.
+- **Security:** the CI gates found a real vulnerable dependency (fixed the same day), confirmed no secrets in the repo, flagged 54 HIGH OS-package CVEs in the base image, and produced an SBOM.
+- **Quality:** feature flags separate deployment from release and allow safe chaos testing. Locust found the saturation point (about 70 RPS per worker), and Selenium checked the user-visible behaviour, including XSS safety.
 
-**Challenges faced:** Ansible ignores `ansible.cfg` in world-writable Windows bind mounts, so the fix was to set `ANSIBLE_CONFIG` explicitly. Windows Application Control blocked Locust's native gevent DLL, so Locust runs in Docker instead. Filebeat's strict permission check failed on bind-mounted config, so it runs with `--strict.perms=false`. Filebeat's `agent` object clashed with grok's `agent` field, so the object is dropped before grok.
+**Challenges and fixes:** intermittent DNS through the host's VPN clients broke apt and docker pulls, solved with retries. Ansible ignores a world-writable `ansible.cfg`, so `ANSIBLE_CONFIG` is set explicitly. Windows Application Control blocked gevent, so Locust runs in Docker. PowerShell treated `-out` as one of its own parameters, so the argument was quoted. Terraform's `fileset` doesn't support brace patterns, so the files are listed explicitly. Filebeat's `agent` field conflicted with grok, so it is removed first.
 
 ## 10. Repository layout
 ```
 app/              TaskApp source, Dockerfile, unit tests
-01-ansible/       control + nodes compose, inventory, roles, playbooks
-02-terraform/     *.tf, nginx template, tf.ps1 wrapper
+01-ansible/       control + nodes compose, inventory, roles, playbooks, run-lab.sh
+02-terraform/     *.tf, nginx template, tf.ps1 wrapper, run-lab.ps1
 03-elk/           ELK compose, Filebeat, Logstash pipeline, Kibana setup, traffic generator
 04-devsecops/     local scan script, demo-vulnerable code, reports/
 05-monitoring/    Prometheus config + rules, Grafana provisioning + dashboard
-06-testing/       Locust, Selenium tests, screenshots, results
-07-report/        this report + screenshots/
+06-testing/       Locust, Selenium tests, run-load.ps1, screenshots, results
+07-report/        this report, evidence/ (raw command output), screenshots/
 .github/          DevSecOps workflow, Dependabot
+scripts/          screenshot renderer, PDF builder, submission packager
 ```

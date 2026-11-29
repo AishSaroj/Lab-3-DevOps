@@ -1,0 +1,15 @@
+﻿docker : 
+At C:\Users\Lenovo\OneDrive\Desktop\lab3\04-devsecops\run-local-scans.ps1:31 char:5
++     docker run --rm -v "${repo}:/repo" $gitleaks detect --source /rep ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+[90m2:52PM[0m [32mINF[0m scan completed in 2m55s
+[90m2:52PM[0m [32mINF[0m no leaks found

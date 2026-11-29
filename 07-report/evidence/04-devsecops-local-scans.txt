@@ -1,0 +1,1213 @@
+﻿python.exe : 
+At C:\Users\Lenovo\OneDrive\Desktop\lab3\04-devsecops\run-local-scans.ps1:13 char:1
++ & $py -m pip install -q bandit==1.8.0 pip-audit==2.7.3
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[notice] A new release of pip is available: 26.1.2 -> 26.3
+[notice] To update, run: C:\Users\Lenovo\OneDrive\Desktop\lab3\.venv\Scripts\python.exe -m pip install --upgrade pip
+
+==================== 1. SAST - bandit on application code ====================
+python.exe : [main]	INFO	profile include tests: None
+At C:\Users\Lenovo\OneDrive\Desktop\lab3\04-devsecops\run-local-scans.ps1:16 char:1
++ & $py -m bandit -r "$repo\app" -x "$repo\app\tests" -f txt -o "$out\b ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([main]	INFO	profile include tests: None:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.13.14
+[text]	INFO	Text output written to file: C:\Users\Lenovo\OneDrive\Desktop\lab3\04-devsecops\reports\bandit-app.txt
+Test results:
+	No issues identified.
+
+Code scanned:
+	Total lines of code: 207
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 2
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+Files skipped (0):
+
+==================== 1b. SAST - bandit on intentionally vulnerable demo ====================
+python.exe : [main]	INFO	profile include tests: None
+At C:\Users\Lenovo\OneDrive\Desktop\lab3\04-devsecops\run-local-scans.ps1:20 char:1
++ & $py -m bandit -r "$PSScriptRoot\demo-vulnerable" -f txt -o "$out\ba ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([main]	INFO	profile include tests: None:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.13.14
+[text]	INFO	Text output written to file: C:\Users\Lenovo\OneDrive\Desktop\lab3\04-devsecops\reports\bandit-demo.txt
+
+>> Issue: [B403:blacklist] Consider possible security implications associated with pickle module.
+   Severity: Low   Confidence: High
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'admin123'
+   Severity: Low   Confidence: Medium
+>> Issue: [B602:subprocess_popen_with_shell_equals_true] subprocess call with shell=True identified, security issue.
+   Severity: High   Confidence: High
+>> Issue: [B506:yaml_load] Use of unsafe yaml load. Allows instantiation of arbitrary objects. Consider 
+yaml.safe_load().
+   Severity: Medium   Confidence: High
+>> Issue: [B301:blacklist] Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, 
+possible security issue.
+   Severity: Medium   Confidence: High
+>> Issue: [B324:hashlib] Use of weak MD5 hash for security. Consider usedforsecurity=False
+   Severity: High   Confidence: High
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+>> Issue: [B307:blacklist] Use of possibly insecure function - consider using safer ast.literal_eval.
+   Severity: Medium   Confidence: High
+
+==================== 2. SCA - pip-audit on application requirements ====================
+python.exe : No known vulnerabilities found
+At C:\Users\Lenovo\OneDrive\Desktop\lab3\04-devsecops\run-local-scans.ps1:24 char:1
++ & $py -m pip_audit -r "$repo\app\requirements.txt" --desc 2>&1 | Tee- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No known vulnerabilities found:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+==================== 2b. SCA - pip-audit on vulnerable demo requirements ====================
+python.exe : WARNING:pip_audit._cli:--no-deps is supported, but users are encouraged to fully hash their pinned 
+dependencies
+At C:\Users\Lenovo\OneDrive\Desktop\lab3\04-devsecops\run-local-scans.ps1:27 char:1
++ & $py -m pip_audit -r "$PSScriptRoot\demo-vulnerable\requirements.txt ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING:pip_aud...ed dependencies:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING:pip_audit._cli:Consider using a tool like `pip-compile`: 
+https://pip-tools.readthedocs.io/en/latest/#using-hashes
+Found 30 known vulnerabilities in 5 packages
+Name     Version ID              Fix Versions
+-------- ------- --------------- -------------
+flask    0.12.2  PYSEC-2019-179  1.0
+flask    0.12.2  PYSEC-2018-66   0.12.3
+flask    0.12.2  PYSEC-2023-62   2.2.5,2.3.2
+flask    0.12.2  PYSEC-2026-2151 3.1.3
+requests 2.19.1  PYSEC-2018-28   2.20.0
+requests 2.19.1  PYSEC-2023-74   2.31.0
+requests 2.19.1  PYSEC-2026-1873 2.32.0
+requests 2.19.1  PYSEC-2026-1872 2.32.4
+requests 2.19.1  PYSEC-2026-2275 2.33.0
+pyyaml   5.3     PYSEC-2020-96   5.3.1
+pyyaml   5.3     PYSEC-2021-142  5.4
+jinja2   2.10    PYSEC-2021-66   2.11.3
+jinja2   2.10    PYSEC-2019-217  2.10.1
+jinja2   2.10    PYSEC-2026-1473 3.1.3
+jinja2   2.10    PYSEC-2026-1471 3.1.6
+jinja2   2.10    PYSEC-2026-1474 3.1.4
+jinja2   2.10    PYSEC-2026-1475 3.1.5
+urllib3  1.24.1  PYSEC-2019-133  1.24.2
+urllib3  1.24.1  PYSEC-2019-132  1.24.3
+urllib3  1.24.1  PYSEC-2020-148  1.25.9
+urllib3  1.24.1  PYSEC-2023-192  1.26.17,2.0.6
+urllib3  1.24.1  PYSEC-2023-207  1.24.2
+urllib3  1.24.1  PYSEC-2023-212  1.26.18,2.0.7
+urllib3  1.24.1  PYSEC-2026-141  2.7.0
+urllib3  1.24.1  PYSEC-2026-1999 2.5.0
+urllib3  1.24.1  PYSEC-2026-1998 2.6.0
+urllib3  1.24.1  PYSEC-2026-1995 1.26.19,2.2.2
+urllib3  1.24.1  PYSEC-2026-1994 2.6.0
+urllib3  1.24.1  PYSEC-2026-1996 2.6.3
+urllib3  1.24.1  PYSEC-2026-4177 2.8.0
+
+==================== 3. Secret scan - gitleaks ====================
+docker : 
+At C:\Users\Lenovo\OneDrive\Desktop\lab3\04-devsecops\run-local-scans.ps1:31 char:5
++     docker run --rm -v "${repo}:/repo" $gitleaks detect --source /rep ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+[90m2:52PM[0m [32mINF[0m scan completed in 2m55s
+[90m2:52PM[0m [32mINF[0m no leaks found
+
+==================== 4. IaC / Dockerfile misconfiguration - trivy config ====================
+docker : 2026-11-29T14:52:51Z	INFO	[misconfig] Misconfiguration scanning is enabled
+At C:\Users\Lenovo\OneDrive\Desktop\lab3\04-devsecops\run-local-scans.ps1:34 char:5
++     docker run --rm -v "${repo}:/src" $trivy config /src --severity M ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-11-29T14:5...ning is enabled:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-11-29T14:52:51Z	INFO	[misconfig] Need to update the built-in checks
+2026-11-29T14:52:51Z	INFO	[misconfig] Downloading the built-in checks...
+31.26 KiB / 165.46 KiB [----------->________________________________________________] 18.89% ? p/s ?63.25 KiB / 165.46 
+KiB [---------------------->_____________________________________] 38.22% ? p/s ?111.25 KiB / 165.46 KiB 
+[--------------------------------------->___________________] 67.23% ? p/s ?127.25 KiB / 165.46 KiB 
+[---------------------------------->__________] 76.90% 159.90 KiB p/s ETA 0s127.25 KiB / 165.46 KiB 
+[---------------------------------->__________] 76.90% 159.90 KiB p/s ETA 0s127.25 KiB / 165.46 KiB 
+[---------------------------------->__________] 76.90% 159.90 KiB p/s ETA 0s165.46 KiB / 165.46 KiB 
+[------------------------------------------->] 100.00% 153.70 KiB p/s ETA 0s165.46 KiB / 165.46 KiB 
+[------------------------------------------->] 100.00% 153.70 KiB p/s ETA 0s165.46 KiB / 165.46 KiB 
+[----------------------------------------------] 100.00% 115.34 KiB p/s 1.6s2026-11-29T14:56:21Z	ERROR	[rego] Error 
+occurred while parsing. Trying to fallback to embedded check	
+file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego" 
+err="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego:30: rego_type_error: 
+undefined ref: input.aws.ec2.requestedamis[__local622__]\n\tinput.aws.ec2.requestedamis[__local622__]\n\t              
+^\n\t              have: \"requestedamis\"\n\t              want (one of): [\"instances\" \"launchconfigurations\" 
+\"launchtemplates\" \"networkacls\" \"securitygroups\" \"subnets\" \"volumes\" \"vpcs\"]"
+2026-11-29T14:56:21Z	ERROR	[rego] Failed to find embedded check, skipping	
+file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego"
+2026-11-29T14:56:21Z	ERROR	[rego] Error occurred while parsing	
+file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego" 
+err="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego:30: rego_type_error: 
+undefined ref: input.aws.ec2.requestedamis[__local622__]\n\tinput.aws.ec2.requestedamis[__local622__]\n\t              
+^\n\t              have: \"requestedamis\"\n\t              want (one of): [\"instances\" \"launchconfigurations\" 
+\"launchtemplates\" \"networkacls\" \"securitygroups\" \"subnets\" \"volumes\" \"vpcs\"]"
+2026-11-29T14:56:33Z	ERROR	[rego] Error occurred while parsing. Trying to fallback to embedded check	
+file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego" 
+err="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego:30: rego_type_error: 
+undefined ref: input.aws.ec2.requestedamis[__local622__]\n\tinput.aws.ec2.requestedamis[__local622__]\n\t              
+^\n\t              have: \"requestedamis\"\n\t              want (one of): [\"instances\" \"launchconfigurations\" 
+\"launchtemplates\" \"networkacls\" \"securitygroups\" \"subnets\" \"volumes\" \"vpcs\"]"
+2026-11-29T14:56:33Z	ERROR	[rego] Failed to find embedded check, skipping	
+file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego"
+2026-11-29T14:56:33Z	ERROR	[rego] Error occurred while parsing	
+file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego" 
+err="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego:30: rego_type_error: 
+undefined ref: input.aws.ec2.requestedamis[__local622__]\n\tinput.aws.ec2.requestedamis[__local622__]\n\t              
+^\n\t              have: \"requestedamis\"\n\t              want (one of): [\"instances\" \"launchconfigurations\" 
+\"launchtemplates\" \"networkacls\" \"securitygroups\" \"subnets\" \"volumes\" \"vpcs\"]"
+2026-11-29T14:56:48Z	ERROR	[rego] Error occurred while parsing. Trying to fallback to embedded check	
+file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego" 
+err="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego:30: rego_type_error: 
+undefined ref: input.aws.ec2.requestedamis[__local622__]\n\tinput.aws.ec2.requestedamis[__local622__]\n\t              
+^\n\t              have: \"requestedamis\"\n\t              want (one of): [\"instances\" \"launchconfigurations\" 
+\"launchtemplates\" \"networkacls\" \"securitygroups\" \"subnets\" \"volumes\" \"vpcs\"]"
+2026-11-29T14:56:48Z	ERROR	[rego] Failed to find embedded check, skipping	
+file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego"
+2026-11-29T14:56:48Z	ERROR	[rego] Error occurred while parsing	
+file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego" 
+err="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego:30: rego_type_error: 
+undefined ref: input.aws.ec2.requestedamis[__local622__]\n\tinput.aws.ec2.requestedamis[__local622__]\n\t              
+^\n\t              have: \"requestedamis\"\n\t              want (one of): [\"instances\" \"launchconfigurations\" 
+\"launchtemplates\" \"networkacls\" \"securitygroups\" \"subnets\" \"volumes\" \"vpcs\"]"
+2026-11-29T14:56:51Z	INFO	[terraform scanner] Scanning root module	file_path="02-terraform"
+2026-11-29T14:56:56Z	ERROR	[rego] Error occurred while parsing. Trying to fallback to embedded check	
+file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego" 
+err="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego:30: rego_type_error: 
+undefined ref: input.aws.ec2.requestedamis[__local622__]\n\tinput.aws.ec2.requestedamis[__local622__]\n\t              
+^\n\t              have: \"requestedamis\"\n\t              want (one of): [\"instances\" \"launchconfigurations\" 
+\"launchtemplates\" \"networkacls\" \"securitygroups\" \"subnets\" \"volumes\" \"vpcs\"]"
+2026-11-29T14:56:56Z	ERROR	[rego] Failed to find embedded check, skipping	
+file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego"
+2026-11-29T14:56:56Z	ERROR	[rego] Error occurred while parsing	
+file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego" 
+err="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego:30: rego_type_error: 
+undefined ref: input.aws.ec2.requestedamis[__local622__]\n\tinput.aws.ec2.requestedamis[__local622__]\n\t              
+^\n\t              have: \"requestedamis\"\n\t              want (one of): [\"instances\" \"launchconfigurations\" 
+\"launchtemplates\" \"networkacls\" \"securitygroups\" \"subnets\" \"volumes\" \"vpcs\"]"
+2026-11-29T14:56:58Z	INFO	[terraform scanner] Scanning root module	file_path="."
+2026-11-29T14:56:59Z	INFO	Detected config files	num=6
+
+01-ansible/control/Dockerfile (dockerfile)
+==========================================
+Tests: 25 (SUCCESSES: 24, FAILURES: 1)
+Failures: 1 (MEDIUM: 0, HIGH: 1, CRITICAL: 0)
+
+AVD-DS-0002 (HIGH): Specify at least 1 USER command in Dockerfile with non-root user as argument
+════════════════════════════════════════
+Running containers with 'root' user can lead to a container escape situation. It is a best practice to run containers as non-root users, which can be done by adding a 'USER' statement to the Dockerfile.
+
+See https://avd.aquasec.com/misconfig/ds002
+────────────────────────────────────────
+
+
+
+01-ansible/node/Dockerfile (dockerfile)
+=======================================
+Tests: 25 (SUCCESSES: 23, FAILURES: 2)
+Failures: 2 (MEDIUM: 1, HIGH: 1, CRITICAL: 0)
+
+AVD-DS-0002 (HIGH): Specify at least 1 USER command in Dockerfile with non-root user as argument
+════════════════════════════════════════
+Running containers with 'root' user can lead to a container escape situation. It is a best practice to run containers as non-root users, which can be done by adding a 'USER' statement to the Dockerfile.
+
+See https://avd.aquasec.com/misconfig/ds002
+────────────────────────────────────────
+
+
+AVD-DS-0004 (MEDIUM): Port 22 should not be exposed in Dockerfile
+════════════════════════════════════════
+Exposing port 22 might allow users to SSH into the container.
+
+See https://avd.aquasec.com/misconfig/ds004
+────────────────────────────────────────
+ 01-ansible/node/Dockerfile:13
+────────────────────────────────────────
+  13 [ EXPOSE 22 80
+────────────────────────────────────────
+
+
+
+04-devsecops/demo-vulnerable/Dockerfile (dockerfile)
+====================================================
+Tests: 25 (SUCCESSES: 22, FAILURES: 3)
+Failures: 3 (MEDIUM: 2, HIGH: 1, CRITICAL: 0)
+
+AVD-DS-0001 (MEDIUM): Specify a tag in the 'FROM' statement for image 'python'
+════════════════════════════════════════
+When using a 'FROM' statement you should use a specific tag to avoid uncontrolled behavior when the image is updated.
+
+See https://avd.aquasec.com/misconfig/ds001
+────────────────────────────────────────
+ 04-devsecops/demo-vulnerable/Dockerfile:2
+────────────────────────────────────────
+   2 [ FROM python:latest
+────────────────────────────────────────
+
+
+AVD-DS-0002 (HIGH): Specify at least 1 USER command in Dockerfile with non-root user as argument
+════════════════════════════════════════
+Running containers with 'root' user can lead to a container escape situation. It is a best practice to run containers as non-root users, which can be done by adding a 'USER' statement to the Dockerfile.
+
+See https://avd.aquasec.com/misconfig/ds002
+────────────────────────────────────────
+
+
+AVD-DS-0004 (MEDIUM): Port 22 should not be exposed in Dockerfile
+════════════════════════════════════════
+Exposing port 22 might allow users to SSH into the container.
+
+See https://avd.aquasec.com/misconfig/ds004
+────────────────────────────────────────
+ 04-devsecops/demo-vulnerable/Dockerfile:5
+────────────────────────────────────────
+   5 [ EXPOSE 22
+────────────────────────────────────────
+
+
+
+==================== 5. Container image scan - trivy image ====================
+docker : 2026-11-29T14:57:22Z	INFO	[vulndb] Need to update DB
+At C:\Users\Lenovo\OneDrive\Desktop\lab3\04-devsecops\run-local-scans.ps1:38 char:5
++     docker run --rm -v //var/run/docker.sock:/var/run/docker.sock $tr ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-11-29T14:5...ed to update DB:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-11-29T14:57:22Z	INFO	[vulndb] Downloading vulnerability DB...
+2026-11-29T14:57:22Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+63.24 KiB / 138.86 MiB [>____________________________________________________________] 0.04% ? p/s ?63.24 KiB / 138.86 
+MiB [>____________________________________________________________] 0.04% ? p/s ?63.24 KiB / 138.86 MiB 
+[>____________________________________________________________] 0.04% ? p/s ?95.24 KiB / 138.86 MiB 
+[>____________________________________________] 0.07% 52.57 KiB p/s ETA 45m3s95.24 KiB / 138.86 MiB 
+[>____________________________________________] 0.07% 52.57 KiB p/s ETA 45m3s127.24 KiB / 138.86 MiB 
+[>___________________________________________] 0.09% 52.57 KiB p/s ETA 45m2s159.24 KiB / 138.86 MiB 
+[>___________________________________________] 0.11% 56.15 KiB p/s ETA 42m9s159.24 KiB / 138.86 MiB 
+[>___________________________________________] 0.11% 56.15 KiB p/s ETA 42m9s271.24 KiB / 138.86 MiB 
+[>___________________________________________] 0.19% 56.15 KiB p/s ETA 42m7s271.24 KiB / 138.86 MiB 
+[>__________________________________________] 0.19% 64.57 KiB p/s ETA 36m37s383.24 KiB / 138.86 MiB 
+[>__________________________________________] 0.27% 64.57 KiB p/s ETA 36m36s431.24 KiB / 138.86 MiB 
+[>__________________________________________] 0.30% 64.57 KiB p/s ETA 36m35s431.24 KiB / 138.86 MiB 
+[>__________________________________________] 0.30% 77.62 KiB p/s ETA 30m26s527.24 KiB / 138.86 MiB 
+[>__________________________________________] 0.37% 77.62 KiB p/s ETA 30m25s687.24 KiB / 138.86 MiB 
+[>__________________________________________] 0.48% 77.62 KiB p/s ETA 30m23s991.24 KiB / 138.86 MiB 
+[>_________________________________________] 0.70% 132.84 KiB p/s ETA 17m42s1.01 MiB / 138.86 MiB 
+[>___________________________________________] 0.73% 132.84 KiB p/s ETA 17m42s1.45 MiB / 138.86 MiB 
+[>___________________________________________] 1.05% 132.84 KiB p/s ETA 17m39s1.73 MiB / 138.86 MiB 
+[>___________________________________________] 1.25% 208.58 KiB p/s ETA 11m13s1.83 MiB / 138.86 MiB 
+[>___________________________________________] 1.32% 208.58 KiB p/s ETA 11m12s1.89 MiB / 138.86 MiB 
+[>___________________________________________] 1.36% 208.58 KiB p/s ETA 11m12s2.39 MiB / 138.86 MiB 
+[>____________________________________________] 1.72% 267.36 KiB p/s ETA 8m42s3.01 MiB / 138.86 MiB 
+[>____________________________________________] 2.17% 267.36 KiB p/s ETA 8m40s3.51 MiB / 138.86 MiB 
+[->___________________________________________] 2.53% 267.36 KiB p/s ETA 8m38s3.58 MiB / 138.86 MiB 
+[->____________________________________________] 2.58% 380.88 KiB p/s ETA 6m3s3.58 MiB / 138.86 MiB 
+[->____________________________________________] 2.58% 380.88 KiB p/s ETA 6m3s3.95 MiB / 138.86 MiB 
+[->____________________________________________] 2.85% 380.88 KiB p/s ETA 6m2s3.95 MiB / 138.86 MiB 
+[->___________________________________________] 2.85% 397.58 KiB p/s ETA 5m47s3.95 MiB / 138.86 MiB 
+[->___________________________________________] 2.85% 397.58 KiB p/s ETA 5m47s4.06 MiB / 138.86 MiB 
+[->___________________________________________] 2.93% 397.58 KiB p/s ETA 5m47s4.45 MiB / 138.86 MiB 
+[->___________________________________________] 3.21% 426.98 KiB p/s ETA 5m22s6.01 MiB / 138.86 MiB 
+[->___________________________________________] 4.33% 426.98 KiB p/s ETA 5m18s6.01 MiB / 138.86 MiB 
+[->___________________________________________] 4.33% 426.98 KiB p/s ETA 5m18s6.01 MiB / 138.86 MiB 
+[->___________________________________________] 4.33% 571.58 KiB p/s ETA 3m57s6.01 MiB / 138.86 MiB 
+[->___________________________________________] 4.33% 571.58 KiB p/s ETA 3m57s6.01 MiB / 138.86 MiB 
+[->___________________________________________] 4.33% 571.58 KiB p/s ETA 3m57s6.01 MiB / 138.86 MiB 
+[->___________________________________________] 4.33% 534.71 KiB p/s ETA 4m14s6.20 MiB / 138.86 MiB 
+[-->__________________________________________] 4.47% 534.71 KiB p/s ETA 4m14s6.48 MiB / 138.86 MiB 
+[-->__________________________________________] 4.67% 534.71 KiB p/s ETA 4m13s7.08 MiB / 138.86 MiB 
+[-->__________________________________________] 5.10% 617.26 KiB p/s ETA 3m38s7.08 MiB / 138.86 MiB 
+[-->__________________________________________] 5.10% 617.26 KiB p/s ETA 3m38s7.08 MiB / 138.86 MiB 
+[-->__________________________________________] 5.10% 617.26 KiB p/s ETA 3m38s7.17 MiB / 138.86 MiB 
+[-->__________________________________________] 5.16% 587.77 KiB p/s ETA 3m49s7.39 MiB / 138.86 MiB 
+[-->__________________________________________] 5.32% 587.77 KiB p/s ETA 3m49s7.92 MiB / 138.86 MiB 
+[-->__________________________________________] 5.70% 587.77 KiB p/s ETA 3m48s8.41 MiB / 138.86 MiB 
+[-->__________________________________________] 6.05% 685.66 KiB p/s ETA 3m14s9.14 MiB / 138.86 MiB 
+[-->__________________________________________] 6.58% 685.66 KiB p/s ETA 3m13s9.73 MiB / 138.86 MiB 
+[--->_________________________________________] 7.01% 685.66 KiB p/s ETA 3m12s10.69 MiB / 138.86 MiB 
+[--->________________________________________] 7.70% 892.65 KiB p/s ETA 2m27s11.23 MiB / 138.86 MiB 
+[--->________________________________________] 8.09% 892.65 KiB p/s ETA 2m26s12.05 MiB / 138.86 MiB 
+[--->________________________________________] 8.68% 892.65 KiB p/s ETA 2m25s12.39 MiB / 138.86 MiB 
+[--->________________________________________] 8.93% 1022.56 KiB p/s ETA 2m6s12.89 MiB / 138.86 MiB 
+[---->_______________________________________] 9.29% 1022.56 KiB p/s ETA 2m6s13.58 MiB / 138.86 MiB 
+[---->_______________________________________] 9.78% 1022.56 KiB p/s ETA 2m5s14.21 MiB / 138.86 MiB 
+[---->________________________________________] 10.23% 1.13 MiB p/s ETA 1m50s14.90 MiB / 138.86 MiB 
+[---->________________________________________] 10.73% 1.13 MiB p/s ETA 1m49s15.80 MiB / 138.86 MiB 
+[----->_______________________________________] 11.38% 1.13 MiB p/s ETA 1m48s16.62 MiB / 138.86 MiB 
+[----->_______________________________________] 11.97% 1.32 MiB p/s ETA 1m32s17.21 MiB / 138.86 MiB 
+[----->_______________________________________] 12.40% 1.32 MiB p/s ETA 1m32s17.65 MiB / 138.86 MiB 
+[----->_______________________________________] 12.71% 1.32 MiB p/s ETA 1m32s18.06 MiB / 138.86 MiB 
+[----->_______________________________________] 13.00% 1.39 MiB p/s ETA 1m27s18.24 MiB / 138.86 MiB 
+[----->_______________________________________] 13.14% 1.39 MiB p/s ETA 1m27s18.24 MiB / 138.86 MiB 
+[----->_______________________________________] 13.14% 1.39 MiB p/s ETA 1m27s18.24 MiB / 138.86 MiB 
+[----->_______________________________________] 13.14% 1.32 MiB p/s ETA 1m31s18.62 MiB / 138.86 MiB 
+[------>______________________________________] 13.41% 1.32 MiB p/s ETA 1m31s18.90 MiB / 138.86 MiB 
+[------>______________________________________] 13.61% 1.32 MiB p/s ETA 1m31s19.59 MiB / 138.86 MiB 
+[------>______________________________________] 14.11% 1.37 MiB p/s ETA 1m26s19.90 MiB / 138.86 MiB 
+[------>______________________________________] 14.33% 1.37 MiB p/s ETA 1m26s20.56 MiB / 138.86 MiB 
+[------>______________________________________] 14.81% 1.37 MiB p/s ETA 1m26s21.52 MiB / 138.86 MiB 
+[------>______________________________________] 15.50% 1.50 MiB p/s ETA 1m18s21.99 MiB / 138.86 MiB 
+[------->_____________________________________] 15.83% 1.50 MiB p/s ETA 1m18s22.61 MiB / 138.86 MiB 
+[------->_____________________________________] 16.28% 1.50 MiB p/s ETA 1m17s23.05 MiB / 138.86 MiB 
+[------->_____________________________________] 16.60% 1.56 MiB p/s ETA 1m14s23.71 MiB / 138.86 MiB 
+[------->_____________________________________] 17.07% 1.56 MiB p/s ETA 1m13s24.83 MiB / 138.86 MiB 
+[-------->____________________________________] 17.88% 1.56 MiB p/s ETA 1m13s25.27 MiB / 138.86 MiB 
+[-------->_____________________________________] 18.20% 1.70 MiB p/s ETA 1m6s25.67 MiB / 138.86 MiB 
+[-------->_____________________________________] 18.49% 1.70 MiB p/s ETA 1m6s25.99 MiB / 138.86 MiB 
+[-------->_____________________________________] 18.71% 1.70 MiB p/s ETA 1m6s26.21 MiB / 138.86 MiB 
+[-------->_____________________________________] 18.88% 1.70 MiB p/s ETA 1m6s26.64 MiB / 138.86 MiB 
+[-------->_____________________________________] 19.19% 1.70 MiB p/s ETA 1m6s27.08 MiB / 138.86 MiB 
+[-------->_____________________________________] 19.50% 1.70 MiB p/s ETA 1m5s27.33 MiB / 138.86 MiB 
+[--------->____________________________________] 19.68% 1.71 MiB p/s ETA 1m5s27.61 MiB / 138.86 MiB 
+[--------->____________________________________] 19.88% 1.71 MiB p/s ETA 1m5s27.96 MiB / 138.86 MiB 
+[--------->____________________________________] 20.13% 1.71 MiB p/s ETA 1m4s28.37 MiB / 138.86 MiB 
+[--------->____________________________________] 20.43% 1.71 MiB p/s ETA 1m4s28.55 MiB / 138.86 MiB 
+[--------->____________________________________] 20.56% 1.71 MiB p/s ETA 1m4s28.74 MiB / 138.86 MiB 
+[--------->____________________________________] 20.70% 1.71 MiB p/s ETA 1m4s28.89 MiB / 138.86 MiB 
+[--------->____________________________________] 20.81% 1.65 MiB p/s ETA 1m6s29.33 MiB / 138.86 MiB 
+[--------->____________________________________] 21.12% 1.65 MiB p/s ETA 1m6s29.96 MiB / 138.86 MiB 
+[--------->____________________________________] 21.58% 1.65 MiB p/s ETA 1m5s30.99 MiB / 138.86 MiB 
+[---------->___________________________________] 22.32% 1.77 MiB p/s ETA 1m0s31.52 MiB / 138.86 MiB 
+[---------->___________________________________] 22.70% 1.77 MiB p/s ETA 1m0s32.02 MiB / 138.86 MiB 
+[---------->___________________________________] 23.06% 1.77 MiB p/s ETA 1m0s33.08 MiB / 138.86 MiB 
+[----------->___________________________________] 23.82% 1.88 MiB p/s ETA 56s33.17 MiB / 138.86 MiB 
+[----------->___________________________________] 23.89% 1.88 MiB p/s ETA 56s33.71 MiB / 138.86 MiB 
+[----------->___________________________________] 24.27% 1.88 MiB p/s ETA 55s34.36 MiB / 138.86 MiB 
+[----------->___________________________________] 24.75% 1.90 MiB p/s ETA 55s34.71 MiB / 138.86 MiB 
+[----------->___________________________________] 24.99% 1.90 MiB p/s ETA 54s35.22 MiB / 138.86 MiB 
+[----------->___________________________________] 25.37% 1.90 MiB p/s ETA 54s35.90 MiB / 138.86 MiB 
+[------------>__________________________________] 25.86% 1.94 MiB p/s ETA 52s36.32 MiB / 138.86 MiB 
+[------------>__________________________________] 26.16% 1.94 MiB p/s ETA 52s36.95 MiB / 138.86 MiB 
+[------------>__________________________________] 26.61% 1.94 MiB p/s ETA 52s37.53 MiB / 138.86 MiB 
+[------------>__________________________________] 27.02% 1.99 MiB p/s ETA 50s38.31 MiB / 138.86 MiB 
+[------------>__________________________________] 27.59% 1.99 MiB p/s ETA 50s39.62 MiB / 138.86 MiB 
+[------------->_________________________________] 28.53% 1.99 MiB p/s ETA 49s40.34 MiB / 138.86 MiB 
+[------------->_________________________________] 29.05% 2.16 MiB p/s ETA 45s41.06 MiB / 138.86 MiB 
+[------------->_________________________________] 29.57% 2.16 MiB p/s ETA 45s41.49 MiB / 138.86 MiB 
+[-------------->________________________________] 29.88% 2.16 MiB p/s ETA 45s42.17 MiB / 138.86 MiB 
+[-------------->________________________________] 30.37% 2.22 MiB p/s ETA 43s42.87 MiB / 138.86 MiB 
+[-------------->________________________________] 30.87% 2.22 MiB p/s ETA 43s43.09 MiB / 138.86 MiB 
+[-------------->________________________________] 31.03% 2.22 MiB p/s ETA 43s43.93 MiB / 138.86 MiB 
+[-------------->________________________________] 31.64% 2.27 MiB p/s ETA 41s44.59 MiB / 138.86 MiB 
+[--------------->_______________________________] 32.11% 2.27 MiB p/s ETA 41s45.40 MiB / 138.86 MiB 
+[--------------->_______________________________] 32.70% 2.27 MiB p/s ETA 41s46.81 MiB / 138.86 MiB 
+[--------------->_______________________________] 33.71% 2.43 MiB p/s ETA 37s47.40 MiB / 138.86 MiB 
+[---------------->______________________________] 34.14% 2.43 MiB p/s ETA 37s48.24 MiB / 138.86 MiB 
+[---------------->______________________________] 34.74% 2.43 MiB p/s ETA 37s49.56 MiB / 138.86 MiB 
+[---------------->______________________________] 35.69% 2.57 MiB p/s ETA 34s49.78 MiB / 138.86 MiB 
+[---------------->______________________________] 35.85% 2.57 MiB p/s ETA 34s50.49 MiB / 138.86 MiB 
+[----------------->_____________________________] 36.36% 2.57 MiB p/s ETA 34s51.60 MiB / 138.86 MiB 
+[----------------->_____________________________] 37.16% 2.62 MiB p/s ETA 33s52.44 MiB / 138.86 MiB 
+[----------------->_____________________________] 37.76% 2.62 MiB p/s ETA 32s52.84 MiB / 138.86 MiB 
+[----------------->_____________________________] 38.05% 2.62 MiB p/s ETA 32s53.56 MiB / 138.86 MiB 
+[------------------>____________________________] 38.57% 2.67 MiB p/s ETA 31s54.44 MiB / 138.86 MiB 
+[------------------>____________________________] 39.20% 2.67 MiB p/s ETA 31s54.94 MiB / 138.86 MiB 
+[------------------>____________________________] 39.56% 2.67 MiB p/s ETA 31s55.00 MiB / 138.86 MiB 
+[------------------>____________________________] 39.61% 2.65 MiB p/s ETA 31s55.00 MiB / 138.86 MiB 
+[------------------>____________________________] 39.61% 2.65 MiB p/s ETA 31s55.00 MiB / 138.86 MiB 
+[------------------>____________________________] 39.61% 2.65 MiB p/s ETA 31s55.25 MiB / 138.86 MiB 
+[------------------>____________________________] 39.79% 2.50 MiB p/s ETA 33s55.97 MiB / 138.86 MiB 
+[------------------>____________________________] 40.31% 2.50 MiB p/s ETA 33s55.97 MiB / 138.86 MiB 
+[------------------>____________________________] 40.31% 2.50 MiB p/s ETA 33s56.25 MiB / 138.86 MiB 
+[------------------->___________________________] 40.51% 2.45 MiB p/s ETA 33s56.28 MiB / 138.86 MiB 
+[------------------->___________________________] 40.53% 2.45 MiB p/s ETA 33s58.25 MiB / 138.86 MiB 
+[------------------->___________________________] 41.95% 2.45 MiB p/s ETA 32s58.25 MiB / 138.86 MiB 
+[------------------->___________________________] 41.95% 2.51 MiB p/s ETA 32s59.22 MiB / 138.86 MiB 
+[-------------------->__________________________] 42.65% 2.51 MiB p/s ETA 31s59.56 MiB / 138.86 MiB 
+[-------------------->__________________________] 42.90% 2.51 MiB p/s ETA 31s60.50 MiB / 138.86 MiB 
+[-------------------->__________________________] 43.57% 2.59 MiB p/s ETA 30s61.66 MiB / 138.86 MiB 
+[-------------------->__________________________] 44.41% 2.59 MiB p/s ETA 29s62.19 MiB / 138.86 MiB 
+[--------------------->_________________________] 44.79% 2.59 MiB p/s ETA 29s62.60 MiB / 138.86 MiB 
+[--------------------->_________________________] 45.08% 2.65 MiB p/s ETA 28s63.04 MiB / 138.86 MiB 
+[--------------------->_________________________] 45.40% 2.65 MiB p/s ETA 28s63.63 MiB / 138.86 MiB 
+[--------------------->_________________________] 45.82% 2.65 MiB p/s ETA 28s64.35 MiB / 138.86 MiB 
+[--------------------->_________________________] 46.34% 2.66 MiB p/s ETA 27s64.63 MiB / 138.86 MiB 
+[--------------------->_________________________] 46.54% 2.66 MiB p/s ETA 27s65.07 MiB / 138.86 MiB 
+[---------------------->________________________] 46.86% 2.66 MiB p/s ETA 27s65.19 MiB / 138.86 MiB 
+[---------------------->________________________] 46.95% 2.58 MiB p/s ETA 28s65.19 MiB / 138.86 MiB 
+[---------------------->________________________] 46.95% 2.58 MiB p/s ETA 28s65.19 MiB / 138.86 MiB 
+[---------------------->________________________] 46.95% 2.58 MiB p/s ETA 28s66.07 MiB / 138.86 MiB 
+[---------------------->________________________] 47.58% 2.51 MiB p/s ETA 29s67.13 MiB / 138.86 MiB 
+[---------------------->________________________] 48.34% 2.51 MiB p/s ETA 28s67.54 MiB / 138.86 MiB 
+[---------------------->________________________] 48.64% 2.51 MiB p/s ETA 28s67.54 MiB / 138.86 MiB 
+[---------------------->________________________] 48.64% 2.51 MiB p/s ETA 28s67.54 MiB / 138.86 MiB 
+[---------------------->________________________] 48.64% 2.51 MiB p/s ETA 28s68.85 MiB / 138.86 MiB 
+[----------------------->_______________________] 49.58% 2.51 MiB p/s ETA 27s69.38 MiB / 138.86 MiB 
+[----------------------->_______________________] 49.96% 2.54 MiB p/s ETA 27s69.63 MiB / 138.86 MiB 
+[----------------------->_______________________] 50.14% 2.54 MiB p/s ETA 27s69.63 MiB / 138.86 MiB 
+[----------------------->_______________________] 50.14% 2.54 MiB p/s ETA 27s70.81 MiB / 138.86 MiB 
+[----------------------->_______________________] 51.00% 2.53 MiB p/s ETA 26s72.39 MiB / 138.86 MiB 
+[------------------------>______________________] 52.14% 2.53 MiB p/s ETA 26s73.14 MiB / 138.86 MiB 
+[------------------------>______________________] 52.68% 2.53 MiB p/s ETA 25s73.19 MiB / 138.86 MiB 
+[------------------------>______________________] 52.71% 2.62 MiB p/s ETA 25s74.02 MiB / 138.86 MiB 
+[------------------------->_____________________] 53.31% 2.62 MiB p/s ETA 24s75.15 MiB / 138.86 MiB 
+[------------------------->_____________________] 54.12% 2.62 MiB p/s ETA 24s75.55 MiB / 138.86 MiB 
+[------------------------->_____________________] 54.41% 2.71 MiB p/s ETA 23s75.92 MiB / 138.86 MiB 
+[------------------------->_____________________] 54.67% 2.71 MiB p/s ETA 23s76.87 MiB / 138.86 MiB 
+[-------------------------->____________________] 55.36% 2.71 MiB p/s ETA 22s77.89 MiB / 138.86 MiB 
+[-------------------------->____________________] 56.09% 2.79 MiB p/s ETA 21s78.55 MiB / 138.86 MiB 
+[-------------------------->____________________] 56.57% 2.79 MiB p/s ETA 21s79.11 MiB / 138.86 MiB 
+[-------------------------->____________________] 56.97% 2.79 MiB p/s ETA 21s79.83 MiB / 138.86 MiB 
+[--------------------------->___________________] 57.49% 2.81 MiB p/s ETA 20s79.98 MiB / 138.86 MiB 
+[--------------------------->___________________] 57.60% 2.81 MiB p/s ETA 20s79.98 MiB / 138.86 MiB 
+[--------------------------->___________________] 57.60% 2.81 MiB p/s ETA 20s79.98 MiB / 138.86 MiB 
+[--------------------------->___________________] 57.60% 2.65 MiB p/s ETA 22s80.73 MiB / 138.86 MiB 
+[--------------------------->___________________] 58.14% 2.65 MiB p/s ETA 21s81.17 MiB / 138.86 MiB 
+[--------------------------->___________________] 58.46% 2.65 MiB p/s ETA 21s82.57 MiB / 138.86 MiB 
+[--------------------------->___________________] 59.46% 2.76 MiB p/s ETA 20s84.07 MiB / 138.86 MiB 
+[---------------------------->__________________] 60.54% 2.76 MiB p/s ETA 19s84.53 MiB / 138.86 MiB 
+[---------------------------->__________________] 60.88% 2.76 MiB p/s ETA 19s84.72 MiB / 138.86 MiB 
+[---------------------------->__________________] 61.01% 2.81 MiB p/s ETA 19s84.73 MiB / 138.86 MiB 
+[---------------------------->__________________] 61.02% 2.81 MiB p/s ETA 19s84.82 MiB / 138.86 MiB 
+[---------------------------->__________________] 61.08% 2.81 MiB p/s ETA 19s84.82 MiB / 138.86 MiB 
+[---------------------------->__________________] 61.08% 2.64 MiB p/s ETA 20s86.25 MiB / 138.86 MiB 
+[----------------------------->_________________] 62.12% 2.64 MiB p/s ETA 19s86.25 MiB / 138.86 MiB 
+[----------------------------->_________________] 62.12% 2.64 MiB p/s ETA 19s87.75 MiB / 138.86 MiB 
+[----------------------------->_________________] 63.20% 2.78 MiB p/s ETA 18s89.13 MiB / 138.86 MiB 
+[------------------------------>________________] 64.19% 2.78 MiB p/s ETA 17s89.84 MiB / 138.86 MiB 
+[------------------------------>________________] 64.70% 2.78 MiB p/s ETA 17s90.85 MiB / 138.86 MiB 
+[------------------------------>________________] 65.43% 2.94 MiB p/s ETA 16s91.67 MiB / 138.86 MiB 
+[------------------------------->_______________] 66.02% 2.94 MiB p/s ETA 16s92.11 MiB / 138.86 MiB 
+[------------------------------->_______________] 66.33% 2.94 MiB p/s ETA 15s93.12 MiB / 138.86 MiB 
+[------------------------------->_______________] 67.06% 2.99 MiB p/s ETA 15s93.94 MiB / 138.86 MiB 
+[------------------------------->_______________] 67.65% 2.99 MiB p/s ETA 15s94.72 MiB / 138.86 MiB 
+[-------------------------------->______________] 68.21% 2.99 MiB p/s ETA 14s95.57 MiB / 138.86 MiB 
+[-------------------------------->______________] 68.82% 3.06 MiB p/s ETA 14s96.10 MiB / 138.86 MiB 
+[-------------------------------->______________] 69.21% 3.06 MiB p/s ETA 13s96.63 MiB / 138.86 MiB 
+[-------------------------------->______________] 69.59% 3.06 MiB p/s ETA 13s96.63 MiB / 138.86 MiB 
+[-------------------------------->______________] 69.59% 2.98 MiB p/s ETA 14s97.32 MiB / 138.86 MiB 
+[-------------------------------->______________] 70.08% 2.98 MiB p/s ETA 13s98.10 MiB / 138.86 MiB 
+[--------------------------------->_____________] 70.65% 2.98 MiB p/s ETA 13s98.98 MiB / 138.86 MiB 
+[--------------------------------->_____________] 71.28% 3.04 MiB p/s ETA 13s100.26 MiB / 138.86 MiB 
+[--------------------------------->____________] 72.20% 3.04 MiB p/s ETA 12s101.30 MiB / 138.86 MiB 
+[--------------------------------->____________] 72.95% 3.04 MiB p/s ETA 12s101.95 MiB / 138.86 MiB 
+[--------------------------------->____________] 73.42% 3.16 MiB p/s ETA 11s102.92 MiB / 138.86 MiB 
+[---------------------------------->___________] 74.12% 3.16 MiB p/s ETA 11s103.46 MiB / 138.86 MiB 
+[---------------------------------->___________] 74.50% 3.16 MiB p/s ETA 11s104.35 MiB / 138.86 MiB 
+[---------------------------------->___________] 75.15% 3.22 MiB p/s ETA 10s105.30 MiB / 138.86 MiB 
+[---------------------------------->___________] 75.83% 3.22 MiB p/s ETA 10s105.30 MiB / 138.86 MiB 
+[---------------------------------->___________] 75.83% 3.22 MiB p/s ETA 10s105.33 MiB / 138.86 MiB 
+[---------------------------------->___________] 75.85% 3.11 MiB p/s ETA 10s107.98 MiB / 138.86 MiB 
+[------------------------------------>__________] 77.76% 3.11 MiB p/s ETA 9s108.92 MiB / 138.86 MiB 
+[------------------------------------>__________] 78.44% 3.11 MiB p/s ETA 9s109.33 MiB / 138.86 MiB 
+[------------------------------------->_________] 78.74% 3.34 MiB p/s ETA 8s109.67 MiB / 138.86 MiB 
+[------------------------------------->_________] 78.98% 3.34 MiB p/s ETA 8s110.53 MiB / 138.86 MiB 
+[------------------------------------->_________] 79.60% 3.34 MiB p/s ETA 8s111.31 MiB / 138.86 MiB 
+[------------------------------------->_________] 80.16% 3.34 MiB p/s ETA 8s112.00 MiB / 138.86 MiB 
+[------------------------------------->_________] 80.66% 3.34 MiB p/s ETA 8s112.58 MiB / 138.86 MiB 
+[-------------------------------------->________] 81.07% 3.34 MiB p/s ETA 7s113.52 MiB / 138.86 MiB 
+[-------------------------------------->________] 81.75% 3.36 MiB p/s ETA 7s114.08 MiB / 138.86 MiB 
+[-------------------------------------->________] 82.15% 3.36 MiB p/s ETA 7s114.08 MiB / 138.86 MiB 
+[-------------------------------------->________] 82.15% 3.36 MiB p/s ETA 7s114.64 MiB / 138.86 MiB 
+[-------------------------------------->________] 82.56% 3.27 MiB p/s ETA 7s114.96 MiB / 138.86 MiB 
+[-------------------------------------->________] 82.79% 3.27 MiB p/s ETA 7s115.18 MiB / 138.86 MiB 
+[-------------------------------------->________] 82.94% 3.27 MiB p/s ETA 7s117.27 MiB / 138.86 MiB 
+[--------------------------------------->_______] 84.45% 3.34 MiB p/s ETA 6s117.73 MiB / 138.86 MiB 
+[--------------------------------------->_______] 84.79% 3.34 MiB p/s ETA 6s118.48 MiB / 138.86 MiB 
+[---------------------------------------->______] 85.33% 3.34 MiB p/s ETA 6s118.48 MiB / 138.86 MiB 
+[---------------------------------------->______] 85.33% 3.25 MiB p/s ETA 6s118.98 MiB / 138.86 MiB 
+[---------------------------------------->______] 85.69% 3.25 MiB p/s ETA 6s120.42 MiB / 138.86 MiB 
+[---------------------------------------->______] 86.72% 3.25 MiB p/s ETA 5s121.23 MiB / 138.86 MiB 
+[----------------------------------------->_____] 87.31% 3.34 MiB p/s ETA 5s121.23 MiB / 138.86 MiB 
+[----------------------------------------->_____] 87.31% 3.34 MiB p/s ETA 5s121.70 MiB / 138.86 MiB 
+[----------------------------------------->_____] 87.65% 3.34 MiB p/s ETA 5s122.64 MiB / 138.86 MiB 
+[----------------------------------------->_____] 88.32% 3.28 MiB p/s ETA 4s123.86 MiB / 138.86 MiB 
+[----------------------------------------->_____] 89.20% 3.28 MiB p/s ETA 4s125.20 MiB / 138.86 MiB 
+[------------------------------------------>____] 90.17% 3.28 MiB p/s ETA 4s125.36 MiB / 138.86 MiB 
+[------------------------------------------>____] 90.28% 3.36 MiB p/s ETA 4s125.95 MiB / 138.86 MiB 
+[------------------------------------------>____] 90.71% 3.36 MiB p/s ETA 3s126.64 MiB / 138.86 MiB 
+[------------------------------------------>____] 91.20% 3.36 MiB p/s ETA 3s127.30 MiB / 138.86 MiB 
+[------------------------------------------->___] 91.67% 3.35 MiB p/s ETA 3s127.30 MiB / 138.86 MiB 
+[------------------------------------------->___] 91.67% 3.35 MiB p/s ETA 3s127.30 MiB / 138.86 MiB 
+[------------------------------------------->___] 91.67% 3.35 MiB p/s ETA 3s127.36 MiB / 138.86 MiB 
+[------------------------------------------->___] 91.72% 3.14 MiB p/s ETA 3s128.41 MiB / 138.86 MiB 
+[------------------------------------------->___] 92.48% 3.14 MiB p/s ETA 3s129.13 MiB / 138.86 MiB 
+[------------------------------------------->___] 92.99% 3.14 MiB p/s ETA 3s129.94 MiB / 138.86 MiB 
+[------------------------------------------->___] 93.58% 3.21 MiB p/s ETA 2s130.28 MiB / 138.86 MiB 
+[-------------------------------------------->__] 93.83% 3.21 MiB p/s ETA 2s130.38 MiB / 138.86 MiB 
+[-------------------------------------------->__] 93.89% 3.21 MiB p/s ETA 2s130.69 MiB / 138.86 MiB 
+[-------------------------------------------->__] 94.12% 3.09 MiB p/s ETA 2s131.41 MiB / 138.86 MiB 
+[-------------------------------------------->__] 94.64% 3.09 MiB p/s ETA 2s132.10 MiB / 138.86 MiB 
+[-------------------------------------------->__] 95.13% 3.09 MiB p/s ETA 2s132.47 MiB / 138.86 MiB 
+[-------------------------------------------->__] 95.40% 3.08 MiB p/s ETA 2s134.38 MiB / 138.86 MiB 
+[--------------------------------------------->_] 96.77% 3.08 MiB p/s ETA 1s135.94 MiB / 138.86 MiB 
+[---------------------------------------------->] 97.90% 3.08 MiB p/s ETA 0s135.94 MiB / 138.86 MiB 
+[---------------------------------------------->] 97.90% 3.25 MiB p/s ETA 0s135.94 MiB / 138.86 MiB 
+[---------------------------------------------->] 97.90% 3.25 MiB p/s ETA 0s135.94 MiB / 138.86 MiB 
+[---------------------------------------------->] 97.90% 3.25 MiB p/s ETA 0s135.94 MiB / 138.86 MiB 
+[---------------------------------------------->] 97.90% 3.04 MiB p/s ETA 0s137.50 MiB / 138.86 MiB 
+[---------------------------------------------->] 99.02% 3.04 MiB p/s ETA 0s137.72 MiB / 138.86 MiB 
+[---------------------------------------------->] 99.18% 3.04 MiB p/s ETA 0s138.22 MiB / 138.86 MiB 
+[---------------------------------------------->] 99.54% 3.09 MiB p/s ETA 0s138.69 MiB / 138.86 MiB 
+[---------------------------------------------->] 99.88% 3.09 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 3.09 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.96 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.96 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.96 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.77 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.77 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.77 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.59 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.59 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.59 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.42 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.42 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.42 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.27 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.27 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.27 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.12 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.12 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.12 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.99 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.99 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.99 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.86 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.86 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.86 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.74 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.74 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.74 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.63 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.63 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.63 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.52 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.52 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.52 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.42 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.42 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.42 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.33 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.33 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.33 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.24 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.24 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.24 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.16 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.16 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.16 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.09 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.09 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.09 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.02 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.02 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.02 MiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 976.09 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 976.09 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 976.09 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 913.12 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 913.12 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 913.12 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 854.20 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 854.20 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 854.20 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 799.09 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 799.09 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 799.09 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 747.54 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 747.54 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 747.54 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 699.31 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 699.31 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 699.31 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 654.19 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 654.19 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 654.19 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 611.99 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 611.99 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 611.99 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 572.50 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 572.50 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 572.50 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 535.57 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 535.57 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 535.57 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 501.02 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 501.02 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 501.02 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 468.69 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 468.69 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 468.69 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 438.46 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 438.46 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 438.46 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 410.17 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 410.17 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 410.17 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 383.71 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 383.71 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 383.71 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 358.95 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 358.95 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 358.95 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 335.79 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 335.79 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 335.79 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 314.13 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 314.13 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 314.13 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 293.86 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 293.86 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 293.86 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 274.90 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 274.90 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 274.90 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 257.17 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 257.17 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 257.17 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 240.58 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 240.58 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 240.58 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 225.05 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 225.05 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 225.05 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 210.54 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 210.54 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 210.54 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 196.95 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 196.95 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 196.95 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 184.25 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 184.25 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 184.25 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 172.36 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 172.36 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 172.36 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 161.24 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 161.24 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 161.24 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 150.84 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 150.84 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 150.84 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 141.10 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 141.10 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 141.10 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 132.00 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 132.00 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 132.00 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 123.49 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 123.49 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 123.49 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 115.52 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 115.52 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 115.52 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 108.07 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 108.07 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 108.07 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 101.09 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 101.09 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------->] 100.00% 101.09 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 94.57 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 94.57 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 94.57 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 88.47 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 88.47 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 88.47 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 82.76 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 82.76 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 82.76 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 77.42 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 77.42 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 77.42 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 72.43 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 72.43 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 72.43 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 67.75 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 67.75 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 67.75 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 63.38 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 63.38 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 63.38 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 59.29 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 59.29 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 59.29 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 55.47 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 55.47 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 55.47 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 51.89 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 51.89 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 51.89 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 48.54 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 48.54 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 48.54 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 45.41 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 45.41 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 45.41 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 42.48 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 42.48 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 42.48 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 39.74 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 39.74 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 39.74 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 37.18 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 37.18 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 37.18 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 34.78 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 34.78 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 34.78 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 32.53 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 32.53 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 32.53 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 30.44 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 30.44 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 30.44 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 28.47 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 28.47 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 28.47 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 26.63 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 26.63 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 26.63 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 24.92 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 24.92 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 24.92 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 23.31 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 23.31 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 23.31 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 21.80 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 21.80 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 21.80 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 20.40 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 20.40 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 20.40 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 19.08 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 19.08 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 19.08 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 17.85 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 17.85 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 17.85 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 16.70 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 16.70 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 16.70 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 15.62 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 15.62 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 15.62 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 14.61 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 14.61 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 14.61 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 13.67 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 13.67 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 13.67 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 12.79 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 12.79 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 12.79 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 11.96 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 11.96 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 11.96 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 11.19 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 11.19 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 11.19 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 10.47 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 10.47 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[-------------------------------------------->] 100.00% 10.47 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 9.79 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 9.79 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 9.79 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 9.16 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 9.16 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 9.16 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 8.57 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 8.57 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 8.57 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 8.02 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 8.02 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 8.02 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 7.50 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 7.50 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 7.50 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 7.02 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 7.02 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 7.02 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 6.56 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 6.56 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 6.56 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 6.14 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 6.14 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 6.14 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 5.75 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 5.75 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 5.75 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 5.37 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 5.37 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 5.37 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 5.03 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 5.03 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 5.03 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 4.70 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 4.70 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 4.70 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 4.40 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 4.40 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 4.40 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 4.12 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 4.12 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 4.12 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 3.85 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 3.85 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 3.85 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 3.60 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 3.60 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 3.60 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 3.37 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 3.37 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 3.37 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 3.15 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 3.15 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 3.15 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.95 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.95 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.95 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.76 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.76 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.76 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.58 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.58 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.58 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.41 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.41 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.41 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.26 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.26 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.26 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.11 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.11 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 2.11 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.98 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.98 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.98 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.85 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.85 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.85 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.73 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.73 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.73 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.62 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.62 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.62 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.51 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.51 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.51 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.42 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.42 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.42 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.32 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.32 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.32 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.24 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.24 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.24 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.16 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.16 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.16 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.08 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.08 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.08 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.01 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.01 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[--------------------------------------------->] 100.00% 1.01 KiB p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------------>] 100.00% 972 B p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------------>] 100.00% 972 B p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------------>] 100.00% 972 B p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------------>] 100.00% 909 B p/s ETA 0s138.86 MiB / 138.86 MiB 
+[------------------------------------------------] 100.00% 1.10 MiB p/s 2m6s2026-11-29T14:59:39Z	INFO	[vulndb] 
+Artifact successfully downloaded	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-11-29T14:59:39Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-11-29T14:59:39Z	INFO	[secret] Secret scanning is enabled
+2026-11-29T14:59:39Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+2026-11-29T14:59:39Z	INFO	[secret] Please see also 
+https://aquasecurity.github.io/trivy/v0.58/docs/scanner/secret#recommendation for faster secret detection
+2026-11-29T14:59:55Z	INFO	[python] License acquired from METADATA classifiers may be subject to additional terms	
+name="gunicorn" version="23.0.0"
+2026-11-29T14:59:55Z	INFO	[python] License acquired from METADATA classifiers may be subject to additional terms	
+name="prometheus_client" version="0.21.1"
+2026-11-29T14:59:56Z	INFO	[python] License acquired from METADATA classifiers may be subject to additional terms	
+name="pip" version="25.0.1"
+2026-11-29T14:59:58Z	INFO	Detected OS	family="debian" version="13.8"
+2026-11-29T14:59:58Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=87
+2026-11-29T14:59:58Z	INFO	Number of language-specific files	num=1
+2026-11-29T14:59:58Z	INFO	[python-pkg] Detecting vulnerabilities...
+2026-11-29T14:59:58Z	WARN	Using severities from other vendors for some vulnerabilities. Read 
+https://aquasecurity.github.io/trivy/v0.58/docs/scanner/vulnerability#severity-selection for details.
+
+taskapp:scan (debian 13.8)
+==========================
+Total: 54 (HIGH: 54, CRITICAL: 0)
+
+┌─────────────────────────┬─────────────────┬──────────┬──────────────┬───────────────────────────────────┬──────────────────────┬──────────────────────────────────────────────────────────────┐
+│         Library         │  Vulnerability  │ Severity │    Status    │         Installed Version         │    Fixed Version     │                            Title                             │
+├─────────────────────────┼─────────────────┼──────────┼──────────────┼───────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ bsdutils                │ CVE-2026-76642  │ HIGH     │ affected     │ 1:2.41.5-0+deb13u1                │                      │ util-linux: util-linux: failed external mount helper still   │
+│                         │                 │          │              │                                   │                      │ runs privileged X-mount post-hooks                           │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78408  │          │              │                                   │                      │ util-linux: util-linux: nsenter --join-cgroup leaks root     │
+│                         │                 │          │              │                                   │                      │ cgroup migration authority                                   │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78408                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78409  │          │              │                                   │                      │ util-linux: util-linux: X-mount.subdir detached-tree         │
+│                         │                 │          │              │                                   │                      │ resolution can escape via intermediate symlinks              │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78409                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78410  │          │              │                                   │                      │ util-linux: util-linux: restricted bind mounts do not pin    │
+│                         │                 │          │              │                                   │                      │ the source, allowing X-mount.owner/group/mode...             │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78410                   │
+├─────────────────────────┼─────────────────┤          │              ├───────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libacl1                 │ CVE-2026-54369  │          │              │ 2.3.2-2+b1                        │                      │ acl: Symlink traversal privilege escalation via libacl       │
+│                         │                 │          │              │                                   │                      │ functions                                                    │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-54369                   │
+├─────────────────────────┼─────────────────┤          │              ├───────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libblkid1               │ CVE-2026-76642  │          │              │ 2.41.5-0+deb13u1                  │                      │ util-linux: util-linux: failed external mount helper still   │
+│                         │                 │          │              │                                   │                      │ runs privileged X-mount post-hooks                           │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78408  │          │              │                                   │                      │ util-linux: util-linux: nsenter --join-cgroup leaks root     │
+│                         │                 │          │              │                                   │                      │ cgroup migration authority                                   │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78408                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78409  │          │              │                                   │                      │ util-linux: util-linux: X-mount.subdir detached-tree         │
+│                         │                 │          │              │                                   │                      │ resolution can escape via intermediate symlinks              │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78409                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78410  │          │              │                                   │                      │ util-linux: util-linux: restricted bind mounts do not pin    │
+│                         │                 │          │              │                                   │                      │ the source, allowing X-mount.owner/group/mode...             │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78410                   │
+├─────────────────────────┼─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ liblastlog2-2           │ CVE-2026-76642  │          │              │                                   │                      │ util-linux: util-linux: failed external mount helper still   │
+│                         │                 │          │              │                                   │                      │ runs privileged X-mount post-hooks                           │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78408  │          │              │                                   │                      │ util-linux: util-linux: nsenter --join-cgroup leaks root     │
+│                         │                 │          │              │                                   │                      │ cgroup migration authority                                   │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78408                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78409  │          │              │                                   │                      │ util-linux: util-linux: X-mount.subdir detached-tree         │
+│                         │                 │          │              │                                   │                      │ resolution can escape via intermediate symlinks              │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78409                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78410  │          │              │                                   │                      │ util-linux: util-linux: restricted bind mounts do not pin    │
+│                         │                 │          │              │                                   │                      │ the source, allowing X-mount.owner/group/mode...             │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78410                   │
+├─────────────────────────┼─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libmount1               │ CVE-2026-76642  │          │              │                                   │                      │ util-linux: util-linux: failed external mount helper still   │
+│                         │                 │          │              │                                   │                      │ runs privileged X-mount post-hooks                           │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78408  │          │              │                                   │                      │ util-linux: util-linux: nsenter --join-cgroup leaks root     │
+│                         │                 │          │              │                                   │                      │ cgroup migration authority                                   │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78408                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78409  │          │              │                                   │                      │ util-linux: util-linux: X-mount.subdir detached-tree         │
+│                         │                 │          │              │                                   │                      │ resolution can escape via intermediate symlinks              │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78409                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78410  │          │              │                                   │                      │ util-linux: util-linux: restricted bind mounts do not pin    │
+│                         │                 │          │              │                                   │                      │ the source, allowing X-mount.owner/group/mode...             │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78410                   │
+├─────────────────────────┼─────────────────┤          │              ├───────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libncursesw6            │ CVE-2025-69720  │          │              │ 6.5+20250216-2                    │                      │ ncurses: ncurses: Buffer overflow vulnerability may lead to  │
+│                         │                 │          │              │                                   │                      │ arbitrary code execution.                                    │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2025-69720                   │
+├─────────────────────────┼─────────────────┤          │              ├───────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libsmartcols1           │ CVE-2026-76642  │          │              │ 2.41.5-0+deb13u1                  │                      │ util-linux: util-linux: failed external mount helper still   │
+│                         │                 │          │              │                                   │                      │ runs privileged X-mount post-hooks                           │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78408  │          │              │                                   │                      │ util-linux: util-linux: nsenter --join-cgroup leaks root     │
+│                         │                 │          │              │                                   │                      │ cgroup migration authority                                   │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78408                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78409  │          │              │                                   │                      │ util-linux: util-linux: X-mount.subdir detached-tree         │
+│                         │                 │          │              │                                   │                      │ resolution can escape via intermediate symlinks              │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78409                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78410  │          │              │                                   │                      │ util-linux: util-linux: restricted bind mounts do not pin    │
+│                         │                 │          │              │                                   │                      │ the source, allowing X-mount.owner/group/mode...             │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78410                   │
+├─────────────────────────┼─────────────────┤          │              ├───────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libsqlite3-0            │ CVE-2026-119373 │          │              │ 3.46.1-7+deb13u2                  │                      │ sqlite: sqlite: Denial of service via heap-based buffer      │
+│                         │                 │          │              │                                   │                      │ overflow in FTS5                                             │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-119373                  │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-119374 │          │              │                                   │                      │ sqlite: sqlite: Arbitrary code execution via corrupted FTS5  │
+│                         │                 │          │              │                                   │                      │ index                                                        │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-119374                  │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-119379 │          │              │                                   │                      │ sqlite: sqlite: Arbitrary code execution via crafted session │
+│                         │                 │          │              │                                   │                      │ changesets                                                   │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-119379                  │
+├─────────────────────────┼─────────────────┤          ├──────────────┼───────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libssl3t64              │ CVE-2026-107494 │          │ fix_deferred │ 3.5.9-1~deb13u1                   │                      │ openssl: OpenSSL: Denial of Service via unbounded QUIC frame │
+│                         │                 │          │              │                                   │                      │ queueing                                                     │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-107494                  │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-124709 │          │              │                                   │                      │ openssl: openssl: Denial of Service via memory leak in QUIC  │
+│                         │                 │          │              │                                   │                      │ stream handling...                                           │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-124709                  │
+├─────────────────────────┼─────────────────┤          ├──────────────┼───────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libsystemd0             │ CVE-2026-16742  │          │ affected     │ 257.13-1~deb13u1                  │                      │ systemd: systemd-homed: Local privilege escalation via       │
+│                         │                 │          │              │                                   │                      │ missing home-record signature verification                   │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-16742                   │
+├─────────────────────────┼─────────────────┤          │              ├───────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libtinfo6               │ CVE-2025-69720  │          │              │ 6.5+20250216-2                    │                      │ ncurses: ncurses: Buffer overflow vulnerability may lead to  │
+│                         │                 │          │              │                                   │                      │ arbitrary code execution.                                    │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2025-69720                   │
+├─────────────────────────┼─────────────────┤          │              ├───────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libudev1                │ CVE-2026-16742  │          │              │ 257.13-1~deb13u1                  │                      │ systemd: systemd-homed: Local privilege escalation via       │
+│                         │                 │          │              │                                   │                      │ missing home-record signature verification                   │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-16742                   │
+├─────────────────────────┼─────────────────┤          │              ├───────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libuuid1                │ CVE-2026-76642  │          │              │ 2.41.5-0+deb13u1                  │                      │ util-linux: util-linux: failed external mount helper still   │
+│                         │                 │          │              │                                   │                      │ runs privileged X-mount post-hooks                           │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78408  │          │              │                                   │                      │ util-linux: util-linux: nsenter --join-cgroup leaks root     │
+│                         │                 │          │              │                                   │                      │ cgroup migration authority                                   │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78408                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78409  │          │              │                                   │                      │ util-linux: util-linux: X-mount.subdir detached-tree         │
+│                         │                 │          │              │                                   │                      │ resolution can escape via intermediate symlinks              │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78409                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78410  │          │              │                                   │                      │ util-linux: util-linux: restricted bind mounts do not pin    │
+│                         │                 │          │              │                                   │                      │ the source, allowing X-mount.owner/group/mode...             │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78410                   │
+├─────────────────────────┼─────────────────┤          ├──────────────┼───────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ libzstd1                │ CVE-2026-124851 │          │ fixed        │ 1.5.7+dfsg-1                      │ 1.5.7+dfsg-1+deb13u1 │ zstd: Zstandard Information Disclosure via Uninitialized     │
+│                         │                 │          │              │                                   │                      │ Buffer                                                       │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-124851                  │
+├─────────────────────────┼─────────────────┤          ├──────────────┼───────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ login                   │ CVE-2026-76642  │          │ affected     │ 1:4.16.0-2+really2.41.5-0+deb13u1 │                      │ util-linux: util-linux: failed external mount helper still   │
+│                         │                 │          │              │                                   │                      │ runs privileged X-mount post-hooks                           │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78408  │          │              │                                   │                      │ util-linux: util-linux: nsenter --join-cgroup leaks root     │
+│                         │                 │          │              │                                   │                      │ cgroup migration authority                                   │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78408                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78409  │          │              │                                   │                      │ util-linux: util-linux: X-mount.subdir detached-tree         │
+│                         │                 │          │              │                                   │                      │ resolution can escape via intermediate symlinks              │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78409                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78410  │          │              │                                   │                      │ util-linux: util-linux: restricted bind mounts do not pin    │
+│                         │                 │          │              │                                   │                      │ the source, allowing X-mount.owner/group/mode...             │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78410                   │
+├─────────────────────────┼─────────────────┤          │              ├───────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ mount                   │ CVE-2026-76642  │          │              │ 2.41.5-0+deb13u1                  │                      │ util-linux: util-linux: failed external mount helper still   │
+│                         │                 │          │              │                                   │                      │ runs privileged X-mount post-hooks                           │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78408  │          │              │                                   │                      │ util-linux: util-linux: nsenter --join-cgroup leaks root     │
+│                         │                 │          │              │                                   │                      │ cgroup migration authority                                   │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78408                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78409  │          │              │                                   │                      │ util-linux: util-linux: X-mount.subdir detached-tree         │
+│                         │                 │          │              │                                   │                      │ resolution can escape via intermediate symlinks              │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78409                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78410  │          │              │                                   │                      │ util-linux: util-linux: restricted bind mounts do not pin    │
+│                         │                 │          │              │                                   │                      │ the source, allowing X-mount.owner/group/mode...             │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78410                   │
+├─────────────────────────┼─────────────────┤          │              ├───────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ ncurses-base            │ CVE-2025-69720  │          │              │ 6.5+20250216-2                    │                      │ ncurses: ncurses: Buffer overflow vulnerability may lead to  │
+│                         │                 │          │              │                                   │                      │ arbitrary code execution.                                    │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2025-69720                   │
+├─────────────────────────┤                 │          │              │                                   ├──────────────────────┤                                                              │
+│ ncurses-bin             │                 │          │              │                                   │                      │                                                              │
+│                         │                 │          │              │                                   │                      │                                                              │
+│                         │                 │          │              │                                   │                      │                                                              │
+├─────────────────────────┼─────────────────┤          ├──────────────┼───────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ openssl                 │ CVE-2026-107494 │          │ fix_deferred │ 3.5.9-1~deb13u1                   │                      │ openssl: OpenSSL: Denial of Service via unbounded QUIC frame │
+│                         │                 │          │              │                                   │                      │ queueing                                                     │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-107494                  │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-124709 │          │              │                                   │                      │ openssl: openssl: Denial of Service via memory leak in QUIC  │
+│                         │                 │          │              │                                   │                      │ stream handling...                                           │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-124709                  │
+├─────────────────────────┼─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ openssl-provider-legacy │ CVE-2026-107494 │          │              │                                   │                      │ openssl: OpenSSL: Denial of Service via unbounded QUIC frame │
+│                         │                 │          │              │                                   │                      │ queueing                                                     │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-107494                  │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-124709 │          │              │                                   │                      │ openssl: openssl: Denial of Service via memory leak in QUIC  │
+│                         │                 │          │              │                                   │                      │ stream handling...                                           │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-124709                  │
+├─────────────────────────┼─────────────────┤          │              ├───────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ perl-base               │ CVE-2026-9538   │          │              │ 5.40.1-6+deb13u1                  │                      │ perl-Archive-Tar: perl-Archive-Tar: Denial of Service via    │
+│                         │                 │          │              │                                   │                      │ crafted tar header with large entry...                       │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-9538                    │
+├─────────────────────────┼─────────────────┤          ├──────────────┼───────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────┤
+│ util-linux              │ CVE-2026-76642  │          │ affected     │ 2.41.5-0+deb13u1                  │                      │ util-linux: util-linux: failed external mount helper still   │
+│                         │                 │          │              │                                   │                      │ runs privileged X-mount post-hooks                           │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78408  │          │              │                                   │                      │ util-linux: util-linux: nsenter --join-cgroup leaks root     │
+│                         │                 │          │              │                                   │                      │ cgroup migration authority                                   │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78408                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78409  │          │              │                                   │                      │ util-linux: util-linux: X-mount.subdir detached-tree         │
+│                         │                 │          │              │                                   │                      │ resolution can escape via intermediate symlinks              │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78409                   │
+│                         ├─────────────────┤          │              │                                   ├──────────────────────┼──────────────────────────────────────────────────────────────┤
+│                         │ CVE-2026-78410  │          │              │                                   │                      │ util-linux: util-linux: restricted bind mounts do not pin    │
+│                         │                 │          │              │                                   │                      │ the source, allowing X-mount.owner/group/mode...             │
+│                         │                 │          │              │                                   │                      │ https://avd.aquasec.com/nvd/cve-2026-78410                   │
+└─────────────────────────┴─────────────────┴──────────┴──────────────┴───────────────────────────────────┴──────────────────────┴──────────────────────────────────────────────────────────────┘
+
+==================== 6. SBOM - CycloneDX ====================
+docker : 2026-11-29T15:00:07Z	INFO	"--format cyclonedx" disables security scanning. Specify "--scanners vuln" 
+explicitly if you want to include vulnerabilities in the "cyclonedx" report.
+At C:\Users\Lenovo\OneDrive\Desktop\lab3\04-devsecops\run-local-scans.ps1:41 char:5
++     docker run --rm -v //var/run/docker.sock:/var/run/docker.sock -v  ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-11-29T15:0...lonedx" report.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-11-29T15:00:13Z	INFO	[python] License acquired from METADATA classifiers may be subject to additional terms	
+name="gunicorn" version="23.0.0"
+2026-11-29T15:00:13Z	INFO	[python] License acquired from METADATA classifiers may be subject to additional terms	
+name="prometheus_client" version="0.21.1"
+2026-11-29T15:00:14Z	INFO	[python] License acquired from METADATA classifiers may be subject to additional terms	
+name="pip" version="25.0.1"
+2026-11-29T15:00:15Z	INFO	Detected OS	family="debian" version="13.8"
+2026-11-29T15:00:15Z	INFO	Number of language-specific files	num=1
+
+Reports saved in C:\Users\Lenovo\OneDrive\Desktop\lab3\04-devsecops\reports
+
+

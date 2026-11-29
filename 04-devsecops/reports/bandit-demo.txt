@@ -1,11 +1,11 @@
-Run started:2026-11-29 13:06:26.806517
+Run started:2026-11-29 14:48:56.388804
 
 Test results:
 >> Issue: [B403:blacklist] Consider possible security implications associated with pickle module.
    Severity: Low   Confidence: High
    CWE: CWE-502 (https://cwe.mitre.org/data/definitions/502.html)
    More Info: https://bandit.readthedocs.io/en/1.8.0/blacklists/blacklist_imports.html#b403-import-pickle
-   Location: 04-devsecops/demo-vulnerable\insecure_app.py:4:0
+   Location: C:\Users\Lenovo\OneDrive\Desktop\lab3\04-devsecops\demo-vulnerable\insecure_app.py:4:0
 3	import hashlib
 4	import pickle
 5	import subprocess
@@ -15,7 +15,7 @@ Test results:
    Severity: Low   Confidence: High
    CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
    More Info: https://bandit.readthedocs.io/en/1.8.0/blacklists/blacklist_imports.html#b404-import-subprocess
-   Location: 04-devsecops/demo-vulnerable\insecure_app.py:5:0
+   Location: C:\Users\Lenovo\OneDrive\Desktop\lab3\04-devsecops\demo-vulnerable\insecure_app.py:5:0
 4	import pickle
 5	import subprocess
 6	
@@ -25,7 +25,7 @@ Test results:
    Severity: Low   Confidence: Medium
    CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
    More Info: https://bandit.readthedocs.io/en/1.8.0/plugins/b105_hardcoded_password_string.html
-   Location: 04-devsecops/demo-vulnerable\insecure_app.py:9:14
+   Location: C:\Users\Lenovo\OneDrive\Desktop\lab3\04-devsecops\demo-vulnerable\insecure_app.py:9:14
 8	
 9	DB_PASSWORD = "admin123"  # B105 hard-coded password
 10	
@@ -35,7 +35,7 @@ Test results:
    Severity: High   Confidence: High
    CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
    More Info: https://bandit.readthedocs.io/en/1.8.0/plugins/b602_subprocess_popen_with_shell_equals_true.html
-   Location: 04-devsecops/demo-vulnerable\insecure_app.py:13:11
+   Location: C:\Users\Lenovo\OneDrive\Desktop\lab3\04-devsecops\demo-vulnerable\insecure_app.py:13:11
 12	def run(cmd):
 13	    return subprocess.call(cmd, shell=True)  # B602 shell injection
 14	
@@ -45,7 +45,7 @@ Test results:
    Severity: Medium   Confidence: High
    CWE: CWE-20 (https://cwe.mitre.org/data/definitions/20.html)
    More Info: https://bandit.readthedocs.io/en/1.8.0/plugins/b506_yaml_load.html
-   Location: 04-devsecops/demo-vulnerable\insecure_app.py:17:11
+   Location: C:\Users\Lenovo\OneDrive\Desktop\lab3\04-devsecops\demo-vulnerable\insecure_app.py:17:11
 16	def load_config(text):
 17	    return yaml.load(text)  # B506 unsafe YAML load
 18	
@@ -55,7 +55,7 @@ Test results:
    Severity: Medium   Confidence: High
    CWE: CWE-502 (https://cwe.mitre.org/data/definitions/502.html)
    More Info: https://bandit.readthedocs.io/en/1.8.0/blacklists/blacklist_calls.html#b301-pickle
-   Location: 04-devsecops/demo-vulnerable\insecure_app.py:21:11
+   Location: C:\Users\Lenovo\OneDrive\Desktop\lab3\04-devsecops\demo-vulnerable\insecure_app.py:21:11
 20	def load_session(blob):
 21	    return pickle.loads(blob)  # B301 insecure deserialisation
 22	
@@ -65,7 +65,7 @@ Test results:
    Severity: High   Confidence: High
    CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
    More Info: https://bandit.readthedocs.io/en/1.8.0/plugins/b324_hashlib.html
-   Location: 04-devsecops/demo-vulnerable\insecure_app.py:25:11
+   Location: C:\Users\Lenovo\OneDrive\Desktop\lab3\04-devsecops\demo-vulnerable\insecure_app.py:25:11
 24	def hash_password(pw):
 25	    return hashlib.md5(pw.encode()).hexdigest()  # B324 weak hash
 26	
@@ -75,7 +75,7 @@ Test results:
    Severity: Medium   Confidence: Medium
    CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
    More Info: https://bandit.readthedocs.io/en/1.8.0/plugins/b608_hardcoded_sql_expressions.html
-   Location: 04-devsecops/demo-vulnerable\insecure_app.py:29:19
+   Location: C:\Users\Lenovo\OneDrive\Desktop\lab3\04-devsecops\demo-vulnerable\insecure_app.py:29:19
 28	def query(cursor, user):
 29	    cursor.execute("SELECT * FROM users WHERE name = '%s'" % user)  # B608 SQL injection
 30	
@@ -85,7 +85,7 @@ Test results:
    Severity: Medium   Confidence: High
    CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
    More Info: https://bandit.readthedocs.io/en/1.8.0/blacklists/blacklist_calls.html#b307-eval
-   Location: 04-devsecops/demo-vulnerable\insecure_app.py:33:11
+   Location: C:\Users\Lenovo\OneDrive\Desktop\lab3\04-devsecops\demo-vulnerable\insecure_app.py:33:11
 32	def calc(expr):
 33	    return eval(expr)  # B307 use of eval
 
