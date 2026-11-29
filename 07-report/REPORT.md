@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Student** | _Name / Roll No._ |
-| **Course / Section** | _…_ |
+| **Student** | Diksha Pal |
+| **Roll No.** | 2301010320 |
 | **Date** | 29-Nov-2026 |
 | **Repository** | https://github.com/diksha12345612/lab3 |
 | **Environment** | Windows 11, Docker Desktop 29.7 (WSL2, 8 vCPU / 8 GB), Python 3.13, Chrome |
