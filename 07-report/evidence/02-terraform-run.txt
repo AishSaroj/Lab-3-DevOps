@@ -1,0 +1,2186 @@
+﻿
+PS 02-terraform> terraform version
+Terraform v1.9.8
+on linux_amd64
++ provider registry.terraform.io/kreuzwerker/docker v3.9.0
+
+Your version of Terraform is out of date! The latest version
+is 1.17.2. You can update by downloading from https://www.terraform.io/downloads.html
+
+PS 02-terraform> terraform init
+Initializing the backend...
+Initializing provider plugins...
+- Reusing previous version of kreuzwerker/docker from the dependency lock file
+- Using previously-installed kreuzwerker/docker v3.9.0
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+
+PS 02-terraform> terraform fmt -check -recursive
+fmt exit code: 0
+
+PS 02-terraform> terraform validate
+Success! The configuration is valid.
+
+
+PS 02-terraform> terraform plan -out tfplan
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # docker_container.app[0] will be created
+  + resource "docker_container" "app" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = (known after apply)
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = [
+          + "APP_ENV=dev",
+          + "APP_VERSION=1.0.0",
+          + "FLAG_DARK_MODE=false",
+          + "FLAG_NEW_UI_BANNER=true",
+        ]
+      + exit_code                                   = (known after apply)
+      + hostname                                    = "taskapp-dev-app-1"
+      + id                                          = (known after apply)
+      + image                                       = (known after apply)
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory                                      = 256
+      + memory_reservation                          = 0
+      + must_run                                    = true
+      + name                                        = "taskapp-dev-app-1"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "unless-stopped"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = false
+      + wait_timeout                                = 60
+
+      + healthcheck {
+          + interval       = "15s"
+          + retries        = 3
+          + start_interval = "0s"
+          + start_period   = "0s"
+          + test           = [
+              + "CMD",
+              + "python",
+              + "-c",
+              + "import urllib.request;urllib.request.urlopen('http://127.0.0.1:5000/health')",
+            ]
+          + timeout        = "3s"
+        }
+
+      + labels {
+          + label = "environment"
+          + value = "dev"
+        }
+      + labels {
+          + label = "managed_by"
+          + value = "terraform"
+        }
+      + labels {
+          + label = "project"
+          + value = "lab3-devsecops"
+        }
+      + labels {
+          + label = "replica"
+          + value = "1"
+        }
+      + labels {
+          + label = "role"
+          + value = "app"
+        }
+
+      + networks_advanced {
+          + aliases      = [
+              + "app-1",
+            ]
+          + name         = (known after apply)
+            # (3 unchanged attributes hidden)
+        }
+    }
+
+  # docker_container.app[1] will be created
+  + resource "docker_container" "app" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = (known after apply)
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = [
+          + "APP_ENV=dev",
+          + "APP_VERSION=1.0.0",
+          + "FLAG_DARK_MODE=false",
+          + "FLAG_NEW_UI_BANNER=true",
+        ]
+      + exit_code                                   = (known after apply)
+      + hostname                                    = "taskapp-dev-app-2"
+      + id                                          = (known after apply)
+      + image                                       = (known after apply)
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory                                      = 256
+      + memory_reservation                          = 0
+      + must_run                                    = true
+      + name                                        = "taskapp-dev-app-2"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "unless-stopped"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = false
+      + wait_timeout                                = 60
+
+      + healthcheck {
+          + interval       = "15s"
+          + retries        = 3
+          + start_interval = "0s"
+          + start_period   = "0s"
+          + test           = [
+              + "CMD",
+              + "python",
+              + "-c",
+              + "import urllib.request;urllib.request.urlopen('http://127.0.0.1:5000/health')",
+            ]
+          + timeout        = "3s"
+        }
+
+      + labels {
+          + label = "environment"
+          + value = "dev"
+        }
+      + labels {
+          + label = "managed_by"
+          + value = "terraform"
+        }
+      + labels {
+          + label = "project"
+          + value = "lab3-devsecops"
+        }
+      + labels {
+          + label = "replica"
+          + value = "2"
+        }
+      + labels {
+          + label = "role"
+          + value = "app"
+        }
+
+      + networks_advanced {
+          + aliases      = [
+              + "app-2",
+            ]
+          + name         = (known after apply)
+            # (3 unchanged attributes hidden)
+        }
+    }
+
+  # docker_container.app[2] will be created
+  + resource "docker_container" "app" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = (known after apply)
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = [
+          + "APP_ENV=dev",
+          + "APP_VERSION=1.0.0",
+          + "FLAG_DARK_MODE=false",
+          + "FLAG_NEW_UI_BANNER=true",
+        ]
+      + exit_code                                   = (known after apply)
+      + hostname                                    = "taskapp-dev-app-3"
+      + id                                          = (known after apply)
+      + image                                       = (known after apply)
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory                                      = 256
+      + memory_reservation                          = 0
+      + must_run                                    = true
+      + name                                        = "taskapp-dev-app-3"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "unless-stopped"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = false
+      + wait_timeout                                = 60
+
+      + healthcheck {
+          + interval       = "15s"
+          + retries        = 3
+          + start_interval = "0s"
+          + start_period   = "0s"
+          + test           = [
+              + "CMD",
+              + "python",
+              + "-c",
+              + "import urllib.request;urllib.request.urlopen('http://127.0.0.1:5000/health')",
+            ]
+          + timeout        = "3s"
+        }
+
+      + labels {
+          + label = "environment"
+          + value = "dev"
+        }
+      + labels {
+          + label = "managed_by"
+          + value = "terraform"
+        }
+      + labels {
+          + label = "project"
+          + value = "lab3-devsecops"
+        }
+      + labels {
+          + label = "replica"
+          + value = "3"
+        }
+      + labels {
+          + label = "role"
+          + value = "app"
+        }
+
+      + networks_advanced {
+          + aliases      = [
+              + "app-3",
+            ]
+          + name         = (known after apply)
+            # (3 unchanged attributes hidden)
+        }
+    }
+
+  # docker_container.lb will be created
+  + resource "docker_container" "lb" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = (known after apply)
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = (known after apply)
+      + exit_code                                   = (known after apply)
+      + hostname                                    = (known after apply)
+      + id                                          = (known after apply)
+      + image                                       = (known after apply)
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory_reservation                          = 0
+      + must_run                                    = true
+      + name                                        = "taskapp-dev-lb"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "unless-stopped"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = false
+      + wait_timeout                                = 60
+
+      + healthcheck (known after apply)
+
+      + labels {
+          + label = "environment"
+          + value = "dev"
+        }
+      + labels {
+          + label = "managed_by"
+          + value = "terraform"
+        }
+      + labels {
+          + label = "project"
+          + value = "lab3-devsecops"
+        }
+      + labels {
+          + label = "role"
+          + value = "load-balancer"
+        }
+
+      + networks_advanced {
+          + aliases      = []
+          + name         = (known after apply)
+            # (3 unchanged attributes hidden)
+        }
+
+      + ports {
+          + external = 8090
+          + internal = 80
+          + ip       = "0.0.0.0"
+          + protocol = "tcp"
+        }
+
+      + upload {
+          + content        = <<-EOT
+                # Generated by Terraform - do not edit by hand
+                upstream taskapp {
+                    least_conn;
+                    server taskapp-dev-app-1:5000 max_fails=3 fail_timeout=10s;
+                    server taskapp-dev-app-2:5000 max_fails=3 fail_timeout=10s;
+                    server taskapp-dev-app-3:5000 max_fails=3 fail_timeout=10s;
+                }
+                
+                server {
+                    listen 80;
+                    server_tokens off;
+                
+                    location / {
+                        proxy_pass http://taskapp;
+                        proxy_set_header Host $host;
+                        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                        add_header X-Upstream $upstream_addr always;
+                    }
+                
+                    location = /lb-health {
+                        return 200 "ok\n";
+                    }
+                }
+            EOT
+          + executable     = false
+          + file           = "/etc/nginx/conf.d/default.conf"
+            # (4 unchanged attributes hidden)
+        }
+    }
+
+  # docker_image.app will be created
+  + resource "docker_image" "app" {
+      + id          = (known after apply)
+      + image_id    = (known after apply)
+      + name        = "taskapp:1.0.0"
+      + repo_digest = (known after apply)
+      + triggers    = {
+          + "src_hash" = "aa4525b06a927b7022e29cd6346fa01d6600e06d"
+        }
+
+      + build {
+          + additional_contexts = []
+          + cache_from          = []
+          + cache_to            = []
+          + context             = "/workspace/app"
+          + dockerfile          = "Dockerfile"
+          + extra_hosts         = []
+          + remove              = true
+          + security_opt        = []
+          + tag                 = [
+              + "taskapp:1.0.0",
+            ]
+            # (13 unchanged attributes hidden)
+        }
+    }
+
+  # docker_image.nginx will be created
+  + resource "docker_image" "nginx" {
+      + id           = (known after apply)
+      + image_id     = (known after apply)
+      + keep_locally = true
+      + name         = "nginx:1.27-alpine"
+      + repo_digest  = (known after apply)
+    }
+
+  # docker_network.app will be created
+  + resource "docker_network" "app" {
+      + driver      = (known after apply)
+      + id          = (known after apply)
+      + internal    = (known after apply)
+      + ipam_driver = "default"
+      + name        = "taskapp-dev-net"
+      + options     = (known after apply)
+      + scope       = (known after apply)
+
+      + ipam_config (known after apply)
+
+      + labels {
+          + label = "environment"
+          + value = "dev"
+        }
+      + labels {
+          + label = "managed_by"
+          + value = "terraform"
+        }
+      + labels {
+          + label = "project"
+          + value = "lab3-devsecops"
+        }
+    }
+
+Plan: 7 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + app_containers    = [
+      + "taskapp-dev-app-1",
+      + "taskapp-dev-app-2",
+      + "taskapp-dev-app-3",
+    ]
+  + load_balancer_url = "http://localhost:8090"
+  + network           = "taskapp-dev-net"
+  + replica_count     = 3
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "tfplan"
+
+PS 02-terraform> terraform apply tfplan
+docker_image.nginx: Creating...
+docker_network.app: Creating...
+docker_image.app: Creating...
+docker_image.nginx: Creation complete after 2s [id=sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10nginx:1.27-alpine]
+docker_network.app: Creation complete after 3s [id=e6cc7a3a97dd87ab926219ce5ff0983689df944f6146fdbddcfcd89b729f1369]
+docker_image.app: Creation complete after 8s [id=sha256:473be9173c96797fefa7f0e1154997f01587be6df79bd2a371f4161c40bace5ftaskapp:1.0.0]
+docker_container.app[1]: Creating...
+docker_container.app[2]: Creating...
+docker_container.app[0]: Creating...
+docker_container.app[1]: Creation complete after 5s [id=748e7e0d9638e3063716be46ecd5b40fe609899a31d41bbf7250c1b63c2dc8e9]
+docker_container.app[0]: Creation complete after 5s [id=29ae59c889d1ae9cfc8f4c2c533497750584f9637dbdbe949447a10c3ba3701a]
+docker_container.app[2]: Creation complete after 5s [id=0cc910ca73f0f38b068d69619050ba340bce1f3919f92e65701fe199d1fade89]
+docker_container.lb: Creating...
+docker_container.lb: Creation complete after 3s [id=3cb587758465835bb715e5deb6eedec34e30ba0f0e3c2d6f9c11ba6f4dd70af1]
+
+Apply complete! Resources: 7 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+app_containers = [
+  "taskapp-dev-app-1",
+  "taskapp-dev-app-2",
+  "taskapp-dev-app-3",
+]
+load_balancer_url = "http://localhost:8090"
+network = "taskapp-dev-net"
+replica_count = 3
+
+PS 02-terraform> terraform output
+app_containers = [
+  "taskapp-dev-app-1",
+  "taskapp-dev-app-2",
+  "taskapp-dev-app-3",
+]
+load_balancer_url = "http://localhost:8090"
+network = "taskapp-dev-net"
+replica_count = 3
+
+PS 02-terraform> docker ps --filter label=managed_by=terraform
+NAMES               IMAGE          STATUS                             PORTS
+taskapp-dev-lb      65645c7bb6a0   Up 6 seconds                       0.0.0.0:8090->80/tcp
+taskapp-dev-app-1   473be9173c96   Up 10 seconds (health: starting)   5000/tcp
+taskapp-dev-app-2   473be9173c96   Up 10 seconds (health: starting)   5000/tcp
+taskapp-dev-app-3   473be9173c96   Up 10 seconds (health: starting)   5000/tcp
+
+PS 02-terraform> load-balancing check: 6 requests, X-Upstream header
+request 1 -> upstream 172.18.0.3:5000 -> {"instance":"taskapp-dev-app-1","service":"taskapp","status":"ok","version":"1.0.0"}
+
+request 2 -> upstream 172.18.0.2:5000 -> {"instance":"taskapp-dev-app-2","service":"taskapp","status":"ok","version":"1.0.0"}
+
+request 3 -> upstream 172.18.0.4:5000 -> {"instance":"taskapp-dev-app-3","service":"taskapp","status":"ok","version":"1.0.0"}
+
+request 4 -> upstream 172.18.0.3:5000 -> {"instance":"taskapp-dev-app-1","service":"taskapp","status":"ok","version":"1.0.0"}
+
+request 5 -> upstream 172.18.0.2:5000 -> {"instance":"taskapp-dev-app-2","service":"taskapp","status":"ok","version":"1.0.0"}
+
+request 6 -> upstream 172.18.0.4:5000 -> {"instance":"taskapp-dev-app-3","service":"taskapp","status":"ok","version":"1.0.0"}
+
+
+PS 02-terraform> terraform plan -var replicas=5   (scale out)
+docker_image.nginx: Refreshing state... [id=sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10nginx:1.27-alpine]
+docker_network.app: Refreshing state... [id=e6cc7a3a97dd87ab926219ce5ff0983689df944f6146fdbddcfcd89b729f1369]
+docker_image.app: Refreshing state... [id=sha256:473be9173c96797fefa7f0e1154997f01587be6df79bd2a371f4161c40bace5ftaskapp:1.0.0]
+docker_container.app[2]: Refreshing state... [id=0cc910ca73f0f38b068d69619050ba340bce1f3919f92e65701fe199d1fade89]
+docker_container.app[0]: Refreshing state... [id=29ae59c889d1ae9cfc8f4c2c533497750584f9637dbdbe949447a10c3ba3701a]
+docker_container.app[1]: Refreshing state... [id=748e7e0d9638e3063716be46ecd5b40fe609899a31d41bbf7250c1b63c2dc8e9]
+docker_container.lb: Refreshing state... [id=3cb587758465835bb715e5deb6eedec34e30ba0f0e3c2d6f9c11ba6f4dd70af1]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  ~ update in-place
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # docker_container.app[0] will be updated in-place
+  ~ resource "docker_container" "app" {
+        id                                          = "29ae59c889d1ae9cfc8f4c2c533497750584f9637dbdbe949447a10c3ba3701a"
+      - memory_swap                                 = 512 -> null
+        name                                        = "taskapp-dev-app-1"
+        # (49 unchanged attributes hidden)
+
+        # (7 unchanged blocks hidden)
+    }
+
+  # docker_container.app[1] will be updated in-place
+  ~ resource "docker_container" "app" {
+        id                                          = "748e7e0d9638e3063716be46ecd5b40fe609899a31d41bbf7250c1b63c2dc8e9"
+      - memory_swap                                 = 512 -> null
+        name                                        = "taskapp-dev-app-2"
+        # (49 unchanged attributes hidden)
+
+        # (7 unchanged blocks hidden)
+    }
+
+  # docker_container.app[2] will be updated in-place
+  ~ resource "docker_container" "app" {
+        id                                          = "0cc910ca73f0f38b068d69619050ba340bce1f3919f92e65701fe199d1fade89"
+      - memory_swap                                 = 512 -> null
+        name                                        = "taskapp-dev-app-3"
+        # (49 unchanged attributes hidden)
+
+        # (7 unchanged blocks hidden)
+    }
+
+  # docker_container.app[3] will be created
+  + resource "docker_container" "app" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = (known after apply)
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = [
+          + "APP_ENV=dev",
+          + "APP_VERSION=1.0.0",
+          + "FLAG_DARK_MODE=false",
+          + "FLAG_NEW_UI_BANNER=true",
+        ]
+      + exit_code                                   = (known after apply)
+      + hostname                                    = "taskapp-dev-app-4"
+      + id                                          = (known after apply)
+      + image                                       = "sha256:473be9173c96797fefa7f0e1154997f01587be6df79bd2a371f4161c40bace5f"
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory                                      = 256
+      + memory_reservation                          = 0
+      + must_run                                    = true
+      + name                                        = "taskapp-dev-app-4"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "unless-stopped"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = false
+      + wait_timeout                                = 60
+
+      + healthcheck {
+          + interval       = "15s"
+          + retries        = 3
+          + start_interval = "0s"
+          + start_period   = "0s"
+          + test           = [
+              + "CMD",
+              + "python",
+              + "-c",
+              + "import urllib.request;urllib.request.urlopen('http://127.0.0.1:5000/health')",
+            ]
+          + timeout        = "3s"
+        }
+
+      + labels {
+          + label = "environment"
+          + value = "dev"
+        }
+      + labels {
+          + label = "managed_by"
+          + value = "terraform"
+        }
+      + labels {
+          + label = "project"
+          + value = "lab3-devsecops"
+        }
+      + labels {
+          + label = "replica"
+          + value = "4"
+        }
+      + labels {
+          + label = "role"
+          + value = "app"
+        }
+
+      + networks_advanced {
+          + aliases      = [
+              + "app-4",
+            ]
+          + name         = "e6cc7a3a97dd87ab926219ce5ff0983689df944f6146fdbddcfcd89b729f1369"
+            # (3 unchanged attributes hidden)
+        }
+    }
+
+  # docker_container.app[4] will be created
+  + resource "docker_container" "app" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = (known after apply)
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = [
+          + "APP_ENV=dev",
+          + "APP_VERSION=1.0.0",
+          + "FLAG_DARK_MODE=false",
+          + "FLAG_NEW_UI_BANNER=true",
+        ]
+      + exit_code                                   = (known after apply)
+      + hostname                                    = "taskapp-dev-app-5"
+      + id                                          = (known after apply)
+      + image                                       = "sha256:473be9173c96797fefa7f0e1154997f01587be6df79bd2a371f4161c40bace5f"
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory                                      = 256
+      + memory_reservation                          = 0
+      + must_run                                    = true
+      + name                                        = "taskapp-dev-app-5"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "unless-stopped"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = false
+      + wait_timeout                                = 60
+
+      + healthcheck {
+          + interval       = "15s"
+          + retries        = 3
+          + start_interval = "0s"
+          + start_period   = "0s"
+          + test           = [
+              + "CMD",
+              + "python",
+              + "-c",
+              + "import urllib.request;urllib.request.urlopen('http://127.0.0.1:5000/health')",
+            ]
+          + timeout        = "3s"
+        }
+
+      + labels {
+          + label = "environment"
+          + value = "dev"
+        }
+      + labels {
+          + label = "managed_by"
+          + value = "terraform"
+        }
+      + labels {
+          + label = "project"
+          + value = "lab3-devsecops"
+        }
+      + labels {
+          + label = "replica"
+          + value = "5"
+        }
+      + labels {
+          + label = "role"
+          + value = "app"
+        }
+
+      + networks_advanced {
+          + aliases      = [
+              + "app-5",
+            ]
+          + name         = "e6cc7a3a97dd87ab926219ce5ff0983689df944f6146fdbddcfcd89b729f1369"
+            # (3 unchanged attributes hidden)
+        }
+    }
+
+  # docker_container.lb must be replaced
+-/+ resource "docker_container" "lb" {
+      + bridge                                      = (known after apply)
+      ~ command                                     = [
+          - "nginx",
+          - "-g",
+          - "daemon off;",
+        ] -> (known after apply)
+      + container_logs                              = (known after apply)
+      - cpu_shares                                  = 0 -> null
+      - dns                                         = [] -> null
+      - dns_opts                                    = [] -> null
+      - dns_search                                  = [] -> null
+      ~ entrypoint                                  = [
+          - "/docker-entrypoint.sh",
+        ] -> (known after apply)
+      ~ env                                         = [] -> (known after apply)
+      + exit_code                                   = (known after apply)
+      - group_add                                   = [] -> null
+      ~ hostname                                    = "3cb587758465" -> (known after apply)
+      ~ id                                          = "3cb587758465835bb715e5deb6eedec34e30ba0f0e3c2d6f9c11ba6f4dd70af1" -> (known after apply)
+      ~ init                                        = false -> (known after apply)
+      ~ ipc_mode                                    = "private" -> (known after apply)
+      ~ log_driver                                  = "json-file" -> (known after apply)
+      - log_opts                                    = {} -> null
+      - max_retry_count                             = 0 -> null
+      - memory                                      = 0 -> null
+      - memory_swap                                 = 0 -> null
+        name                                        = "taskapp-dev-lb"
+      ~ network_data                                = [
+          - {
+              - gateway                   = "172.18.0.1"
+              - global_ipv6_prefix_length = 0
+              - ip_address                = "172.18.0.5"
+              - ip_prefix_length          = 16
+              - mac_address               = "0a:88:d7:02:14:0b"
+              - network_name              = "taskapp-dev-net"
+                # (2 unchanged attributes hidden)
+            },
+        ] -> (known after apply)
+      - privileged                                  = false -> null
+      - publish_all_ports                           = false -> null
+      ~ runtime                                     = "runc" -> (known after apply)
+      ~ security_opts                               = [] -> (known after apply)
+      ~ shm_size                                    = 64 -> (known after apply)
+      ~ stop_signal                                 = "SIGQUIT" -> (known after apply)
+      ~ stop_timeout                                = 0 -> (known after apply)
+      - storage_opts                                = {} -> null
+      - sysctls                                     = {} -> null
+      - tmpfs                                       = {} -> null
+      - working_dir                                 = "/" -> null
+        # (21 unchanged attributes hidden)
+
+      ~ healthcheck (known after apply)
+
+      - upload { # forces replacement
+          - content        = <<-EOT
+                # Generated by Terraform - do not edit by hand
+                upstream taskapp {
+                    least_conn;
+                    server taskapp-dev-app-1:5000 max_fails=3 fail_timeout=10s;
+                    server taskapp-dev-app-2:5000 max_fails=3 fail_timeout=10s;
+                    server taskapp-dev-app-3:5000 max_fails=3 fail_timeout=10s;
+                }
+                
+                server {
+                    listen 80;
+                    server_tokens off;
+                
+                    location / {
+                        proxy_pass http://taskapp;
+                        proxy_set_header Host $host;
+                        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                        add_header X-Upstream $upstream_addr always;
+                    }
+                
+                    location = /lb-health {
+                        return 200 "ok\n";
+                    }
+                }
+            EOT -> null
+          - executable     = false -> null
+          - file           = "/etc/nginx/conf.d/default.conf" -> null
+            # (4 unchanged attributes hidden)
+        }
+      + upload { # forces replacement
+          + content        = <<-EOT
+                # Generated by Terraform - do not edit by hand
+                upstream taskapp {
+                    least_conn;
+                    server taskapp-dev-app-1:5000 max_fails=3 fail_timeout=10s;
+                    server taskapp-dev-app-2:5000 max_fails=3 fail_timeout=10s;
+                    server taskapp-dev-app-3:5000 max_fails=3 fail_timeout=10s;
+                    server taskapp-dev-app-4:5000 max_fails=3 fail_timeout=10s;
+                    server taskapp-dev-app-5:5000 max_fails=3 fail_timeout=10s;
+                }
+                
+                server {
+                    listen 80;
+                    server_tokens off;
+                
+                    location / {
+                        proxy_pass http://taskapp;
+                        proxy_set_header Host $host;
+                        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                        add_header X-Upstream $upstream_addr always;
+                    }
+                
+                    location = /lb-health {
+                        return 200 "ok\n";
+                    }
+                }
+            EOT
+          + executable     = false
+          + file           = "/etc/nginx/conf.d/default.conf"
+            # (4 unchanged attributes hidden)
+        }
+
+        # (6 unchanged blocks hidden)
+    }
+
+Plan: 3 to add, 3 to change, 1 to destroy.
+
+Changes to Outputs:
+  ~ app_containers    = [
+        # (2 unchanged elements hidden)
+        "taskapp-dev-app-3",
+      + "taskapp-dev-app-4",
+      + "taskapp-dev-app-5",
+    ]
+  ~ replica_count     = 3 -> 5
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
+
+PS 02-terraform> terraform apply -var replicas=5 -auto-approve
+docker_image.nginx: Refreshing state... [id=sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10nginx:1.27-alpine]
+docker_network.app: Refreshing state... [id=e6cc7a3a97dd87ab926219ce5ff0983689df944f6146fdbddcfcd89b729f1369]
+docker_image.app: Refreshing state... [id=sha256:473be9173c96797fefa7f0e1154997f01587be6df79bd2a371f4161c40bace5ftaskapp:1.0.0]
+docker_container.app[1]: Refreshing state... [id=748e7e0d9638e3063716be46ecd5b40fe609899a31d41bbf7250c1b63c2dc8e9]
+docker_container.app[0]: Refreshing state... [id=29ae59c889d1ae9cfc8f4c2c533497750584f9637dbdbe949447a10c3ba3701a]
+docker_container.app[2]: Refreshing state... [id=0cc910ca73f0f38b068d69619050ba340bce1f3919f92e65701fe199d1fade89]
+docker_container.lb: Refreshing state... [id=3cb587758465835bb715e5deb6eedec34e30ba0f0e3c2d6f9c11ba6f4dd70af1]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  ~ update in-place
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # docker_container.app[0] will be updated in-place
+  ~ resource "docker_container" "app" {
+        id                                          = "29ae59c889d1ae9cfc8f4c2c533497750584f9637dbdbe949447a10c3ba3701a"
+      - memory_swap                                 = 512 -> null
+        name                                        = "taskapp-dev-app-1"
+        # (49 unchanged attributes hidden)
+
+        # (7 unchanged blocks hidden)
+    }
+
+  # docker_container.app[1] will be updated in-place
+  ~ resource "docker_container" "app" {
+        id                                          = "748e7e0d9638e3063716be46ecd5b40fe609899a31d41bbf7250c1b63c2dc8e9"
+      - memory_swap                                 = 512 -> null
+        name                                        = "taskapp-dev-app-2"
+        # (49 unchanged attributes hidden)
+
+        # (7 unchanged blocks hidden)
+    }
+
+  # docker_container.app[2] will be updated in-place
+  ~ resource "docker_container" "app" {
+        id                                          = "0cc910ca73f0f38b068d69619050ba340bce1f3919f92e65701fe199d1fade89"
+      - memory_swap                                 = 512 -> null
+        name                                        = "taskapp-dev-app-3"
+        # (49 unchanged attributes hidden)
+
+        # (7 unchanged blocks hidden)
+    }
+
+  # docker_container.app[3] will be created
+  + resource "docker_container" "app" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = (known after apply)
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = [
+          + "APP_ENV=dev",
+          + "APP_VERSION=1.0.0",
+          + "FLAG_DARK_MODE=false",
+          + "FLAG_NEW_UI_BANNER=true",
+        ]
+      + exit_code                                   = (known after apply)
+      + hostname                                    = "taskapp-dev-app-4"
+      + id                                          = (known after apply)
+      + image                                       = "sha256:473be9173c96797fefa7f0e1154997f01587be6df79bd2a371f4161c40bace5f"
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory                                      = 256
+      + memory_reservation                          = 0
+      + must_run                                    = true
+      + name                                        = "taskapp-dev-app-4"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "unless-stopped"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = false
+      + wait_timeout                                = 60
+
+      + healthcheck {
+          + interval       = "15s"
+          + retries        = 3
+          + start_interval = "0s"
+          + start_period   = "0s"
+          + test           = [
+              + "CMD",
+              + "python",
+              + "-c",
+              + "import urllib.request;urllib.request.urlopen('http://127.0.0.1:5000/health')",
+            ]
+          + timeout        = "3s"
+        }
+
+      + labels {
+          + label = "environment"
+          + value = "dev"
+        }
+      + labels {
+          + label = "managed_by"
+          + value = "terraform"
+        }
+      + labels {
+          + label = "project"
+          + value = "lab3-devsecops"
+        }
+      + labels {
+          + label = "replica"
+          + value = "4"
+        }
+      + labels {
+          + label = "role"
+          + value = "app"
+        }
+
+      + networks_advanced {
+          + aliases      = [
+              + "app-4",
+            ]
+          + name         = "e6cc7a3a97dd87ab926219ce5ff0983689df944f6146fdbddcfcd89b729f1369"
+            # (3 unchanged attributes hidden)
+        }
+    }
+
+  # docker_container.app[4] will be created
+  + resource "docker_container" "app" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = (known after apply)
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = [
+          + "APP_ENV=dev",
+          + "APP_VERSION=1.0.0",
+          + "FLAG_DARK_MODE=false",
+          + "FLAG_NEW_UI_BANNER=true",
+        ]
+      + exit_code                                   = (known after apply)
+      + hostname                                    = "taskapp-dev-app-5"
+      + id                                          = (known after apply)
+      + image                                       = "sha256:473be9173c96797fefa7f0e1154997f01587be6df79bd2a371f4161c40bace5f"
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory                                      = 256
+      + memory_reservation                          = 0
+      + must_run                                    = true
+      + name                                        = "taskapp-dev-app-5"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "unless-stopped"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = false
+      + wait_timeout                                = 60
+
+      + healthcheck {
+          + interval       = "15s"
+          + retries        = 3
+          + start_interval = "0s"
+          + start_period   = "0s"
+          + test           = [
+              + "CMD",
+              + "python",
+              + "-c",
+              + "import urllib.request;urllib.request.urlopen('http://127.0.0.1:5000/health')",
+            ]
+          + timeout        = "3s"
+        }
+
+      + labels {
+          + label = "environment"
+          + value = "dev"
+        }
+      + labels {
+          + label = "managed_by"
+          + value = "terraform"
+        }
+      + labels {
+          + label = "project"
+          + value = "lab3-devsecops"
+        }
+      + labels {
+          + label = "replica"
+          + value = "5"
+        }
+      + labels {
+          + label = "role"
+          + value = "app"
+        }
+
+      + networks_advanced {
+          + aliases      = [
+              + "app-5",
+            ]
+          + name         = "e6cc7a3a97dd87ab926219ce5ff0983689df944f6146fdbddcfcd89b729f1369"
+            # (3 unchanged attributes hidden)
+        }
+    }
+
+  # docker_container.lb must be replaced
+-/+ resource "docker_container" "lb" {
+      + bridge                                      = (known after apply)
+      ~ command                                     = [
+          - "nginx",
+          - "-g",
+          - "daemon off;",
+        ] -> (known after apply)
+      + container_logs                              = (known after apply)
+      - cpu_shares                                  = 0 -> null
+      - dns                                         = [] -> null
+      - dns_opts                                    = [] -> null
+      - dns_search                                  = [] -> null
+      ~ entrypoint                                  = [
+          - "/docker-entrypoint.sh",
+        ] -> (known after apply)
+      ~ env                                         = [] -> (known after apply)
+      + exit_code                                   = (known after apply)
+      - group_add                                   = [] -> null
+      ~ hostname                                    = "3cb587758465" -> (known after apply)
+      ~ id                                          = "3cb587758465835bb715e5deb6eedec34e30ba0f0e3c2d6f9c11ba6f4dd70af1" -> (known after apply)
+      ~ init                                        = false -> (known after apply)
+      ~ ipc_mode                                    = "private" -> (known after apply)
+      ~ log_driver                                  = "json-file" -> (known after apply)
+      - log_opts                                    = {} -> null
+      - max_retry_count                             = 0 -> null
+      - memory                                      = 0 -> null
+      - memory_swap                                 = 0 -> null
+        name                                        = "taskapp-dev-lb"
+      ~ network_data                                = [
+          - {
+              - gateway                   = "172.18.0.1"
+              - global_ipv6_prefix_length = 0
+              - ip_address                = "172.18.0.5"
+              - ip_prefix_length          = 16
+              - mac_address               = "0a:88:d7:02:14:0b"
+              - network_name              = "taskapp-dev-net"
+                # (2 unchanged attributes hidden)
+            },
+        ] -> (known after apply)
+      - privileged                                  = false -> null
+      - publish_all_ports                           = false -> null
+      ~ runtime                                     = "runc" -> (known after apply)
+      ~ security_opts                               = [] -> (known after apply)
+      ~ shm_size                                    = 64 -> (known after apply)
+      ~ stop_signal                                 = "SIGQUIT" -> (known after apply)
+      ~ stop_timeout                                = 0 -> (known after apply)
+      - storage_opts                                = {} -> null
+      - sysctls                                     = {} -> null
+      - tmpfs                                       = {} -> null
+      - working_dir                                 = "/" -> null
+        # (21 unchanged attributes hidden)
+
+      ~ healthcheck (known after apply)
+
+      - upload { # forces replacement
+          - content        = <<-EOT
+                # Generated by Terraform - do not edit by hand
+                upstream taskapp {
+                    least_conn;
+                    server taskapp-dev-app-1:5000 max_fails=3 fail_timeout=10s;
+                    server taskapp-dev-app-2:5000 max_fails=3 fail_timeout=10s;
+                    server taskapp-dev-app-3:5000 max_fails=3 fail_timeout=10s;
+                }
+                
+                server {
+                    listen 80;
+                    server_tokens off;
+                
+                    location / {
+                        proxy_pass http://taskapp;
+                        proxy_set_header Host $host;
+                        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                        add_header X-Upstream $upstream_addr always;
+                    }
+                
+                    location = /lb-health {
+                        return 200 "ok\n";
+                    }
+                }
+            EOT -> null
+          - executable     = false -> null
+          - file           = "/etc/nginx/conf.d/default.conf" -> null
+            # (4 unchanged attributes hidden)
+        }
+      + upload { # forces replacement
+          + content        = <<-EOT
+                # Generated by Terraform - do not edit by hand
+                upstream taskapp {
+                    least_conn;
+                    server taskapp-dev-app-1:5000 max_fails=3 fail_timeout=10s;
+                    server taskapp-dev-app-2:5000 max_fails=3 fail_timeout=10s;
+                    server taskapp-dev-app-3:5000 max_fails=3 fail_timeout=10s;
+                    server taskapp-dev-app-4:5000 max_fails=3 fail_timeout=10s;
+                    server taskapp-dev-app-5:5000 max_fails=3 fail_timeout=10s;
+                }
+                
+                server {
+                    listen 80;
+                    server_tokens off;
+                
+                    location / {
+                        proxy_pass http://taskapp;
+                        proxy_set_header Host $host;
+                        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                        add_header X-Upstream $upstream_addr always;
+                    }
+                
+                    location = /lb-health {
+                        return 200 "ok\n";
+                    }
+                }
+            EOT
+          + executable     = false
+          + file           = "/etc/nginx/conf.d/default.conf"
+            # (4 unchanged attributes hidden)
+        }
+
+        # (6 unchanged blocks hidden)
+    }
+
+Plan: 3 to add, 3 to change, 1 to destroy.
+
+Changes to Outputs:
+  ~ app_containers    = [
+        # (2 unchanged elements hidden)
+        "taskapp-dev-app-3",
+      + "taskapp-dev-app-4",
+      + "taskapp-dev-app-5",
+    ]
+  ~ replica_count     = 3 -> 5
+docker_container.lb: Destroying... [id=3cb587758465835bb715e5deb6eedec34e30ba0f0e3c2d6f9c11ba6f4dd70af1]
+docker_container.lb: Destruction complete after 1s
+docker_container.app[4]: Creating...
+docker_container.app[0]: Modifying... [id=29ae59c889d1ae9cfc8f4c2c533497750584f9637dbdbe949447a10c3ba3701a]
+docker_container.app[1]: Modifying... [id=748e7e0d9638e3063716be46ecd5b40fe609899a31d41bbf7250c1b63c2dc8e9]
+docker_container.app[2]: Modifying... [id=0cc910ca73f0f38b068d69619050ba340bce1f3919f92e65701fe199d1fade89]
+docker_container.app[3]: Creating...
+docker_container.app[0]: Modifications complete after 0s [id=29ae59c889d1ae9cfc8f4c2c533497750584f9637dbdbe949447a10c3ba3701a]
+docker_container.app[2]: Modifications complete after 0s [id=0cc910ca73f0f38b068d69619050ba340bce1f3919f92e65701fe199d1fade89]
+docker_container.app[1]: Modifications complete after 0s [id=748e7e0d9638e3063716be46ecd5b40fe609899a31d41bbf7250c1b63c2dc8e9]
+docker_container.app[3]: Creation complete after 2s [id=462e3cd68503d74f220654855a351d800f5e02d33fecbb2bd9fbc034893ae770]
+docker_container.app[4]: Creation complete after 2s [id=261db5c26e968465ff29cfc88c4c9796fd0218b2f59b18cd1d81843c9dea9ead]
+docker_container.lb: Creating...
+docker_container.lb: Creation complete after 3s [id=7b6ce204feee4e85a32349dad036dc6a8a61dd31ee1b5a3e240f9254f8b0d3e1]
+
+Apply complete! Resources: 3 added, 3 changed, 1 destroyed.
+
+Outputs:
+
+app_containers = [
+  "taskapp-dev-app-1",
+  "taskapp-dev-app-2",
+  "taskapp-dev-app-3",
+  "taskapp-dev-app-4",
+  "taskapp-dev-app-5",
+]
+load_balancer_url = "http://localhost:8090"
+network = "taskapp-dev-net"
+replica_count = 5
+
+PS 02-terraform> docker ps --filter label=role=app
+NAMES               STATUS
+taskapp-dev-app-5   Up 4 seconds (health: starting)
+taskapp-dev-app-4   Up 4 seconds (health: starting)
+taskapp-dev-app-1   Up 43 seconds (healthy)
+taskapp-dev-app-2   Up 43 seconds (healthy)
+taskapp-dev-app-3   Up 43 seconds (healthy)
+
+PS 02-terraform> terraform plan -var replicas=20   (validation rule test - expected to fail)
+docker_network.app: Refreshing state... [id=e6cc7a3a97dd87ab926219ce5ff0983689df944f6146fdbddcfcd89b729f1369]
+docker_image.nginx: Refreshing state... [id=sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10nginx:1.27-alpine]
+docker_image.app: Refreshing state... [id=sha256:473be9173c96797fefa7f0e1154997f01587be6df79bd2a371f4161c40bace5ftaskapp:1.0.0]
+
+Planning failed. Terraform encountered an error while generating this plan.
+
+Error: Invalid value for variable
+  on variables.tf line 18:
+  18: variable "replicas" {
+    ├────────────────
+    │ var.replicas is 20
+replicas must be between 1 and 10.
+This was checked by the validation rule at variables.tf:23,3-13.
+
+PS 02-terraform> terraform state list
+docker_container.app[0]
+docker_container.app[1]
+docker_container.app[2]
+docker_container.app[3]
+docker_container.app[4]
+docker_container.lb
+docker_image.app
+docker_image.nginx
+docker_network.app
+
+PS 02-terraform> terraform destroy -auto-approve -var replicas=5
+docker_image.nginx: Refreshing state... [id=sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10nginx:1.27-alpine]
+docker_network.app: Refreshing state... [id=e6cc7a3a97dd87ab926219ce5ff0983689df944f6146fdbddcfcd89b729f1369]
+docker_image.app: Refreshing state... [id=sha256:473be9173c96797fefa7f0e1154997f01587be6df79bd2a371f4161c40bace5ftaskapp:1.0.0]
+docker_container.app[4]: Refreshing state... [id=261db5c26e968465ff29cfc88c4c9796fd0218b2f59b18cd1d81843c9dea9ead]
+docker_container.app[1]: Refreshing state... [id=748e7e0d9638e3063716be46ecd5b40fe609899a31d41bbf7250c1b63c2dc8e9]
+docker_container.app[2]: Refreshing state... [id=0cc910ca73f0f38b068d69619050ba340bce1f3919f92e65701fe199d1fade89]
+docker_container.app[3]: Refreshing state... [id=462e3cd68503d74f220654855a351d800f5e02d33fecbb2bd9fbc034893ae770]
+docker_container.app[0]: Refreshing state... [id=29ae59c889d1ae9cfc8f4c2c533497750584f9637dbdbe949447a10c3ba3701a]
+docker_container.lb: Refreshing state... [id=7b6ce204feee4e85a32349dad036dc6a8a61dd31ee1b5a3e240f9254f8b0d3e1]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # docker_container.app[0] will be destroyed
+  - resource "docker_container" "app" {
+      - attach                                      = false -> null
+      - command                                     = [
+          - "gunicorn",
+          - "--bind",
+          - "0.0.0.0:5000",
+          - "--workers",
+          - "1",
+          - "--threads",
+          - "8",
+          - "--access-logfile",
+          - "-",
+          - "app:app",
+        ] -> null
+      - container_read_refresh_timeout_milliseconds = 15000 -> null
+      - cpu_shares                                  = 0 -> null
+      - dns                                         = [] -> null
+      - dns_opts                                    = [] -> null
+      - dns_search                                  = [] -> null
+      - entrypoint                                  = [] -> null
+      - env                                         = [
+          - "APP_ENV=dev",
+          - "APP_VERSION=1.0.0",
+          - "FLAG_DARK_MODE=false",
+          - "FLAG_NEW_UI_BANNER=true",
+        ] -> null
+      - group_add                                   = [] -> null
+      - hostname                                    = "taskapp-dev-app-1" -> null
+      - id                                          = "29ae59c889d1ae9cfc8f4c2c533497750584f9637dbdbe949447a10c3ba3701a" -> null
+      - image                                       = "sha256:473be9173c96797fefa7f0e1154997f01587be6df79bd2a371f4161c40bace5f" -> null
+      - init                                        = false -> null
+      - ipc_mode                                    = "private" -> null
+      - log_driver                                  = "json-file" -> null
+      - log_opts                                    = {} -> null
+      - logs                                        = false -> null
+      - max_retry_count                             = 0 -> null
+      - memory                                      = 256 -> null
+      - memory_reservation                          = 0 -> null
+      - memory_swap                                 = 512 -> null
+      - must_run                                    = true -> null
+      - name                                        = "taskapp-dev-app-1" -> null
+      - network_data                                = [
+          - {
+              - gateway                   = "172.18.0.1"
+              - global_ipv6_prefix_length = 0
+              - ip_address                = "172.18.0.3"
+              - ip_prefix_length          = 16
+              - mac_address               = "ee:8b:9d:d8:0c:a5"
+              - network_name              = "taskapp-dev-net"
+                # (2 unchanged attributes hidden)
+            },
+        ] -> null
+      - network_mode                                = "bridge" -> null
+      - privileged                                  = false -> null
+      - publish_all_ports                           = false -> null
+      - read_only                                   = false -> null
+      - remove_volumes                              = true -> null
+      - restart                                     = "unless-stopped" -> null
+      - rm                                          = false -> null
+      - runtime                                     = "runc" -> null
+      - security_opts                               = [] -> null
+      - shm_size                                    = 64 -> null
+      - start                                       = true -> null
+      - stdin_open                                  = false -> null
+      - stop_timeout                                = 0 -> null
+      - storage_opts                                = {} -> null
+      - sysctls                                     = {} -> null
+      - tmpfs                                       = {} -> null
+      - tty                                         = false -> null
+      - user                                        = "app" -> null
+      - wait                                        = false -> null
+      - wait_timeout                                = 60 -> null
+      - working_dir                                 = "/app" -> null
+        # (6 unchanged attributes hidden)
+
+      - healthcheck {
+          - interval       = "15s" -> null
+          - retries        = 3 -> null
+          - start_interval = "0s" -> null
+          - start_period   = "0s" -> null
+          - test           = [
+              - "CMD",
+              - "python",
+              - "-c",
+              - "import urllib.request;urllib.request.urlopen('http://127.0.0.1:5000/health')",
+            ] -> null
+          - timeout        = "3s" -> null
+        }
+
+      - labels {
+          - label = "environment" -> null
+          - value = "dev" -> null
+        }
+      - labels {
+          - label = "managed_by" -> null
+          - value = "terraform" -> null
+        }
+      - labels {
+          - label = "project" -> null
+          - value = "lab3-devsecops" -> null
+        }
+      - labels {
+          - label = "replica" -> null
+          - value = "1" -> null
+        }
+      - labels {
+          - label = "role" -> null
+          - value = "app" -> null
+        }
+
+      - networks_advanced {
+          - aliases      = [
+              - "app-1",
+            ] -> null
+          - name         = "e6cc7a3a97dd87ab926219ce5ff0983689df944f6146fdbddcfcd89b729f1369" -> null
+            # (3 unchanged attributes hidden)
+        }
+    }
+
+  # docker_container.app[1] will be destroyed
+  - resource "docker_container" "app" {
+      - attach                                      = false -> null
+      - command                                     = [
+          - "gunicorn",
+          - "--bind",
+          - "0.0.0.0:5000",
+          - "--workers",
+          - "1",
+          - "--threads",
+          - "8",
+          - "--access-logfile",
+          - "-",
+          - "app:app",
+        ] -> null
+      - container_read_refresh_timeout_milliseconds = 15000 -> null
+      - cpu_shares                                  = 0 -> null
+      - dns                                         = [] -> null
+      - dns_opts                                    = [] -> null
+      - dns_search                                  = [] -> null
+      - entrypoint                                  = [] -> null
+      - env                                         = [
+          - "APP_ENV=dev",
+          - "APP_VERSION=1.0.0",
+          - "FLAG_DARK_MODE=false",
+          - "FLAG_NEW_UI_BANNER=true",
+        ] -> null
+      - group_add                                   = [] -> null
+      - hostname                                    = "taskapp-dev-app-2" -> null
+      - id                                          = "748e7e0d9638e3063716be46ecd5b40fe609899a31d41bbf7250c1b63c2dc8e9" -> null
+      - image                                       = "sha256:473be9173c96797fefa7f0e1154997f01587be6df79bd2a371f4161c40bace5f" -> null
+      - init                                        = false -> null
+      - ipc_mode                                    = "private" -> null
+      - log_driver                                  = "json-file" -> null
+      - log_opts                                    = {} -> null
+      - logs                                        = false -> null
+      - max_retry_count                             = 0 -> null
+      - memory                                      = 256 -> null
+      - memory_reservation                          = 0 -> null
+      - memory_swap                                 = 512 -> null
+      - must_run                                    = true -> null
+      - name                                        = "taskapp-dev-app-2" -> null
+      - network_data                                = [
+          - {
+              - gateway                   = "172.18.0.1"
+              - global_ipv6_prefix_length = 0
+              - ip_address                = "172.18.0.2"
+              - ip_prefix_length          = 16
+              - mac_address               = "de:9b:67:cc:d5:8d"
+              - network_name              = "taskapp-dev-net"
+                # (2 unchanged attributes hidden)
+            },
+        ] -> null
+      - network_mode                                = "bridge" -> null
+      - privileged                                  = false -> null
+      - publish_all_ports                           = false -> null
+      - read_only                                   = false -> null
+      - remove_volumes                              = true -> null
+      - restart                                     = "unless-stopped" -> null
+      - rm                                          = false -> null
+      - runtime                                     = "runc" -> null
+      - security_opts                               = [] -> null
+      - shm_size                                    = 64 -> null
+      - start                                       = true -> null
+      - stdin_open                                  = false -> null
+      - stop_timeout                                = 0 -> null
+      - storage_opts                                = {} -> null
+      - sysctls                                     = {} -> null
+      - tmpfs                                       = {} -> null
+      - tty                                         = false -> null
+      - user                                        = "app" -> null
+      - wait                                        = false -> null
+      - wait_timeout                                = 60 -> null
+      - working_dir                                 = "/app" -> null
+        # (6 unchanged attributes hidden)
+
+      - healthcheck {
+          - interval       = "15s" -> null
+          - retries        = 3 -> null
+          - start_interval = "0s" -> null
+          - start_period   = "0s" -> null
+          - test           = [
+              - "CMD",
+              - "python",
+              - "-c",
+              - "import urllib.request;urllib.request.urlopen('http://127.0.0.1:5000/health')",
+            ] -> null
+          - timeout        = "3s" -> null
+        }
+
+      - labels {
+          - label = "environment" -> null
+          - value = "dev" -> null
+        }
+      - labels {
+          - label = "managed_by" -> null
+          - value = "terraform" -> null
+        }
+      - labels {
+          - label = "project" -> null
+          - value = "lab3-devsecops" -> null
+        }
+      - labels {
+          - label = "replica" -> null
+          - value = "2" -> null
+        }
+      - labels {
+          - label = "role" -> null
+          - value = "app" -> null
+        }
+
+      - networks_advanced {
+          - aliases      = [
+              - "app-2",
+            ] -> null
+          - name         = "e6cc7a3a97dd87ab926219ce5ff0983689df944f6146fdbddcfcd89b729f1369" -> null
+            # (3 unchanged attributes hidden)
+        }
+    }
+
+  # docker_container.app[2] will be destroyed
+  - resource "docker_container" "app" {
+      - attach                                      = false -> null
+      - command                                     = [
+          - "gunicorn",
+          - "--bind",
+          - "0.0.0.0:5000",
+          - "--workers",
+          - "1",
+          - "--threads",
+          - "8",
+          - "--access-logfile",
+          - "-",
+          - "app:app",
+        ] -> null
+      - container_read_refresh_timeout_milliseconds = 15000 -> null
+      - cpu_shares                                  = 0 -> null
+      - dns                                         = [] -> null
+      - dns_opts                                    = [] -> null
+      - dns_search                                  = [] -> null
+      - entrypoint                                  = [] -> null
+      - env                                         = [
+          - "APP_ENV=dev",
+          - "APP_VERSION=1.0.0",
+          - "FLAG_DARK_MODE=false",
+          - "FLAG_NEW_UI_BANNER=true",
+        ] -> null
+      - group_add                                   = [] -> null
+      - hostname                                    = "taskapp-dev-app-3" -> null
+      - id                                          = "0cc910ca73f0f38b068d69619050ba340bce1f3919f92e65701fe199d1fade89" -> null
+      - image                                       = "sha256:473be9173c96797fefa7f0e1154997f01587be6df79bd2a371f4161c40bace5f" -> null
+      - init                                        = false -> null
+      - ipc_mode                                    = "private" -> null
+      - log_driver                                  = "json-file" -> null
+      - log_opts                                    = {} -> null
+      - logs                                        = false -> null
+      - max_retry_count                             = 0 -> null
+      - memory                                      = 256 -> null
+      - memory_reservation                          = 0 -> null
+      - memory_swap                                 = 512 -> null
+      - must_run                                    = true -> null
+      - name                                        = "taskapp-dev-app-3" -> null
+      - network_data                                = [
+          - {
+              - gateway                   = "172.18.0.1"
+              - global_ipv6_prefix_length = 0
+              - ip_address                = "172.18.0.4"
+              - ip_prefix_length          = 16
+              - mac_address               = "42:c9:05:40:b7:e9"
+              - network_name              = "taskapp-dev-net"
+                # (2 unchanged attributes hidden)
+            },
+        ] -> null
+      - network_mode                                = "bridge" -> null
+      - privileged                                  = false -> null
+      - publish_all_ports                           = false -> null
+      - read_only                                   = false -> null
+      - remove_volumes                              = true -> null
+      - restart                                     = "unless-stopped" -> null
+      - rm                                          = false -> null
+      - runtime                                     = "runc" -> null
+      - security_opts                               = [] -> null
+      - shm_size                                    = 64 -> null
+      - start                                       = true -> null
+      - stdin_open                                  = false -> null
+      - stop_timeout                                = 0 -> null
+      - storage_opts                                = {} -> null
+      - sysctls                                     = {} -> null
+      - tmpfs                                       = {} -> null
+      - tty                                         = false -> null
+      - user                                        = "app" -> null
+      - wait                                        = false -> null
+      - wait_timeout                                = 60 -> null
+      - working_dir                                 = "/app" -> null
+        # (6 unchanged attributes hidden)
+
+      - healthcheck {
+          - interval       = "15s" -> null
+          - retries        = 3 -> null
+          - start_interval = "0s" -> null
+          - start_period   = "0s" -> null
+          - test           = [
+              - "CMD",
+              - "python",
+              - "-c",
+              - "import urllib.request;urllib.request.urlopen('http://127.0.0.1:5000/health')",
+            ] -> null
+          - timeout        = "3s" -> null
+        }
+
+      - labels {
+          - label = "environment" -> null
+          - value = "dev" -> null
+        }
+      - labels {
+          - label = "managed_by" -> null
+          - value = "terraform" -> null
+        }
+      - labels {
+          - label = "project" -> null
+          - value = "lab3-devsecops" -> null
+        }
+      - labels {
+          - label = "replica" -> null
+          - value = "3" -> null
+        }
+      - labels {
+          - label = "role" -> null
+          - value = "app" -> null
+        }
+
+      - networks_advanced {
+          - aliases      = [
+              - "app-3",
+            ] -> null
+          - name         = "e6cc7a3a97dd87ab926219ce5ff0983689df944f6146fdbddcfcd89b729f1369" -> null
+            # (3 unchanged attributes hidden)
+        }
+    }
+
+  # docker_container.app[3] will be destroyed
+  - resource "docker_container" "app" {
+      - attach                                      = false -> null
+      - command                                     = [
+          - "gunicorn",
+          - "--bind",
+          - "0.0.0.0:5000",
+          - "--workers",
+          - "1",
+          - "--threads",
+          - "8",
+          - "--access-logfile",
+          - "-",
+          - "app:app",
+        ] -> null
+      - container_read_refresh_timeout_milliseconds = 15000 -> null
+      - cpu_shares                                  = 0 -> null
+      - dns                                         = [] -> null
+      - dns_opts                                    = [] -> null
+      - dns_search                                  = [] -> null
+      - entrypoint                                  = [] -> null
+      - env                                         = [
+          - "APP_ENV=dev",
+          - "APP_VERSION=1.0.0",
+          - "FLAG_DARK_MODE=false",
+          - "FLAG_NEW_UI_BANNER=true",
+        ] -> null
+      - group_add                                   = [] -> null
+      - hostname                                    = "taskapp-dev-app-4" -> null
+      - id                                          = "462e3cd68503d74f220654855a351d800f5e02d33fecbb2bd9fbc034893ae770" -> null
+      - image                                       = "sha256:473be9173c96797fefa7f0e1154997f01587be6df79bd2a371f4161c40bace5f" -> null
+      - init                                        = false -> null
+      - ipc_mode                                    = "private" -> null
+      - log_driver                                  = "json-file" -> null
+      - log_opts                                    = {} -> null
+      - logs                                        = false -> null
+      - max_retry_count                             = 0 -> null
+      - memory                                      = 256 -> null
+      - memory_reservation                          = 0 -> null
+      - memory_swap                                 = 512 -> null
+      - must_run                                    = true -> null
+      - name                                        = "taskapp-dev-app-4" -> null
+      - network_data                                = [
+          - {
+              - gateway                   = "172.18.0.1"
+              - global_ipv6_prefix_length = 0
+              - ip_address                = "172.18.0.5"
+              - ip_prefix_length          = 16
+              - mac_address               = "f2:83:8c:62:a9:d2"
+              - network_name              = "taskapp-dev-net"
+                # (2 unchanged attributes hidden)
+            },
+        ] -> null
+      - network_mode                                = "bridge" -> null
+      - privileged                                  = false -> null
+      - publish_all_ports                           = false -> null
+      - read_only                                   = false -> null
+      - remove_volumes                              = true -> null
+      - restart                                     = "unless-stopped" -> null
+      - rm                                          = false -> null
+      - runtime                                     = "runc" -> null
+      - security_opts                               = [] -> null
+      - shm_size                                    = 64 -> null
+      - start                                       = true -> null
+      - stdin_open                                  = false -> null
+      - stop_timeout                                = 0 -> null
+      - storage_opts                                = {} -> null
+      - sysctls                                     = {} -> null
+      - tmpfs                                       = {} -> null
+      - tty                                         = false -> null
+      - user                                        = "app" -> null
+      - wait                                        = false -> null
+      - wait_timeout                                = 60 -> null
+      - working_dir                                 = "/app" -> null
+        # (6 unchanged attributes hidden)
+
+      - healthcheck {
+          - interval       = "15s" -> null
+          - retries        = 3 -> null
+          - start_interval = "0s" -> null
+          - start_period   = "0s" -> null
+          - test           = [
+              - "CMD",
+              - "python",
+              - "-c",
+              - "import urllib.request;urllib.request.urlopen('http://127.0.0.1:5000/health')",
+            ] -> null
+          - timeout        = "3s" -> null
+        }
+
+      - labels {
+          - label = "environment" -> null
+          - value = "dev" -> null
+        }
+      - labels {
+          - label = "managed_by" -> null
+          - value = "terraform" -> null
+        }
+      - labels {
+          - label = "project" -> null
+          - value = "lab3-devsecops" -> null
+        }
+      - labels {
+          - label = "replica" -> null
+          - value = "4" -> null
+        }
+      - labels {
+          - label = "role" -> null
+          - value = "app" -> null
+        }
+
+      - networks_advanced {
+          - aliases      = [
+              - "app-4",
+            ] -> null
+          - name         = "e6cc7a3a97dd87ab926219ce5ff0983689df944f6146fdbddcfcd89b729f1369" -> null
+            # (3 unchanged attributes hidden)
+        }
+    }
+
+  # docker_container.app[4] will be destroyed
+  - resource "docker_container" "app" {
+      - attach                                      = false -> null
+      - command                                     = [
+          - "gunicorn",
+          - "--bind",
+          - "0.0.0.0:5000",
+          - "--workers",
+          - "1",
+          - "--threads",
+          - "8",
+          - "--access-logfile",
+          - "-",
+          - "app:app",
+        ] -> null
+      - container_read_refresh_timeout_milliseconds = 15000 -> null
+      - cpu_shares                                  = 0 -> null
+      - dns                                         = [] -> null
+      - dns_opts                                    = [] -> null
+      - dns_search                                  = [] -> null
+      - entrypoint                                  = [] -> null
+      - env                                         = [
+          - "APP_ENV=dev",
+          - "APP_VERSION=1.0.0",
+          - "FLAG_DARK_MODE=false",
+          - "FLAG_NEW_UI_BANNER=true",
+        ] -> null
+      - group_add                                   = [] -> null
+      - hostname                                    = "taskapp-dev-app-5" -> null
+      - id                                          = "261db5c26e968465ff29cfc88c4c9796fd0218b2f59b18cd1d81843c9dea9ead" -> null
+      - image                                       = "sha256:473be9173c96797fefa7f0e1154997f01587be6df79bd2a371f4161c40bace5f" -> null
+      - init                                        = false -> null
+      - ipc_mode                                    = "private" -> null
+      - log_driver                                  = "json-file" -> null
+      - log_opts                                    = {} -> null
+      - logs                                        = false -> null
+      - max_retry_count                             = 0 -> null
+      - memory                                      = 256 -> null
+      - memory_reservation                          = 0 -> null
+      - memory_swap                                 = 512 -> null
+      - must_run                                    = true -> null
+      - name                                        = "taskapp-dev-app-5" -> null
+      - network_data                                = [
+          - {
+              - gateway                   = "172.18.0.1"
+              - global_ipv6_prefix_length = 0
+              - ip_address                = "172.18.0.6"
+              - ip_prefix_length          = 16
+              - mac_address               = "96:15:b6:81:b0:fc"
+              - network_name              = "taskapp-dev-net"
+                # (2 unchanged attributes hidden)
+            },
+        ] -> null
+      - network_mode                                = "bridge" -> null
+      - privileged                                  = false -> null
+      - publish_all_ports                           = false -> null
+      - read_only                                   = false -> null
+      - remove_volumes                              = true -> null
+      - restart                                     = "unless-stopped" -> null
+      - rm                                          = false -> null
+      - runtime                                     = "runc" -> null
+      - security_opts                               = [] -> null
+      - shm_size                                    = 64 -> null
+      - start                                       = true -> null
+      - stdin_open                                  = false -> null
+      - stop_timeout                                = 0 -> null
+      - storage_opts                                = {} -> null
+      - sysctls                                     = {} -> null
+      - tmpfs                                       = {} -> null
+      - tty                                         = false -> null
+      - user                                        = "app" -> null
+      - wait                                        = false -> null
+      - wait_timeout                                = 60 -> null
+      - working_dir                                 = "/app" -> null
+        # (6 unchanged attributes hidden)
+
+      - healthcheck {
+          - interval       = "15s" -> null
+          - retries        = 3 -> null
+          - start_interval = "0s" -> null
+          - start_period   = "0s" -> null
+          - test           = [
+              - "CMD",
+              - "python",
+              - "-c",
+              - "import urllib.request;urllib.request.urlopen('http://127.0.0.1:5000/health')",
+            ] -> null
+          - timeout        = "3s" -> null
+        }
+
+      - labels {
+          - label = "environment" -> null
+          - value = "dev" -> null
+        }
+      - labels {
+          - label = "managed_by" -> null
+          - value = "terraform" -> null
+        }
+      - labels {
+          - label = "project" -> null
+          - value = "lab3-devsecops" -> null
+        }
+      - labels {
+          - label = "replica" -> null
+          - value = "5" -> null
+        }
+      - labels {
+          - label = "role" -> null
+          - value = "app" -> null
+        }
+
+      - networks_advanced {
+          - aliases      = [
+              - "app-5",
+            ] -> null
+          - name         = "e6cc7a3a97dd87ab926219ce5ff0983689df944f6146fdbddcfcd89b729f1369" -> null
+            # (3 unchanged attributes hidden)
+        }
+    }
+
+  # docker_container.lb will be destroyed
+  - resource "docker_container" "lb" {
+      - attach                                      = false -> null
+      - command                                     = [
+          - "nginx",
+          - "-g",
+          - "daemon off;",
+        ] -> null
+      - container_read_refresh_timeout_milliseconds = 15000 -> null
+      - cpu_shares                                  = 0 -> null
+      - dns                                         = [] -> null
+      - dns_opts                                    = [] -> null
+      - dns_search                                  = [] -> null
+      - entrypoint                                  = [
+          - "/docker-entrypoint.sh",
+        ] -> null
+      - env                                         = [] -> null
+      - group_add                                   = [] -> null
+      - hostname                                    = "7b6ce204feee" -> null
+      - id                                          = "7b6ce204feee4e85a32349dad036dc6a8a61dd31ee1b5a3e240f9254f8b0d3e1" -> null
+      - image                                       = "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10" -> null
+      - init                                        = false -> null
+      - ipc_mode                                    = "private" -> null
+      - log_driver                                  = "json-file" -> null
+      - log_opts                                    = {} -> null
+      - logs                                        = false -> null
+      - max_retry_count                             = 0 -> null
+      - memory                                      = 0 -> null
+      - memory_reservation                          = 0 -> null
+      - memory_swap                                 = 0 -> null
+      - must_run                                    = true -> null
+      - name                                        = "taskapp-dev-lb" -> null
+      - network_data                                = [
+          - {
+              - gateway                   = "172.18.0.1"
+              - global_ipv6_prefix_length = 0
+              - ip_address                = "172.18.0.7"
+              - ip_prefix_length          = 16
+              - mac_address               = "d2:fd:1f:dc:70:8c"
+              - network_name              = "taskapp-dev-net"
+                # (2 unchanged attributes hidden)
+            },
+        ] -> null
+      - network_mode                                = "bridge" -> null
+      - privileged                                  = false -> null
+      - publish_all_ports                           = false -> null
+      - read_only                                   = false -> null
+      - remove_volumes                              = true -> null
+      - restart                                     = "unless-stopped" -> null
+      - rm                                          = false -> null
+      - runtime                                     = "runc" -> null
+      - security_opts                               = [] -> null
+      - shm_size                                    = 64 -> null
+      - start                                       = true -> null
+      - stdin_open                                  = false -> null
+      - stop_signal                                 = "SIGQUIT" -> null
+      - stop_timeout                                = 0 -> null
+      - storage_opts                                = {} -> null
+      - sysctls                                     = {} -> null
+      - tmpfs                                       = {} -> null
+      - tty                                         = false -> null
+      - wait                                        = false -> null
+      - wait_timeout                                = 60 -> null
+      - working_dir                                 = "/" -> null
+        # (6 unchanged attributes hidden)
+
+      - labels {
+          - label = "environment" -> null
+          - value = "dev" -> null
+        }
+      - labels {
+          - label = "managed_by" -> null
+          - value = "terraform" -> null
+        }
+      - labels {
+          - label = "project" -> null
+          - value = "lab3-devsecops" -> null
+        }
+      - labels {
+          - label = "role" -> null
+          - value = "load-balancer" -> null
+        }
+
+      - networks_advanced {
+          - aliases      = [] -> null
+          - name         = "e6cc7a3a97dd87ab926219ce5ff0983689df944f6146fdbddcfcd89b729f1369" -> null
+            # (3 unchanged attributes hidden)
+        }
+
+      - ports {
+          - external = 8090 -> null
+          - internal = 80 -> null
+          - ip       = "0.0.0.0" -> null
+          - protocol = "tcp" -> null
+        }
+
+      - upload {
+          - content        = <<-EOT
+                # Generated by Terraform - do not edit by hand
+                upstream taskapp {
+                    least_conn;
+                    server taskapp-dev-app-1:5000 max_fails=3 fail_timeout=10s;
+                    server taskapp-dev-app-2:5000 max_fails=3 fail_timeout=10s;
+                    server taskapp-dev-app-3:5000 max_fails=3 fail_timeout=10s;
+                    server taskapp-dev-app-4:5000 max_fails=3 fail_timeout=10s;
+                    server taskapp-dev-app-5:5000 max_fails=3 fail_timeout=10s;
+                }
+                
+                server {
+                    listen 80;
+                    server_tokens off;
+                
+                    location / {
+                        proxy_pass http://taskapp;
+                        proxy_set_header Host $host;
+                        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                        add_header X-Upstream $upstream_addr always;
+                    }
+                
+                    location = /lb-health {
+                        return 200 "ok\n";
+                    }
+                }
+            EOT -> null
+          - executable     = false -> null
+          - file           = "/etc/nginx/conf.d/default.conf" -> null
+            # (4 unchanged attributes hidden)
+        }
+    }
+
+  # docker_image.app will be destroyed
+  - resource "docker_image" "app" {
+      - id          = "sha256:473be9173c96797fefa7f0e1154997f01587be6df79bd2a371f4161c40bace5ftaskapp:1.0.0" -> null
+      - image_id    = "sha256:473be9173c96797fefa7f0e1154997f01587be6df79bd2a371f4161c40bace5f" -> null
+      - name        = "taskapp:1.0.0" -> null
+      - repo_digest = "taskapp@sha256:473be9173c96797fefa7f0e1154997f01587be6df79bd2a371f4161c40bace5f" -> null
+      - triggers    = {
+          - "src_hash" = "aa4525b06a927b7022e29cd6346fa01d6600e06d"
+        } -> null
+
+      - build {
+          - additional_contexts = [] -> null
+          - build_args          = {} -> null
+          - cache_from          = [] -> null
+          - cache_to            = [] -> null
+          - context             = "/workspace/app" -> null
+          - cpu_period          = 0 -> null
+          - cpu_quota           = 0 -> null
+          - cpu_shares          = 0 -> null
+          - dockerfile          = "Dockerfile" -> null
+          - extra_hosts         = [] -> null
+          - force_remove        = false -> null
+          - label               = {} -> null
+          - labels              = {} -> null
+          - memory              = 0 -> null
+          - memory_swap         = 0 -> null
+          - no_cache            = false -> null
+          - pull_parent         = false -> null
+          - remove              = true -> null
+          - security_opt        = [] -> null
+          - shm_size            = 0 -> null
+          - squash              = false -> null
+          - suppress_output     = false -> null
+          - tag                 = [
+              - "taskapp:1.0.0",
+            ] -> null
+            # (13 unchanged attributes hidden)
+        }
+    }
+
+  # docker_image.nginx will be destroyed
+  - resource "docker_image" "nginx" {
+      - id           = "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10nginx:1.27-alpine" -> null
+      - image_id     = "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10" -> null
+      - keep_locally = true -> null
+      - name         = "nginx:1.27-alpine" -> null
+      - repo_digest  = "nginx@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10" -> null
+    }
+
+  # docker_network.app will be destroyed
+  - resource "docker_network" "app" {
+      - attachable   = false -> null
+      - driver       = "bridge" -> null
+      - id           = "e6cc7a3a97dd87ab926219ce5ff0983689df944f6146fdbddcfcd89b729f1369" -> null
+      - ingress      = false -> null
+      - internal     = false -> null
+      - ipam_driver  = "default" -> null
+      - ipam_options = {} -> null
+      - ipv6         = false -> null
+      - name         = "taskapp-dev-net" -> null
+      - options      = {
+          - "com.docker.network.enable_ipv4" = "true"
+          - "com.docker.network.enable_ipv6" = "false"
+        } -> null
+      - scope        = "local" -> null
+
+      - ipam_config {
+          - aux_address = {} -> null
+          - gateway     = "172.18.0.1" -> null
+          - subnet      = "172.18.0.0/16" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - labels {
+          - label = "environment" -> null
+          - value = "dev" -> null
+        }
+      - labels {
+          - label = "managed_by" -> null
+          - value = "terraform" -> null
+        }
+      - labels {
+          - label = "project" -> null
+          - value = "lab3-devsecops" -> null
+        }
+    }
+
+Plan: 0 to add, 0 to change, 9 to destroy.
+
+Changes to Outputs:
+  - app_containers    = [
+      - "taskapp-dev-app-1",
+      - "taskapp-dev-app-2",
+      - "taskapp-dev-app-3",
+      - "taskapp-dev-app-4",
+      - "taskapp-dev-app-5",
+    ] -> null
+  - load_balancer_url = "http://localhost:8090" -> null
+  - network           = "taskapp-dev-net" -> null
+  - replica_count     = 5 -> null
+docker_container.lb: Destroying... [id=7b6ce204feee4e85a32349dad036dc6a8a61dd31ee1b5a3e240f9254f8b0d3e1]
+docker_container.lb: Destruction complete after 2s
+docker_container.app[1]: Destroying... [id=748e7e0d9638e3063716be46ecd5b40fe609899a31d41bbf7250c1b63c2dc8e9]
+docker_container.app[0]: Destroying... [id=29ae59c889d1ae9cfc8f4c2c533497750584f9637dbdbe949447a10c3ba3701a]
+docker_container.app[3]: Destroying... [id=462e3cd68503d74f220654855a351d800f5e02d33fecbb2bd9fbc034893ae770]
+docker_image.nginx: Destroying... [id=sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10nginx:1.27-alpine]
+docker_container.app[2]: Destroying... [id=0cc910ca73f0f38b068d69619050ba340bce1f3919f92e65701fe199d1fade89]
+docker_image.nginx: Destruction complete after 0s
+docker_container.app[4]: Destroying... [id=261db5c26e968465ff29cfc88c4c9796fd0218b2f59b18cd1d81843c9dea9ead]
+docker_container.app[0]: Destruction complete after 1s
+docker_container.app[1]: Destruction complete after 1s
+docker_container.app[4]: Destruction complete after 2s
+docker_container.app[2]: Destruction complete after 2s
+docker_container.app[3]: Destruction complete after 2s
+docker_network.app: Destroying... [id=e6cc7a3a97dd87ab926219ce5ff0983689df944f6146fdbddcfcd89b729f1369]
+docker_image.app: Destroying... [id=sha256:473be9173c96797fefa7f0e1154997f01587be6df79bd2a371f4161c40bace5ftaskapp:1.0.0]
+docker_image.app: Destruction complete after 2s
+docker_network.app: Destruction complete after 3s
+
+Destroy complete! Resources: 9 destroyed.
+
+PS 02-terraform> docker ps --filter label=managed_by=terraform (after destroy)
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES

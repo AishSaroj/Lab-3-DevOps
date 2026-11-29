@@ -8,7 +8,8 @@ if (Get-Command terraform -ErrorAction SilentlyContinue) {
     Push-Location $PSScriptRoot
     try { terraform @TfArgs } finally { Pop-Location }
 } else {
-    docker run --rm -it `
+    $tty = if ([Environment]::UserInteractive -and -not [Console]::IsInputRedirected) { "-it" } else { "-i" }
+    docker run --rm $tty `
         -v "${repo}:/workspace" -w /workspace/02-terraform `
         -v //var/run/docker.sock:/var/run/docker.sock `
         -e TF_VAR_docker_host=unix:///var/run/docker.sock `

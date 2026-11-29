@@ -32,7 +32,7 @@ resource "docker_image" "app" {
 
   # rebuild when application source changes
   triggers = {
-    src_hash = sha1(join("", [for f in fileset("${path.module}/../app", "{app.py,requirements.txt,Dockerfile,templates/*,static/*}") : filesha1("${path.module}/../app/${f}")]))
+    src_hash = sha1(join("", [for f in concat(["app.py", "requirements.txt", "Dockerfile"], tolist(fileset("${path.module}/../app", "templates/*")), tolist(fileset("${path.module}/../app", "static/*"))) : filesha1("${path.module}/../app/${f}")]))
   }
 }
 
