@@ -1,0 +1,37 @@
+# Lab environment for Ansible: 1 control node + 2 managed (target) nodes reached over SSH.
+# The control node generates an SSH key pair into a shared volume; targets trust it on boot.
+services:
+  control:
+    build: ./control
+    container_name: ansible-control
+    hostname: control
+    environment:
+      ANSIBLE_CONFIG: /ansible/ansible.cfg   # explicit path (bind mounts on Windows are world-writable)
+    volumes:
+      - ./:/ansible
+      - ../app:/app-src:ro
+      - ssh-keys:/keys
+    working_dir: /ansible
+    networks: [labnet]
+
+  node1:
+    build: ./node
+    container_name: node1
+    hostname: node1
+    volumes: [ssh-keys:/keys:ro]
+    ports: ["8081:80"]
+    networks: [labnet]
+
+  node2:
+    build: ./node
+    container_name: node2
+    hostname: node2
+    volumes: [ssh-keys:/keys:ro]
+    ports: ["8082:80"]
+    networks: [labnet]
+
+volumes:
+  ssh-keys:
+
+networks:
+  labnet:

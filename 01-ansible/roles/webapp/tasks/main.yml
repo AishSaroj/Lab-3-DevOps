@@ -1,0 +1,53 @@
+---
+- name: Copy application source
+  ansible.builtin.copy:
+    src: "/app-src/{{ item }}"
+    dest: "{{ app_dir }}/"
+    owner: "{{ app_user }}"
+    mode: "u=rwX,g=rX,o=rX"
+  loop:
+    - app.py
+    - requirements.txt
+    - templates
+    - static
+  notify: Restart taskapp
+
+- name: Install flags.json only if absent (runtime changes are kept)
+  ansible.builtin.copy:
+    src: /app-src/flags.json
+    dest: "{{ app_dir }}/flags.json"
+    owner: "{{ app_user }}"
+    mode: "0644"
+    force: false
+
+- name: Create virtualenv and install requirements
+  ansible.builtin.pip:
+    requirements: "{{ app_dir }}/requirements.txt"
+    virtualenv: "{{ app_dir }}/venv"
+    virtualenv_command: python3 -m venv
+  notify: Restart taskapp
+
+- name: Render environment file
+  ansible.builtin.template:
+    src: taskapp.env.j2
+    dest: "{{ app_dir }}/taskapp.env"
+    owner: "{{ app_user }}"
+    mode: "0600"
+  notify: Restart taskapp
+
+- name: Render supervisor program
+  ansible.builtin.template:
+    src: taskapp-supervisor.conf.j2
+    dest: /etc/supervisor/conf.d/taskapp.conf
+    mode: "0644"
+  notify: Restart taskapp
+
+- name: Ensure supervisor is running
+  ansible.builtin.service:
+    name: supervisor
+    state: started
+
+- name: Reload supervisor configuration
+  ansible.builtin.command: supervisorctl update
+  register: sup_update
+  changed_when: sup_update.stdout | length > 0

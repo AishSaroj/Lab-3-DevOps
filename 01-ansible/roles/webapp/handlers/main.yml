@@ -1,0 +1,5 @@
+---
+- name: Restart taskapp
+  community.general.supervisorctl:
+    name: taskapp
+    state: restarted

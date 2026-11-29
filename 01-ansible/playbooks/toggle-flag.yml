@@ -1,0 +1,20 @@
+---
+# Example: change a feature flag on every node via configuration management.
+#   ansible-playbook playbooks/toggle-flag.yml -e flag=new_ui_banner -e enabled=true
+- name: Toggle a TaskApp feature flag
+  hosts: webservers
+  vars:
+    flag: new_ui_banner
+    enabled: true
+  tasks:
+    - name: Read current flags
+      ansible.builtin.slurp:
+        src: /opt/taskapp/flags.json
+      register: flags_raw
+
+    - name: Write updated flags
+      ansible.builtin.copy:
+        dest: /opt/taskapp/flags.json
+        content: "{{ (flags_raw.content | b64decode | from_json) | combine({flag: enabled | bool}) | to_nice_json }}"
+        owner: taskapp
+        mode: "0644"

@@ -1,0 +1,12 @@
+---
+- name: Connectivity and fact gathering check
+  hosts: all
+  gather_facts: true
+  become: false
+  tasks:
+    - name: Ping
+      ansible.builtin.ping:
+
+    - name: Show OS and IP of each node
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }}: {{ ansible_distribution }} {{ ansible_distribution_version }} / {{ ansible_default_ipv4.address | default('n/a') }}"

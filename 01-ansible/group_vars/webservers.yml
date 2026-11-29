@@ -1,0 +1,14 @@
+app_user: taskapp
+app_dir: /opt/taskapp
+app_port: 5000
+app_version: "1.0.0"
+app_env: lab
+log_dir: /var/log/taskapp
+base_packages:
+  - python3-venv
+  - python3-pip
+  - curl
+  - nginx
+  - supervisor
+  - ufw
+  - htop

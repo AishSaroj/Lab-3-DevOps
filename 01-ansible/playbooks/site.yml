@@ -1,0 +1,29 @@
+---
+# Full configuration of the web tier: base OS hardening + app deployment + reverse proxy.
+- name: Configure base system on all web servers
+  hosts: webservers
+  roles:
+    - common
+
+- name: Deploy TaskApp behind nginx
+  hosts: webservers
+  roles:
+    - webapp
+    - nginx
+
+- name: Verify deployment
+  hosts: webservers
+  become: false
+  tasks:
+    - name: Check application health through nginx
+      ansible.builtin.uri:
+        url: "http://localhost/health"
+        return_content: true
+      register: health
+      retries: 10
+      delay: 3
+      until: health.status == 200
+
+    - name: Show health result
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} -> {{ health.json }}"

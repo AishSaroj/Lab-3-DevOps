@@ -1,0 +1,9 @@
+; {{ ansible_managed }}
+[program:taskapp]
+command=/bin/bash -c 'set -a; . {{ app_dir }}/taskapp.env; exec {{ app_dir }}/venv/bin/gunicorn --bind 127.0.0.1:{{ app_port }} --threads 4 app:app'
+directory={{ app_dir }}
+user={{ app_user }}
+autostart=true
+autorestart=true
+stdout_logfile={{ log_dir }}/supervisor-out.log
+stderr_logfile={{ log_dir }}/supervisor-err.log
