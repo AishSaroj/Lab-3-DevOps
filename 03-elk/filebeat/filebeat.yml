@@ -1,0 +1,22 @@
+filebeat.inputs:
+  # Structured JSON logs written by TaskApp
+  - type: filestream
+    id: taskapp-json
+    paths: [/var/log/taskapp/app.log]
+    fields: { log_type: app }
+    fields_under_root: true
+
+  # Unstructured nginx access logs (parsed with grok in Logstash)
+  - type: filestream
+    id: nginx-access
+    paths: [/var/log/nginx-taskapp/access.log]
+    fields: { log_type: nginx_access }
+    fields_under_root: true
+
+processors:
+  - add_host_metadata: ~
+
+output.logstash:
+  hosts: ["logstash:5044"]
+
+logging.level: info
