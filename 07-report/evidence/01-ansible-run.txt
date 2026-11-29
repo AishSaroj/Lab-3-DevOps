@@ -1,0 +1,547 @@
+﻿
+$ ansible --version
+ansible [core 2.17.14]
+  config file = /ansible/ansible.cfg
+  configured module search path = ['/root/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']
+  ansible python module location = /usr/local/lib/python3.12/site-packages/ansible
+  ansible collection location = /root/.ansible/collections:/usr/share/ansible/collections
+  executable location = /usr/local/bin/ansible
+  python version = 3.12.16 (main, Nov 24 2026, 05:00:06) [GCC 14.2.0] (/usr/local/bin/python3.12)
+  jinja version = 3.1.6
+  libyaml = True
+
+$ ansible-inventory --graph
+@all:
+  |--@ungrouped:
+  |--@webservers:
+  |  |--node1
+  |  |--node2
+
+$ ansible all -m ping
+node1 | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+node2 | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+
+$ ansible-playbook playbooks/ping.yml
+
+PLAY [Connectivity and fact gathering check] ***********************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [node2]
+ok: [node1]
+
+TASK [Ping] ********************************************************************
+ok: [node1]
+ok: [node2]
+
+TASK [Show OS and IP of each node] *********************************************
+ok: [node1] => 
+  msg: 'node1: Ubuntu 22.04 / n/a'
+ok: [node2] => 
+  msg: 'node2: Ubuntu 22.04 / n/a'
+
+PLAY RECAP *********************************************************************
+node1                      : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+node2                      : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+
+$ ansible-playbook playbooks/site.yml --syntax-check
+
+playbook: playbooks/site.yml
+
+################ FIRST RUN (applies configuration) ################
+
+$ ansible-playbook playbooks/site.yml
+
+PLAY [Configure base system on all web servers] ********************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [node2]
+ok: [node1]
+
+TASK [common : Update apt cache] ***********************************************
+docker : [WARNING]: Updating cache and auto-installing missing dependency: python3-apt
+At line:1 char:558
++ ... | Out-Null; docker exec ansible-control bash /ansible/run-lab.sh *> . ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WARNING]: Upda...cy: python3-apt:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+fatal: [node1]: FAILED! => changed=false 
+  cmd: /usr/bin/apt-get update
+  msg: |-
+    E: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/jammy/restricted/binary-amd64/Packages  Connection failed [IP: 91.189.91.83 80]
+    E: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/jammy-updates/restricted/binary-amd64/Packages  Temporary failure resolving 'archive.ubuntu.com' [IP: 91.189.91.83 80]
+    E: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/jammy-backports/main/binary-amd64/Packages  Temporary failure resolving 'archive.ubuntu.com' [IP: 91.189.91.83 80]
+    E: Some index files failed to download. They have been ignored, or old ones used instead.
+  rc: 100
+  stderr: |-
+    E: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/jammy/restricted/binary-amd64/Packages  Connection failed [IP: 91.189.91.83 80]
+    E: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/jammy-updates/restricted/binary-amd64/Packages  Temporary failure resolving 'archive.ubuntu.com' [IP: 91.189.91.83 80]
+    E: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/jammy-backports/main/binary-amd64/Packages  Temporary failure resolving 'archive.ubuntu.com' [IP: 91.189.91.83 80]
+    E: Some index files failed to download. They have been ignored, or old ones used instead.
+  stderr_lines: <omitted>
+  stdout: |-
+    Get:1 http://archive.ubuntu.com/ubuntu jammy InRelease [270 kB]
+    Get:2 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+    Get:3 http://archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+    Get:4 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [4573 kB]
+    Get:5 http://archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+    Get:6 http://archive.ubuntu.com/ubuntu jammy/universe amd64 Packages [17.5 MB]
+    Get:7 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1331 kB]
+    Get:8 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 Packages [96.7 kB]
+    Get:9 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [8158 kB]
+    Get:10 http://archive.ubuntu.com/ubuntu jammy/multiverse amd64 Packages [266 kB]
+    Get:11 http://archive.ubuntu.com/ubuntu jammy/main amd64 Packages [1792 kB]
+    Ign:12 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages
+    Ign:13 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages
+    Ign:14 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages
+    Ign:15 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages
+    Ign:16 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages
+    Ign:17 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages
+    Ign:18 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages
+    Ign:12 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages
+    Ign:13 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages
+    Ign:14 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages
+    Ign:15 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages
+    Ign:16 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages
+    Ign:17 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages
+    Ign:18 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages
+    Ign:12 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages
+    Ign:13 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages
+    Ign:14 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages
+    Ign:15 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages
+    Ign:16 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages
+    Ign:17 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages
+    Ign:18 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages
+    Ign:12 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages
+    Ign:13 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages
+    Ign:14 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages
+    Ign:15 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages
+    Ign:16 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages
+    Ign:17 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages
+    Ign:18 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages
+    Ign:12 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages
+    Ign:13 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages
+    Ign:14 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages
+    Ign:15 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages
+    Ign:16 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages
+    Ign:17 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages
+    Ign:18 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages
+    Ign:12 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages
+    Ign:13 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages
+    Ign:14 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages
+    Ign:15 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages
+    Ign:16 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages
+    Ign:17 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages
+    Ign:18 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages
+    Ign:12 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages
+    Ign:13 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages
+    Ign:14 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages
+    Ign:15 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages
+    Ign:16 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages
+    Ign:17 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages
+    Ign:18 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages
+    Ign:12 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages
+    Ign:13 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages
+    Ign:14 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages
+    Ign:15 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages
+    Ign:16 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages
+    Ign:17 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages
+    Ign:18 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages
+    Err:12 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages
+      Connection failed [IP: 91.189.91.83 80]
+    Err:13 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages
+      Temporary failure resolving 'archive.ubuntu.com' [IP: 91.189.91.83 80]
+    Ign:14 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages
+    Ign:15 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages
+    Ign:16 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages
+    Err:17 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages
+      Temporary failure resolving 'archive.ubuntu.com' [IP: 91.189.91.83 80]
+    Ign:18 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages
+    Fetched 34.3 MB in 7min 23s (77.4 kB/s)
+    Reading package lists...
+  stdout_lines: <omitted>
+ok: [node2]
+
+TASK [common : Install base packages] ******************************************
+changed: [node2]
+
+TASK [common : Create application user (no login shell)] ***********************
+changed: [node2]
+
+TASK [common : Create application and log directories] *************************
+changed: [node2] => (item=/opt/taskapp)
+changed: [node2] => (item=/var/log/taskapp)
+
+TASK [common : Harden SSH configuration] ***************************************
+[WARNING]: Module remote_tmp /root/.ansible/tmp did not exist and was created
+with a mode of 0700, this may cause issues when running as another user. To
+avoid this, create the remote_tmp dir with the correct permissions manually
+ok: [node2] => (item={'key': 'PermitRootLogin', 'value': 'no'})
+ok: [node2] => (item={'key': 'PasswordAuthentication', 'value': 'no'})
+changed: [node2] => (item={'key': 'X11Forwarding', 'value': 'no'})
+changed: [node2] => (item={'key': 'MaxAuthTries', 'value': '3'})
+
+TASK [common : Deploy message of the day] **************************************
+changed: [node2]
+
+PLAY [Deploy TaskApp behind nginx] *********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [node2]
+
+TASK [webapp : Copy application source] ****************************************
+changed: [node2] => (item=app.py)
+changed: [node2] => (item=requirements.txt)
+changed: [node2] => (item=templates)
+changed: [node2] => (item=static)
+
+TASK [webapp : Install flags.json only if absent (runtime changes are kept)] ***
+changed: [node2]
+
+TASK [webapp : Create virtualenv and install requirements] *********************
+changed: [node2]
+
+TASK [webapp : Render environment file] ****************************************
+changed: [node2]
+
+TASK [webapp : Render supervisor program] **************************************
+changed: [node2]
+
+TASK [webapp : Ensure supervisor is running] ***********************************
+changed: [node2]
+
+TASK [webapp : Reload supervisor configuration] ********************************
+ok: [node2]
+
+TASK [nginx : Render nginx reverse-proxy site] *********************************
+changed: [node2]
+
+TASK [nginx : Enable site] *****************************************************
+changed: [node2]
+
+TASK [nginx : Disable default site] ********************************************
+changed: [node2]
+
+TASK [nginx : Validate nginx configuration] ************************************
+ok: [node2]
+
+TASK [nginx : Ensure nginx is running] *****************************************
+changed: [node2]
+
+RUNNING HANDLER [webapp : Restart taskapp] *************************************
+changed: [node2]
+
+RUNNING HANDLER [nginx : Reload nginx] *****************************************
+changed: [node2]
+
+PLAY [Verify deployment] *******************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [node2]
+
+TASK [Check application health through nginx] **********************************
+ok: [node2]
+
+TASK [Show health result] ******************************************************
+ok: [node2] => 
+  msg: 'node2 -> {''instance'': ''node2'', ''service'': ''taskapp'', ''status'': ''ok'', ''version'': ''1.0.0''}'
+
+PLAY RECAP *********************************************************************
+node1                      : ok=1    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+node2                      : ok=25   changed=17   unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+
+################ SECOND RUN (idempotency check: expect changed=0) ################
+
+$ ansible-playbook playbooks/site.yml
+
+PLAY [Configure base system on all web servers] ********************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [node2]
+ok: [node1]
+
+TASK [common : Update apt cache] ***********************************************
+ok: [node2]
+ok: [node1]
+
+TASK [common : Install base packages] ******************************************
+ok: [node2]
+changed: [node1]
+
+TASK [common : Create application user (no login shell)] ***********************
+ok: [node2]
+changed: [node1]
+
+TASK [common : Create application and log directories] *************************
+ok: [node2] => (item=/opt/taskapp)
+changed: [node1] => (item=/opt/taskapp)
+ok: [node2] => (item=/var/log/taskapp)
+changed: [node1] => (item=/var/log/taskapp)
+
+TASK [common : Harden SSH configuration] ***************************************
+[WARNING]: Module remote_tmp /root/.ansible/tmp did not exist and was created
+with a mode of 0700, this may cause issues when running as another user. To
+avoid this, create the remote_tmp dir with the correct permissions manually
+ok: [node2] => (item={'key': 'PermitRootLogin', 'value': 'no'})
+ok: [node1] => (item={'key': 'PermitRootLogin', 'value': 'no'})
+ok: [node2] => (item={'key': 'PasswordAuthentication', 'value': 'no'})
+ok: [node1] => (item={'key': 'PasswordAuthentication', 'value': 'no'})
+changed: [node1] => (item={'key': 'X11Forwarding', 'value': 'no'})
+ok: [node2] => (item={'key': 'X11Forwarding', 'value': 'no'})
+changed: [node1] => (item={'key': 'MaxAuthTries', 'value': '3'})
+ok: [node2] => (item={'key': 'MaxAuthTries', 'value': '3'})
+
+TASK [common : Deploy message of the day] **************************************
+ok: [node2]
+changed: [node1]
+
+PLAY [Deploy TaskApp behind nginx] *********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [node1]
+ok: [node2]
+
+TASK [webapp : Copy application source] ****************************************
+changed: [node1] => (item=app.py)
+ok: [node2] => (item=app.py)
+ok: [node2] => (item=requirements.txt)
+changed: [node1] => (item=requirements.txt)
+ok: [node2] => (item=templates)
+changed: [node1] => (item=templates)
+ok: [node2] => (item=static)
+changed: [node1] => (item=static)
+
+TASK [webapp : Install flags.json only if absent (runtime changes are kept)] ***
+ok: [node2]
+changed: [node1]
+
+TASK [webapp : Create virtualenv and install requirements] *********************
+ok: [node2]
+changed: [node1]
+
+TASK [webapp : Render environment file] ****************************************
+ok: [node2]
+changed: [node1]
+
+TASK [webapp : Render supervisor program] **************************************
+changed: [node1]
+ok: [node2]
+
+TASK [webapp : Ensure supervisor is running] ***********************************
+ok: [node2]
+changed: [node1]
+
+TASK [webapp : Reload supervisor configuration] ********************************
+ok: [node1]
+ok: [node2]
+
+TASK [nginx : Render nginx reverse-proxy site] *********************************
+ok: [node2]
+changed: [node1]
+
+TASK [nginx : Enable site] *****************************************************
+changed: [node1]
+ok: [node2]
+
+TASK [nginx : Disable default site] ********************************************
+changed: [node1]
+ok: [node2]
+
+TASK [nginx : Validate nginx configuration] ************************************
+ok: [node1]
+ok: [node2]
+
+TASK [nginx : Ensure nginx is running] *****************************************
+ok: [node2]
+changed: [node1]
+
+RUNNING HANDLER [webapp : Restart taskapp] *************************************
+changed: [node1]
+
+RUNNING HANDLER [nginx : Reload nginx] *****************************************
+changed: [node1]
+
+PLAY [Verify deployment] *******************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [node1]
+ok: [node2]
+
+TASK [Check application health through nginx] **********************************
+ok: [node1]
+ok: [node2]
+
+TASK [Show health result] ******************************************************
+ok: [node1] => 
+  msg: 'node1 -> {''instance'': ''node1'', ''service'': ''taskapp'', ''status'': ''ok'', ''version'': ''1.0.0''}'
+ok: [node2] => 
+  msg: 'node2 -> {''instance'': ''node2'', ''service'': ''taskapp'', ''status'': ''ok'', ''version'': ''1.0.0''}'
+
+PLAY RECAP *********************************************************************
+node1                      : ok=25   changed=17   unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+node2                      : ok=23   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+
+$ ansible webservers -b -a supervisorctl status
+node1 | CHANGED | rc=0 >>
+taskapp                          RUNNING   pid 4296, uptime 0:00:04
+node2 | CHANGED | rc=0 >>
+taskapp                          RUNNING   pid 4055, uptime 0:02:26
+
+$ ansible webservers -a cat /etc/motd
+node1 | CHANGED | rc=0 >>
+node1 - managed by Ansible. Manual changes will be overwritten.
+node2 | CHANGED | rc=0 >>
+node2 - managed by Ansible. Manual changes will be overwritten.
+
+$ ansible-playbook playbooks/toggle-flag.yml -e flag=new_ui_banner -e enabled=true
+
+PLAY [Toggle a TaskApp feature flag] *******************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [node1]
+ok: [node2]
+
+TASK [Read current flags] ******************************************************
+ok: [node1]
+ok: [node2]
+
+TASK [Write updated flags] *****************************************************
+changed: [node2]
+changed: [node1]
+
+PLAY RECAP *********************************************************************
+node1                      : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+node2                      : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+
+################ THIRD RUN (both nodes configured: idempotency check) ################
+
+$ ansible-playbook playbooks/site.yml
+
+PLAY [Configure base system on all web servers] ********************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [node2]
+ok: [node1]
+
+TASK [common : Update apt cache] ***********************************************
+ok: [node1]
+ok: [node2]
+
+TASK [common : Install base packages] ******************************************
+ok: [node2]
+ok: [node1]
+
+TASK [common : Create application user (no login shell)] ***********************
+ok: [node2]
+ok: [node1]
+
+TASK [common : Create application and log directories] *************************
+ok: [node2] => (item=/opt/taskapp)
+ok: [node1] => (item=/opt/taskapp)
+ok: [node2] => (item=/var/log/taskapp)
+ok: [node1] => (item=/var/log/taskapp)
+
+TASK [common : Harden SSH configuration] ***************************************
+ok: [node2] => (item={'key': 'PermitRootLogin', 'value': 'no'})
+ok: [node1] => (item={'key': 'PermitRootLogin', 'value': 'no'})
+ok: [node1] => (item={'key': 'PasswordAuthentication', 'value': 'no'})
+ok: [node2] => (item={'key': 'PasswordAuthentication', 'value': 'no'})
+ok: [node1] => (item={'key': 'X11Forwarding', 'value': 'no'})
+ok: [node2] => (item={'key': 'X11Forwarding', 'value': 'no'})
+ok: [node1] => (item={'key': 'MaxAuthTries', 'value': '3'})
+ok: [node2] => (item={'key': 'MaxAuthTries', 'value': '3'})
+
+TASK [common : Deploy message of the day] **************************************
+ok: [node1]
+ok: [node2]
+
+PLAY [Deploy TaskApp behind nginx] *********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [node1]
+ok: [node2]
+
+TASK [webapp : Copy application source] ****************************************
+ok: [node1] => (item=app.py)
+ok: [node2] => (item=app.py)
+ok: [node1] => (item=requirements.txt)
+ok: [node2] => (item=requirements.txt)
+ok: [node1] => (item=templates)
+ok: [node2] => (item=templates)
+ok: [node2] => (item=static)
+ok: [node1] => (item=static)
+
+TASK [webapp : Install flags.json only if absent (runtime changes are kept)] ***
+ok: [node1]
+ok: [node2]
+
+TASK [webapp : Create virtualenv and install requirements] *********************
+ok: [node2]
+ok: [node1]
+
+TASK [webapp : Render environment file] ****************************************
+ok: [node1]
+ok: [node2]
+
+TASK [webapp : Render supervisor program] **************************************
+ok: [node1]
+ok: [node2]
+
+TASK [webapp : Ensure supervisor is running] ***********************************
+ok: [node1]
+ok: [node2]
+
+TASK [webapp : Reload supervisor configuration] ********************************
+ok: [node2]
+ok: [node1]
+
+TASK [nginx : Render nginx reverse-proxy site] *********************************
+ok: [node1]
+ok: [node2]
+
+TASK [nginx : Enable site] *****************************************************
+ok: [node1]
+ok: [node2]
+
+TASK [nginx : Disable default site] ********************************************
+ok: [node1]
+ok: [node2]
+
+TASK [nginx : Validate nginx configuration] ************************************
+ok: [node1]
+ok: [node2]
+
+TASK [nginx : Ensure nginx is running] *****************************************
+ok: [node1]
+ok: [node2]
+
+PLAY [Verify deployment] *******************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [node1]
+ok: [node2]
+
+TASK [Check application health through nginx] **********************************
+ok: [node2]
+ok: [node1]
+
+TASK [Show health result] ******************************************************
+ok: [node1] => 
+  msg: 'node1 -> {''instance'': ''node1'', ''service'': ''taskapp'', ''status'': ''ok'', ''version'': ''1.0.0''}'
+ok: [node2] => 
+  msg: 'node2 -> {''instance'': ''node2'', ''service'': ''taskapp'', ''status'': ''ok'', ''version'': ''1.0.0''}'
+
+PLAY RECAP *********************************************************************
+node1                      : ok=23   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+node2                      : ok=23   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
