@@ -1,0 +1,45 @@
+# Monitoring: TaskApp (/metrics) + node-exporter -> Prometheus (scrape + alert rules) -> Grafana dashboards
+services:
+  taskapp:
+    build: ../app
+    container_name: taskapp-mon
+    environment:
+      - APP_ENV=monitoring-lab
+      - ADMIN_TOKEN=${ADMIN_TOKEN:-change-me-lab-token}
+    ports: ["5000:5000"]
+
+  node-exporter:
+    image: prom/node-exporter:v1.8.2
+    container_name: node-exporter
+    ports: ["9100:9100"]
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    container_name: prometheus
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=7d
+      - --web.enable-lifecycle
+    volumes:
+      - ./prometheus:/etc/prometheus:ro
+      - promdata:/prometheus
+    ports: ["9090:9090"]
+    depends_on: [taskapp, node-exporter]
+
+  grafana:
+    image: grafana/grafana:11.3.1
+    container_name: grafana
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-admin}
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafanadata:/var/lib/grafana
+    ports: ["3000:3000"]
+    depends_on: [prometheus]
+
+volumes:
+  promdata:
+  grafanadata:
