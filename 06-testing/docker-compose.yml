@@ -1,0 +1,19 @@
+# Load testing in containers (use this when Locust can't run natively, e.g. on Windows with
+# Application Control blocking gevent). Web UI: http://localhost:8089
+services:
+  taskapp:
+    build: ../app
+    container_name: taskapp-test
+    environment:
+      - ADMIN_TOKEN=${ADMIN_TOKEN:-change-me-lab-token}
+    ports: ["5000:5000"]
+
+  locust:
+    image: locustio/locust:2.32.4
+    container_name: locust
+    ports: ["8089:8089"]
+    volumes:
+      - ./locust:/mnt/locust:ro
+      - ./results:/mnt/results
+    command: -f /mnt/locust/locustfile.py --host http://taskapp:5000
+    depends_on: [taskapp]
