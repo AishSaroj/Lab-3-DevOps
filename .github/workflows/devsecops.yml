@@ -1,0 +1,141 @@
+name: DevSecOps pipeline
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+# Least privilege: read-only token by default; jobs opt in to more.
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TRIVY_IMAGE: aquasec/trivy:0.58.1
+  GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks:v8.21.2
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  # ---------------------------------------------------------------- 1. secrets
+  secret-scan:
+    name: Secret scanning (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # scan full history
+          persist-credentials: false
+      - name: Run gitleaks
+        run: |
+          docker run --rm -v "$PWD:/repo" $GITLEAKS_IMAGE \
+            detect --source /repo --redact --verbose \
+            --report-format sarif --report-path /repo/gitleaks.sarif
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: gitleaks-report, path: gitleaks.sarif }
+
+  # ---------------------------------------------------------------- 2. SAST + tests
+  sast-and-test:
+    name: SAST (bandit) + unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip, cache-dependency-path: app/requirements-dev.txt }
+      - run: pip install -r app/requirements-dev.txt bandit==1.8.0
+      - name: Unit tests
+        run: pytest -q app/tests
+      - name: Bandit (fail on medium+ severity)
+        run: |
+          bandit -r app -x app/tests -f json -o bandit.json || true
+          bandit -r app -x app/tests -ll
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: bandit-report, path: bandit.json }
+
+  # ---------------------------------------------------------------- 3. SCA
+  dependency-scan:
+    name: Dependency scan (pip-audit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}" }
+      - run: pip install pip-audit==2.7.3
+      - name: pip-audit (fails on any known CVE)
+        run: pip-audit -r app/requirements.txt --strict --desc -f json -o pip-audit.json || (cat pip-audit.json; exit 1)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: pip-audit-report, path: pip-audit.json }
+
+  # ---------------------------------------------------------------- 4. IaC misconfig
+  iac-scan:
+    name: IaC & Dockerfile scan (trivy config)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write     # only this job may upload SARIF
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Trivy config scan
+        run: |
+          docker run --rm -v "$PWD:/src" $TRIVY_IMAGE config /src \
+            --skip-dirs /src/04-devsecops/demo-vulnerable \
+            --severity HIGH,CRITICAL --format sarif --output /src/trivy-iac.sarif
+          docker run --rm -v "$PWD:/src" $TRIVY_IMAGE config /src \
+            --skip-dirs /src/04-devsecops/demo-vulnerable --severity HIGH,CRITICAL
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        continue-on-error: true   # code scanning needs a public repo or GHAS
+        with: { sarif_file: trivy-iac.sarif, category: trivy-iac }
+
+  # ---------------------------------------------------------------- 5. build + image scan (gated)
+  build-and-scan-image:
+    name: Build image, scan, SBOM
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: [secret-scan, sast-and-test, dependency-scan, iac-scan]   # security gate
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Build image
+        run: docker build -t taskapp:${{ github.sha }} app
+      - name: Trivy image scan (fail on fixable CRITICAL)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock $TRIVY_IMAGE image \
+            --severity HIGH,CRITICAL taskapp:${{ github.sha }}
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock $TRIVY_IMAGE image \
+            --exit-code 1 --ignore-unfixed --severity CRITICAL taskapp:${{ github.sha }}
+      - name: Generate SBOM (CycloneDX)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD:/out" $TRIVY_IMAGE image \
+            --format cyclonedx --output /out/sbom.cdx.json taskapp:${{ github.sha }}
+      - uses: actions/upload-artifact@v4
+        with: { name: sbom, path: sbom.cdx.json }
+
+  # ---------------------------------------------------------------- 6. demo: show what findings look like
+  vulnerable-demo:
+    name: Demo scan of intentionally vulnerable code (non-blocking)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}" }
+      - run: pip install bandit==1.8.0 pip-audit==2.7.3
+      - run: bandit -r 04-devsecops/demo-vulnerable || true
+      - run: pip-audit -r 04-devsecops/demo-vulnerable/requirements.txt --no-deps --disable-pip || true
+      - run: docker run --rm -v "$PWD:/src" $TRIVY_IMAGE config /src/04-devsecops/demo-vulnerable || true
