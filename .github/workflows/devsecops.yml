@@ -95,7 +95,7 @@ jobs:
             --severity HIGH,CRITICAL --format sarif --output /src/trivy-iac.sarif
           docker run --rm -v "$PWD:/src" $TRIVY_IMAGE config /src \
             --skip-dirs /src/04-devsecops/demo-vulnerable --severity HIGH,CRITICAL
-      - uses: github/codeql-action/upload-sarif@v3
+      - uses: github/codeql-action/upload-sarif@v4
         if: always()
         continue-on-error: true   # code scanning needs a public repo or GHAS
         with: { sarif_file: trivy-iac.sarif, category: trivy-iac }
